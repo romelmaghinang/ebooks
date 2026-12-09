@@ -1,0 +1,144 @@
+/*
+	----------------------------------------------------------------
+	Mobile App page (ported from lote4kids) — 3-column download layout.
+	Scoped under .mobile-app-wrap so .main-text / .main-image don't clash
+	with other pages.
+	----------------------------------------------------------------
+*/
+
+.mobile-app-wrap {
+	margin: 40px 0;
+}
+
+.mobile-app-wrap .mobile-app-header {
+	text-align: center;
+	margin: 0 0 10px 0;
+	font-size: 32px;
+	line-height: 1.4em;
+}
+
+.mobile-app-wrap .main-text {
+	line-height: 1.8em;
+	width: 90%;
+	margin: 20px auto;
+}
+
+.mobile-app-wrap .main-text h3 {
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+.mobile-app-wrap .main-text strong {
+	font-weight: 600;
+}
+
+.mobile-app-wrap .main-text p {
+	margin: 10px 0;
+}
+
+.mobile-app-wrap .main-text a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.mobile-app-wrap .mobile-app-content {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 20px;
+	align-items: center;
+}
+
+.mobile-app-wrap .main-image,
+.mobile-app-wrap .download-links {
+	padding: 20px;
+	text-align: center;
+}
+
+.mobile-app-wrap .main-image img {
+	max-width: 100%;
+	height: auto;
+}
+
+.mobile-app-wrap .download-links p {
+	margin: 20px 0;
+	line-height: 1.2em;
+}
+
+.mobile-app-wrap .download-links img {
+	display: block;
+	margin: 0 auto;
+	max-width: 250px;
+	width: 100%;
+}
+
+.mobile-app-wrap .download-links a img:hover {
+	transform: translateY(-2px);
+}
+
+/*
+	================================================================
+	MEDIA QUERIES
+	================================================================
+*/
+
+/*
+	----------------------------------------------------------------
+	1200px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1200px) {
+
+	.mobile-app-wrap .main-image img {
+		max-width: 300px;
+		margin: 0 auto;
+	}
+
+	.mobile-app-wrap .main-text {
+		width: 100%;
+		margin: 0 0 20px 0;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	1000px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1000px) {
+
+	.mobile-app-wrap .mobile-app-content {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.mobile-app-wrap .mobile-app-content > *:nth-child(2) {
+		grid-column: span 2;
+		order: -1;
+	}
+
+	.mobile-app-wrap .main-image img {
+		max-width: 200px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	800px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 800px) {
+
+	.mobile-app-wrap .main-image,
+	.mobile-app-wrap .download-links {
+		padding: 0;
+	}
+
+	.mobile-app-wrap .mobile-app-header {
+		font-size: 26px;
+	}
+
+}

@@ -1,0 +1,889 @@
+/* ============================================================
+   ERA Books Online — Learning Journey Styles
+   Ported from v2erabooksonline's assets/css/learning-journey.css.
+   v2's --era-* custom properties don't exist on this theme, so they're
+   mapped to this theme's --ebo-* vars (style.css) / hardcoded fallbacks
+   where there's no equivalent; .era-btn is replaced with this theme's
+   own ._btn button class (style.css).
+   ============================================================ */
+
+/* ─────────────────────────────────────────────────────────────
+   PAGE background.
+   texture image is still on the legacy erabooksonline.com
+   ───────────────────────────────────────────────────────────── */
+/* Body background is a solid colour on the Learning Journey template;
+   the .main-mid texture below sits on top of it. */
+body.page-template-page-learning-journey {
+    background-color: #ACC798;
+}
+
+.main-mid.lj-page {
+    background-repeat: repeat;
+    min-height: calc(100vh - 120px);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CATEGORY NAVIGATION STRIP — reuses the same .collection-card
+   markup/styles as single-collection.php / member-home; .is-current
+   marks the active (non-linking) entry.
+   ───────────────────────────────────────────────────────────── */
+.lj-characters {
+    padding-top: 10px;
+}
+
+/* dimming/highlight (opacity .5 -> 1 on hover/.is-current) comes from
+   collection.css's .collections-row .collection-card rules — reused as-is */
+
+.collection-card.is-current {
+    cursor: default;
+    pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LEVELS OVERVIEW ROW — one signpost per level, straight after the
+   collections strip. Completed levels are highlighted (full colour);
+   levels not yet finished are greyed out.
+   ───────────────────────────────────────────────────────────── */
+.lj-levels-row {
+    display: none;
+    flex-wrap: nowrap;          /* keep every level on a single row */
+    justify-content: center;
+    align-items: flex-end;
+    gap: 6px 18px;
+	padding: 30px;
+	border-bottom: 1px solid #888;
+}
+
+.lj-levels-row__item {
+    flex: 0 1 96px;             /* shrink to fit the row when there are many levels */
+    min-width: 0;
+    padding: 5px;
+    position: relative;
+    text-align: center;
+    cursor: pointer;
+    /* not-yet-completed levels are greyed out */
+    filter: grayscale(1);
+    opacity: 0.4;
+    transition: filter .25s ease, opacity .25s ease, transform .25s ease;
+}
+
+/* completed levels — full colour + a subtle lift/shadow to highlight them.
+   Hovering/focusing any signpost activates the same highlighted look. */
+.lj-levels-row__item.is-done,
+.lj-levels-row__item.is-active,
+.lj-levels-row__item:hover,
+.lj-levels-row__item:focus-visible {
+    opacity: 1;
+    transform: translateY(-2px);
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+    outline: none;
+}
+
+/* the level whose book is currently open — extra ring so it stands out */
+.lj-levels-row__item.is-active {
+    outline: 3px solid #27ae60;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.lj-levels-row__img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.lj-levels-row__text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12%;
+    font-family: "Poppins", sans-serif;
+    font-weight: bold;
+    font-size: 0.6rem;
+    line-height: 1.1;
+    color: #5a3310;
+    pointer-events: none;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.4);
+    transform: translateY(-12%);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   GRID VIEW — Outer wrapper
+   ───────────────────────────────────────────────────────────── */
+#lj-grid-view {
+    padding-bottom: 3rem;
+}
+
+.lj-grid {
+    /* same colour as the collection pages' label rule — ebo_shadeColor of the
+       collection background (guided-reading / #acc79b shaded -28 = #7c8f70) */
+    --lj-divider: 1px solid #7c8f70;
+    /* signpost column width — .lj-level-group's fixed first track, and the
+       label is sized off it too so the two can't drift apart */
+    --lj-label-col: 180px;
+    /* upper bound on how wide a level row may get before its books start
+       scrolling. Matches ._maxwrap.medium (style.css). */
+    --lj-maxwidth: 1600px;
+    max-width: min(100%, var(--lj-maxwidth));
+    margin: 0 auto;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: minmax(0, max-content);
+    justify-content: center;
+}
+
+.no-books-msg {
+    color: #fff;
+    padding: 2rem;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LEVEL ROW — Signpost label (left) + cards (right)
+   ───────────────────────────────────────────────────────────── */
+.lj-level-group {
+    display: grid;
+    grid-template-columns: var(--lj-label-col) minmax(0, 1fr);
+    align-items: center;     /* vertically centre the signpost label against the cards */
+    gap: 50px;
+    padding: 0 10px 15px;
+    scroll-margin-top: 24px;   /* breathing room when scrolled to from the levels row */
+}
+
+/* divider sits *between* rows — one group per row, so only the last one
+   drops it */
+.lj-level-group:last-child {
+    border-bottom: 0;
+}
+
+.lj-level-label {
+    width: var(--lj-label-col);
+    position: relative;
+    display: inline-block;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.lj-level-image {
+    display: block;
+    width: var(--lj-label-col);
+    max-width: 100%;
+    height: auto;
+}
+
+.lj-level-text {
+	margin: -5px 16px 0 0px;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Poppins", sans-serif;
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: #5a3310;
+    pointer-events: none;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.4);
+    transform: translateY(-10%);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   BOOK CARDS CONTAINER
+   ───────────────────────────────────────────────────────────── */
+.lj-cards {
+    /* single horizontal row of cards. grid-auto-flow: column gives each card
+       its own implicit column so they never wrap to a second row  */
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(200px, 220px);
+    align-items: stretch;
+    /* "safe" degrades to start-alignment when the books overflow, so the
+       first card can't end up scrolled off the unreachable left edge of the
+       scroller. Plain `center` first as the fallback for older browsers. */
+    justify-content: center;
+    justify-content: safe center;
+    column-gap: 50px;
+    row-gap: 3rem;
+    /* min-width:0 stops a long row from widening its track past the container;
+       overflow-x then turns it into a scroller rather than letting it spill */
+    min-width: 0;
+    overflow-x: auto;
+    /* vertical padding gives the cover's :hover scale room to grow into the
+       padding box instead of being clipped by overflow-x:auto (which forces
+       overflow-y to auto too) */
+    padding: 1rem;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   INDIVIDUAL BOOK CARD
+   ───────────────────────────────────────────────────────────── */
+.lj-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    cursor: pointer;
+    border: 0;
+    z-index: auto;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+.lj-card__title {
+    font-family: "Poppins", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 19px;
+    color: var(--ebo-text);
+    margin: 0;
+    padding-bottom: 3px;
+    line-height: 1.35;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 2.7em;
+    max-height: 2.7em;
+    overflow: hidden;
+}
+
+/* Cover matches single-collection's book cover exactly
+   (collection.css .books-wrap .book-item .book / .book img): the image spans
+   the full column with its height following its own aspect ratio, a soft
+   shadow, 5px corners, and the whole cover scales on hover. */
+.lj-card__cover {
+    position: relative;
+    transition: all .25s ease;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.lj-card__cover > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 0 4px rgba(0, 0, 0, 0.06);
+}
+
+.lj-card__cover:hover {
+    transform: scale(1.05);
+}
+
+.lj-card.is-locked .lj-card__cover > img {
+    filter: grayscale(100%);
+    opacity: 0.5;
+}
+
+.lj-card__lock {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lj-card__lock img {
+    width: 65%;
+    height: auto;
+    max-width: 130px;
+    opacity: 0.9;
+}
+
+.lj-card__complete-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #27ae60;
+    color: #fff;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Progress dots — shown on the one open-but-not-completed book */
+.lj-card__progress-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.3rem;
+    margin-top: 10px;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.lj-card__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+.lj-card__dot.done {
+    background: var(--ebo-yellow);
+    border-color: #ffffff;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   JOURNEY DETAIL VIEW (hidden until card clicked)
+   ════════════════════════════════════════════════════════════════ */
+
+#lj-journey-view {
+    padding-bottom: 3rem;
+}
+
+#lj-journey-view > ._maxwrap {
+    /* v2 never narrowed this — it just used its theme's default ._maxwrap
+       width (--era-maxwrap: 1400px). This theme's own default is 2100px
+       (sitewide hero width), so match v2's actual 1400px here instead. */
+    max-width: 1400px;
+    padding-top: 0.75rem;
+}
+
+/* header (left) + stages (right) share one row; wraps on narrow screens */
+/* two stacked rows: stages on top, header beneath */
+.lj-journey-top {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    margin-bottom: 1rem;
+}
+
+.lj-stages       { order: 1; }
+.lj-journey-header { order: 2; }
+
+.lj-journey-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;   /* title centred */
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+}
+
+.lj-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ebo-text);
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 20px;
+    padding: 0.3rem 0.85rem;
+    cursor: pointer;
+    transition: background 0.15s;
+    flex-shrink: 0;
+}
+
+.lj-back-btn:hover { background: #fff; }
+
+.lj-journey-title {
+    font-family: "Poppins", sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--ebo-text);
+    margin: 0;
+    flex: 0 1 auto;            /* natural width so the header stays flush-left */
+}
+
+.lj-journey-level-badge {
+    display: none;              /* hidden — level badge not shown in the journey header */
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: var(--ebo-yellow);
+    color: #000;
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+}
+
+/* ── Stage navigation bar ─────────────────────────────────────── */
+.lj-stages {
+    display: flex;
+    justify-content: center;     /* centred on its own row (now the top row) */
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 0;            /* spacing now handled by .lj-journey-top */
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+}
+
+.lj-stage-btn {
+    background-color: #f9f9f9;
+    color: #333;
+    border: 2px solid var(--ebo-yellow);
+    border-radius: 6px;
+    padding: 0.6rem 1.2rem;
+    position: relative;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.lj-stage-btn:not(:last-child)::after {
+    content: ">>";
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: rgba(255, 218, 93, 0.4);
+    pointer-events: none;
+    text-shadow: -.2px -.2px 0 #fff, .2px -.2px 0 #fff, -.2px .2px 0 #fff, .2px .2px 0 #fff;
+}
+
+.lj-stages.stage-1-completed .lj-stage-btn:nth-child(1)::after,
+.lj-stages.stage-2-completed .lj-stage-btn:nth-child(2)::after,
+.lj-stages.stage-3-completed .lj-stage-btn:nth-child(3)::after,
+.lj-stages.stage-4-completed .lj-stage-btn:nth-child(4)::after {
+    color: var(--ebo-yellow);
+}
+
+.lj-stage-btn.locked {
+    background-color: #b0b0b0;
+    color: #fff;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.lj-stage-btn.unlocked {
+    background-color: var(--ebo-yellow);
+    color: #000;
+    cursor: pointer;
+}
+
+.lj-stage-btn.unlocked:hover {
+    background-color: var(--ebo-yellow-hover);
+}
+
+.lj-stage-btn.completed {
+    background-color: var(--ebo-yellow);
+    color: #000;
+    box-shadow: 0 4px 10px rgba(255, 218, 93, 0.3);
+}
+
+.lj-stage-btn.active-stage {
+    border: 2px solid white;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
+
+/* ── Stage content panel ──────────────────────────────────────── */
+.lj-stage-content {
+    overflow: hidden;
+    min-height: 240px;
+    position: relative;
+    /* width:100% + box-sizing means the inline max-width that
+       autoResizeIframe() sets can only SHRINK this box, never push it past
+       its container (an inline max-width beats the max-width:100% below, and a
+       stale value after a browser zoom change made the panel overflow right
+       in Safari) */
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#lj-content-panel {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#lj-content-panel iframe {
+    /* activities/games are different fixed-width pages each — a single
+       hardcoded max-width,learning-journey.js's autoResizeIframe() reads
+       each same-origin iframe's real content width/height  */
+    width: 100%;
+    max-width: 100%; /* clamps the JS-set inline width so it never overflows on narrow screens */
+    height: 500px; /* CSS fallback — JS auto-resize sets height:auto + aspect-ratio for same-origin iframes */
+    max-height: 500px; /* never taller than 500px, whichever path sizes it */
+    border: none;
+    display: block;
+    /* Quiz embeds (Stage 4) carry their own inline width/height (e.g.
+       style="width:840px"), which wins over the width:100% above — margin: */
+    margin: 0 auto;
+    margin: 0 auto;
+    transition: opacity 0.2s ease-in-out;
+}
+
+#lj-content-panel iframe.lj-iframe--loading {
+    opacity: 0;
+}
+
+/* Flipbook gets wider side padding ONLY inside the Learning Journey — this
+   selector is scoped to #lj-content-panel, so book.css's base 40px sides
+   still apply everywhere else  */
+#lj-content-panel .flipbook-parent:not(.is-fullscreen) {
+    padding-left: 90px;
+    padding-right: 90px;
+}
+
+
+/* ── Stage pagination ─────────────────────────────────────────── */
+/* Back + Prev + Next sit together, centred as one group. prev/next take
+   their look, hover-lift and disabled state from ._btn (style.css). */
+.lj-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    min-height: 44px;
+    max-width: 840px;
+    margin: 10px auto 0;
+}
+
+/* ── Loading spinner ──────────────────────────────────────────── */
+.lj-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    font-family: "Poppins", sans-serif;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.lj-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid #ddd;
+    border-top-color: var(--ebo-yellow);
+    border-radius: 50%;
+    animation: lj-spin 0.7s linear infinite;
+    margin-bottom: 0.75rem;
+}
+
+@keyframes lj-spin { to { transform: rotate(360deg); } }
+
+/* ── Congratulations screen ───────────────────────────────────── */
+.lj-congratulations {
+    
+}
+
+.lj-congrats__card-wrap {
+    background-color: #fdf5e5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    border-radius: 16px;
+}
+
+.lj-congrats__card {
+    background-color: #fff8ed;
+    border-radius: 24px;
+    padding: 10px 30px 30px;
+    width: 409px;
+    max-width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lj-congrats__heading {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2c2c2c;
+    margin: 10px 0 12px;
+    line-height: 1.3;
+}
+
+.lj-congrats__subtext {
+    font-family: "Poppins", sans-serif;
+    font-size: 1rem;
+    color: #555;
+    margin: 0 0 12px;
+    line-height: 1.4;
+}
+
+.lj-congrats__gif {
+    width: 220px;
+    max-width: 100%;
+    margin: 0.5rem 0 1.25rem;
+}
+
+.lj-congrats__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: center;
+    width: 100%;
+}
+
+/* "All journeys completed" screen — Restart + Close sit side by side,
+   both as primary buttons, matching production */
+.lj-congrats__actions--completed {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.lj-congrats__btn-primary {
+    display: inline-block;
+    background-color: var(--ebo-yellow);
+    color: #1E1E1E;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 15px;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.lj-congrats__btn-primary:hover {
+    background-color: var(--ebo-yellow-hover);
+}
+
+/* US "Start next Journey now" — orange, deliberately separate from
+   .lj-congrats__btn-primary (yellow) since that class is shared with the
+   "all journeys completed" Restart/Close buttons, which need to stay yellow */
+.lj-congrats__btn-orange {
+    display: inline-block;
+    background-color: #f57c00;
+    color: #fff;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 15px;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.lj-congrats__btn-orange:hover {
+    background-color: #e06900;
+}
+
+.lj-congrats__btn-secondary {
+    background: none;
+    border: none;
+    color: #888;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 4px 0;
+}
+
+.lj-congrats__btn-secondary:hover {
+    color: #555;
+}
+
+/* LOCK MODAL: in lj-lock-modal.css, shared with the member home's map */
+
+/* ════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1500px) {
+
+    .lj-grid {
+        /* signpost column: 180px @1500 → 130px @1100 */
+        --lj-label-col: clamp(130px, 12.5vw - 7.5px, 180px);
+        /* outer gutter: 30px @1500 → 14px @1100 */
+        padding: 0 clamp(14px, 4vw - 30px, 30px);
+    }
+
+    .lj-level-group {
+        /* signpost-to-books gap: 50px @1500 → 20px @1100 */
+        gap: clamp(20px, 7.5vw - 62.5px, 50px);
+    }
+
+    .lj-cards {
+        /* card width: 200-220px @1500 → 165-185px @1100 */
+        grid-auto-columns: minmax(
+            clamp(165px, 8.75vw + 68.75px, 200px),
+            clamp(185px, 8.75vw + 88.75px, 220px)
+        );
+        /* between cards: 50px @1500 → 24px @1100 */
+        column-gap: clamp(24px, 6.5vw - 47.5px, 50px);
+        /* keeps the :hover cover scale from clipping, so it shrinks rather
+           than disappearing: 1rem @1500 → 0.75rem @1100 */
+        padding: clamp(12px, 1vw + 1px, 16px);
+    }
+
+    .lj-card__title {
+        /* title scales with the narrower card so 2-line titles still fit
+           the fixed 2.7em box: 19px @1500 → 16px @1100 */
+        font-size: clamp(16px, 0.75vw + 7.75px, 19px);
+    }
+}
+
+
+@media (max-width: 1100px) {
+
+    .lj-cards {
+        display: flex;
+        flex-wrap: wrap;
+        /* `safe` keeps the first card reachable if a row ever does overflow,
+           matching the base rule's fallback pair */
+        justify-content: center;
+        justify-content: safe center;
+        align-items: stretch;
+        overflow: visible;
+        /* between cards: 24px @1100 → 16px @600 */
+        column-gap: clamp(16px, 1.6vw + 6.4px, 24px);
+        /* breathing room between the wrapped rows */
+        row-gap: 2rem;
+    }
+
+    .lj-card {
+        flex: 0 1 clamp(130px, 7.857vw + 98.57px, 185px);
+        max-width: clamp(130px, 7.857vw + 98.57px, 185px);
+    }
+}
+
+@media (max-width: 1000px) {
+
+    #lj-journey-view > ._maxwrap {
+        padding: 0 20px;
+    }
+
+}
+
+@media (max-width: 900px) {
+    .lj-level-group {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 0px;
+    }
+    .lj-level-label {
+        width: auto;
+    }
+    .lj-level-image {
+        width: 200px;
+    }
+    .lj-cards {
+        top: 0;
+        padding-left: 0;
+        justify-self: stretch;
+    }
+    .lj-stages { gap: 30px; }
+    .lj-stage-btn { padding: 0.5rem 0.9rem; font-size: 0.85rem; }
+    .lj-stage-btn:not(:last-child)::after { right: -23px; font-size: 1.2rem; }
+}
+
+@media (max-width: 800px) {
+    .lj-stage-btn:not(:last-child)::after {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .lj-characters { padding: 0 15px; }
+    .lj-grid { padding: 0 15px; }
+    .lj-cards { grid-auto-columns: minmax(150px, 180px); }
+    .lj-stages { gap: 20px; }
+    .lj-stage-btn { padding: 0.4rem 0.7rem; font-size: 0.8rem; }
+    .lj-stage-btn:not(:last-child)::after { right: -18px; font-size: 1rem; }
+    #lj-content-panel { padding: 0.75rem; }
+    #lj-content-panel iframe { height: 380px; }
+    /* trim the wider LJ side padding back down on narrow screens */
+    #lj-content-panel .flipbook-parent:not(.is-fullscreen) {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    /* the four buttons wrap to two rows around here — tighten the gap so the
+       pairs read as one control rather than two drifting apart */
+    .lj-stages { gap: 10px; }
+}
+
+@media (max-width: 480px) {
+
+    #lj-journey-view > ._maxwrap {
+        padding: 0;
+    }
+
+    .lj-journey-top {
+        margin-top: 0.5rem;
+    }
+
+    .lj-characters {
+        padding-top: 4px;
+    }
+
+    .lj-stages {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+        margin-top: 0.4rem;
+    }
+
+    .lj-stage-btn {
+        padding: 0.3rem 0.2rem;
+        font-size: 0.62rem;
+        line-height: 1.15;
+        border-radius: 4px;
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    .lj-stage-btn:not(:last-child)::after {
+        display: none;
+    }
+
+    .lj-grid {
+        padding: 0;
+    }
+
+    .lj-cards {
+        display: grid;
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 12px;
+        row-gap: 1.5rem;
+        padding-right: 0;
+    }
+
+    .lj-card {
+        max-width: none;
+        width: 100%;
+    }
+
+    .lj-card:only-child {
+        grid-column: 1 / -1;
+    }
+
+    .lj-card__complete-badge {
+        top: 4px;
+        right: 4px;
+        width: 20px;
+        height: 20px;
+        font-size: 0.65rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .lj-cards { grid-auto-columns: minmax(130px, 160px); }
+    .lj-congrats__actions { flex-direction: column; }
+}

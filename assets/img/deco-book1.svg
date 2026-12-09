@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- EBO popup decoration - a single open book, EBO orange, with the same
+       white sticker outline the logo-only-avatar platypus has -->
+  <g transform="rotate(8 50 54)">
+    <!-- white outline: the cover silhouette stroked underneath the fills, so only
+         the outer half of the stroke shows (stroke-width 3 = 1.5px visible).
+         non-scaling-stroke keeps it at a true pixel width no matter what size
+         the decoration is rendered at. -->
+    <path d="M50 32C36 24 21 23 11 28v48c10-5 25-4 39 4 14-8 29-9 39-4V28c-10-5-25-4-39 4Z"
+          fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"
+          vector-effect="non-scaling-stroke"/>
+    <path d="M50 32C36 24 21 23 11 28v48c10-5 25-4 39 4 14-8 29-9 39-4V28c-10-5-25-4-39 4Z" fill="#f1850b"/>
+    <path d="M48 35c-10-6-22-7-31-3v39c9-4 21-3 31 3Z" fill="#fffdf7"/>
+    <path d="M52 35c10-6 22-7 31-3v39c-9-4-21-3-31 3Z" fill="#fff5e4"/>
+    <g stroke-linecap="round" stroke-width="2.4">
+      <path d="M23 43h18M23 50h18M23 57h13" stroke="#f6c88d"/>
+      <path d="M59 43h18M59 50h18M59 57h13" stroke="#f9d5a5"/>
+    </g>
+    <path d="M50 35v40" stroke="#d9740a" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+</svg>

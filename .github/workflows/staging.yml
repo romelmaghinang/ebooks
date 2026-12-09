@@ -1,0 +1,34 @@
+on:
+  push:
+    branches:
+      - staging
+name: 🚀 Deploy website on push
+jobs:
+  web-deploy:
+    name: 🎉 Deploy
+    runs-on: ubuntu-latest
+    steps:
+    - name: 🚚 Get latest code
+      uses: actions/checkout@v4
+
+    - name: 🧹 Remove VCS/CI metadata before deploy
+      # The FTP action walks the checkout to build its file list; scanning the
+      # packed .git store throws "ENOENT: scandir '.git/objects/XX'". The action
+      # tracks changes via its own server-side state file (not git), so dropping
+      # .git/.github here is safe and keeps them off the server.
+      run: rm -rf .git .github
+
+    - name: 📂 Sync files
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+      with:
+        server: ftp.erabooksonline.com
+        username: ${{ secrets.ftp_username }}
+        password: ${{ secrets.ftp_password }}
+        server-dir: /public_html/wp-content/themes/erabooksonline-child/
+        exclude: |
+          **/.git*
+          **/.git*/**
+          **/node_modules/**
+          # local dev guidance — tracked in git so the PR reviewer reads it,
+          # but there is no reason to publish it to the web server
+          CLAUDE.md

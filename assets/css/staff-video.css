@@ -1,0 +1,111 @@
+.staff-video-wrap
+{
+	display: grid;
+	grid-template-columns: .7fr 1.3fr;
+	gap: 40px;
+	align-items: start;
+	line-height: 1.6em;
+	margin: 40px 0;
+}
+
+.staff-video-wrap .text p {
+	margin: 20px 0;
+}
+
+.staff-video-wrap .video {
+	box-sizing: border-box;
+	cursor: pointer;
+}
+
+.staff-video-wrap .video video {
+	display: block;
+	width: 100%;
+	cursor: pointer;
+}
+
+/* Vimeo embed — same responsive 16:9 player as single-book.php (book.css),
+   repeated here because book.css is not enqueued on this template */
+.staff-video-wrap .video-wrapper {
+	position: relative;
+	padding-top: 56.25%;   /* 16:9 aspect ratio */
+	height: 0;
+	overflow: hidden;
+	border-radius: 10px;
+}
+
+.staff-video-wrap .video-wrapper iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.staff-video-wrap ul {
+	list-style-type: circle;
+	padding-left: 40px;
+}
+
+/*
+	----------------------------------------------------------------
+	1400px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1400px) {
+
+}
+
+/*
+	----------------------------------------------------------------
+	1200px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1200px) {
+
+	.staff-video-wrap {
+		grid-template-columns: 0.8fr 1.2fr;
+		gap: 20px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	1000px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1000px) {
+
+	.staff-video-wrap {
+		grid-template-columns: 1fr;
+	}
+
+	.staff-video-wrap {
+		margin: 0 0 20px 0;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	800px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 800px) {
+
+}
+
+/*
+	----------------------------------------------------------------
+	480px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 480px) {
+
+}

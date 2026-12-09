@@ -1,0 +1,734 @@
+/*
+	----------------------------------------------------------------
+	Single-book sidebar — Learning, Related Activities + "Up Next"
+	Ported from lote4kids sidebar-book.
+	----------------------------------------------------------------
+*/
+
+.sidebar {
+	line-height: 1.4em;
+}
+
+.sidebar__label {
+	font-size: 20px;
+	font-weight: 600;
+	margin: 0 0 15px 0;
+}
+
+.sidebar__item {
+	margin: 0 0 30px 0;
+}
+
+.sidebar__item a {
+	display: block;
+	font-size: 13px;
+	line-height: 1.4em;
+	font-weight: 500;
+	overflow: hidden;
+	color: inherit;
+	text-decoration: none;
+}
+
+.sidebar__item a:hover {
+	color: #ff9900;
+}
+
+.sidebar__item a img {
+	display: block;
+	width: 100%;
+}
+
+.sidebar__item .img__wrap {
+	position: relative;
+	overflow: hidden;
+}
+
+/*
+	----------------------------------------------------------------
+	Learning cards — patterned from the lote4kids "Reward-Driven
+	Learning" section (fixed-size cards in a flex row)
+	----------------------------------------------------------------
+*/
+
+.sidebar__item.learning .sidebar__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 15px;
+}
+
+/* lock each card to a fixed size so it never resizes with the viewport */
+.sidebar__item.learning .sidebar__links a {
+	flex: 0 0 90px;
+	width: 90px;
+	text-align: center;
+	align-self: start;   /* stay image-height, don't stretch */
+}
+
+/* the card art sits in a <picture> (animated + reduced-motion still) */
+.sidebar__item.learning .sidebar__links a picture {
+	display: block;
+}
+
+.sidebar__item.learning .sidebar__links a img {
+	display: block;
+	height: auto;
+	width: 100%;
+	margin: 0;
+	border-radius: 8px;
+	transition: transform .25s ease;
+}
+
+.sidebar__item.learning .sidebar__links a:hover img {
+	transform: scale(1.05);
+}
+
+/* subtle spine shadow on flipbook covers */
+.sidebar__item .img__wrap.flipbook::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 80px;
+	pointer-events: none;
+	background: linear-gradient(
+		to right,
+		rgba(0, 0, 0, 0.18),
+		rgba(0, 0, 0, 0.10) 35%,
+		rgba(0, 0, 0, 0.03) 70%
+	);
+}
+
+/* play badge on video (read-along) covers */
+.sidebar__item .img__wrap i {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	border: 2px solid #ffffff;
+	color: #ffffff;
+	border-radius: 10px;
+	padding: 3px;
+	font-weight: 700;
+	font-size: 12px;
+	background: rgba(0, 0, 0, 0.5);
+	transition: all .25s ease;   /* smooth hover into the orange state */
+}
+
+.sidebar__item.similar-books .img__wrap i {
+	padding: 5px;
+	font-size: 18px;
+}
+
+.sidebar__item.similar-books a:hover i {
+	background: #ff9900;
+	color: #ffffff;
+	border-color: #ffffff;
+}
+
+/*
+	----------------------------------------------------------------
+	Related activities — 2-col list of PDF-icon links (from lote4kids)
+	----------------------------------------------------------------
+*/
+
+.sidebar__item.related-activities .sidebar__links {
+	column-count: 2;
+	column-gap: 15px;
+}
+
+.sidebar__item.related-activities a {
+	display: grid;
+	grid-template-columns: 16px 1fr;
+	gap: 6px;
+	margin: 0 0 10px 0;
+	align-items: center;
+	break-inside: avoid;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/*
+	----------------------------------------------------------------
+	Similar books
+	----------------------------------------------------------------
+*/
+
+.sidebar__item.similar-books .sidebar__links {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 15px;
+}
+
+.sidebar__item.similar-books .img__wrap {
+	border-radius: 5px;
+	margin: 0 0 5px 0;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 0 4px rgba(0, 0, 0, 0.06);
+}
+
+.sidebar__item.similar-books a .english-title {
+	font-size: 14px;
+	margin: 5px 0 0 0;
+}
+
+/*
+	================================================================
+	MEDIA QUERIES
+	================================================================
+*/
+
+/*
+	----------------------------------------------------------------
+	1400px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1400px) {
+
+.sidebar__item.related-activities .sidebar__links {
+		column-count: 1;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	800px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 800px) {
+
+.sidebar__item.related-activities .sidebar__links {
+		column-count: 3;
+		column-gap: 15px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	600px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 600px) {
+
+.sidebar__item.related-activities .sidebar__links {
+		column-count: 2;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	1400px and up
+	----------------------------------------------------------------
+*/
+
+@media (min-width: 1400px) {
+
+.sidebar__item.related-activities.has-long-text .sidebar__links {
+		column-count: 1;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	Learning Dashboard (ported from lote4kids v2, trimmed for EBO —
+	no feathers, streaks or avatar; collections replace languages)
+	----------------------------------------------------------------
+*/
+
+/* small spinner used by the dashboard loading states (from lote4kids) */
+._loader-small {
+	width: 22px;
+	height: 22px;
+	border: 5px solid #ccc;
+	border-bottom-color: transparent;
+	border-radius: 50%;
+	display: block;
+	margin: auto;
+	box-sizing: border-box;
+	animation: spin 1s linear infinite;
+}
+
+/* fixed-height popup (same as lote4kids): the inner is a STATIC 70vh — it
+   never grows or shrinks with the data — and the content fills it and
+   scrolls internally, so nothing can spill past the white wrapper */
+.embed__overlay.learning-dashboard .embed__wrap {
+	max-width: 900px;
+}
+
+.learning-dashboard.embed__overlay .embed__wrap .embed__wrap__inner {
+	height: 70vh;
+	max-height: 70vh;
+	min-height: 400px;
+}
+
+.learning-dashboard.embed__overlay .embed__content {
+	height: 100%;
+	max-height: 100%;
+	overflow-y: auto;
+	/* NOT position:relative — .ld-loading must anchor to .embed__wrap__inner
+	   so it keeps covering the whole popup while this element scrolls */
+	padding: 40px;
+	box-sizing: border-box;
+}
+
+/* Stacking inside the popup while it loads: .ld-loading (10) covers the whole
+   .embed__wrap__inner, so anything that must stay visible needs to sit above it.
+   loading (10) < decorations (11) < close (12). */
+
+/* the decorations hang off the panel edges — without this the overlay clips the
+   half of each that overlaps the inner, so they pop in when loading finishes
+   (lote4kids doesn't show that because its overlay is confined to .embed__content) */
+.learning-dashboard.embed__overlay .embed__decoration,
+.learning-dashboard.embed__overlay .embed__decoration-2 {
+	z-index: 11;
+}
+
+/* keep the close button above the loading overlay so the popup can be
+   closed while it loads */
+.learning-dashboard.embed__overlay .embed__close {
+	z-index: 12;
+}
+
+.learning-dashboard[data-version="new"] .ld-loading {
+	position: absolute;
+	inset: 0;
+	background: #fff;
+	border-radius: 5px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 10;
+}
+
+.learning-dashboard[data-version="new"] .ld-loading ._loader-small {
+	width: 40px;
+	height: 40px;
+	border-width: 5px;
+}
+
+/* header */
+.learning-dashboard[data-version="new"] .ld-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 30px;
+}
+
+.learning-dashboard[data-version="new"] .ld-title {
+	font-weight: 500;
+	font-size: 18px;
+}
+
+.learning-dashboard[data-version="new"] .ld-title .head {
+	font-size: 25px;
+	margin: 0;
+}
+
+/* sections */
+.learning-dashboard[data-version="new"] .ld-section {
+	margin-bottom: 40px;
+}
+
+.learning-dashboard[data-version="new"] .ld-section:last-child {
+	margin-bottom: 0;
+}
+
+.learning-dashboard[data-version="new"] .ld-section__title {
+	font-weight: 500;
+	margin-bottom: 10px;
+	font-size: 18px;
+}
+
+.learning-dashboard[data-version="new"] .ld-section__title--with-action {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.learning-dashboard[data-version="new"] .ld-section .section-cta {
+	margin: 15px 0 0 0;
+	width: fit-content;
+}
+
+.learning-dashboard[data-version="new"] .ld-section .section-cta a:hover {
+	color: #1E1E1E;
+}
+
+/* SECTION 1: tiles (3 across; EBO yellow instead of the l4k green) */
+.learning-dashboard[data-version="new"] .ld-tiles {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 15px;
+}
+
+.learning-dashboard[data-version="new"] .ld-tile {
+	background: #fff6d9;
+	border: 2px solid var(--ebo-yellow);
+	padding: 15px;
+	border-radius: 0 35px 0 35px;
+	text-align: center;
+	min-width: 0;
+	transition: all 0.2s ease;
+}
+
+.learning-dashboard[data-version="new"] .ld-tile .icon {
+	font-size: 20px;
+	display: inline-block;
+}
+
+.learning-dashboard[data-version="new"] .ld-tile .label {
+	font-size: 24px;
+	font-weight: 600;
+	margin: 10px 0;
+}
+
+.learning-dashboard[data-version="new"] .ld-tile .value {
+	font-weight: 500;
+	margin: 8px 0 0 0;
+	font-size: 16px;
+	color: #666;
+}
+
+/* SECTION 2: continue your stories */
+.learning-dashboard[data-version="new"] .ld-stories {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 15px;
+	align-items: stretch;
+}
+
+.learning-dashboard[data-version="new"] .ld-story {
+	background: transparent;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	text-decoration: none;
+	color: inherit;
+	display: block;
+	min-width: 0;
+}
+
+.learning-dashboard[data-version="new"] .ld-story:hover {
+	transform: translateY(-3px);
+}
+
+.learning-dashboard[data-version="new"] .ld-story__media {
+	position: relative;
+	margin: 0 0 5px 0;
+}
+
+.learning-dashboard[data-version="new"] .ld-story img,
+.learning-dashboard[data-version="new"] .ld-story .ld-story__img--placeholder {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	object-position: top;   /* portrait covers show their upper part, not the middle */
+	box-shadow: 0 4px 12px rgba(0,0,0,0.08), 0 0 4px rgba(0,0,0,0.06);
+	border-radius: 5px;
+}
+
+.learning-dashboard[data-version="new"] .ld-story .ld-story__img--placeholder {
+	background: #e8e8e8;
+}
+
+.learning-dashboard[data-version="new"] .ld-story:not(.ld-story--see-all) .ld-story__media i {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	border: 2px solid #ffffff;
+	color: #ffffff;
+	border-radius: 10px;
+	padding: 5px;
+	font-weight: 700;
+	font-size: 18px;
+	background: rgba(0, 0, 0, 0.5);
+	transition: all .25s ease;
+}
+
+.learning-dashboard[data-version="new"] .ld-story:not(.ld-story--see-all):hover .ld-story__media i {
+	background: #f90;
+}
+
+.learning-dashboard[data-version="new"] .ld-story-title {
+	font-size: 16px;
+	font-weight: 400;
+	margin: 10px 0 0 0;
+}
+
+.learning-dashboard[data-version="new"] .ld-story-collection {
+	font-size: 12px;
+	color: #666;
+}
+
+.learning-dashboard[data-version="new"] .ld-story--see-all {
+	color: inherit;
+	text-align: center;
+}
+
+.learning-dashboard[data-version="new"] .ld-story--see-all .ld-story__media {
+	background: #f7f7f7;
+	border-radius: 5px;
+	box-shadow: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.learning-dashboard[data-version="new"] .ld-story--see-all .ld-story__see-all-arrow {
+	display: flex;
+	align-items: center;
+	color: #999;
+	font-size: 48px;
+	line-height: 1;
+	transition: color .25s ease;
+}
+
+.learning-dashboard[data-version="new"] .ld-story--see-all:hover .ld-story__see-all-arrow {
+	color: #f90;
+}
+
+.learning-dashboard[data-version="new"] .ld-empty {
+	text-align: center;
+	padding: 20px;
+}
+
+/* SECTION 3: playlists progress */
+.learning-dashboard[data-version="new"] .ld-progress-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.ld-showall-btn {
+	font-size: 11px;
+	background: none;
+	border: 1px solid #ccc;
+	color: inherit;
+	border-radius: 20px;
+	padding: 2px 10px;
+	cursor: pointer;
+	opacity: 0.7;
+	transition: opacity 0.15s;
+}
+
+.ld-showall-btn:hover { opacity: 1; }
+
+.ld-progress-card {
+	display: block;
+	background: #ffffff;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+	padding: 10px 12px;
+	text-decoration: none;
+	color: inherit;
+	transition: box-shadow 0.15s, color 0.15s ease;
+}
+
+.ld-progress-card:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.ld-pc--hidden { display: none !important; }
+
+.ld-pc__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 4px;
+}
+
+.ld-pc__lang {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	min-width: 0;
+}
+
+.ld-pc__count {
+	font-size: 11px;
+	color: #999;
+	flex-shrink: 0;
+}
+
+.ld-pc__bar {
+	background: #e0e0e0;
+	border-radius: 4px;
+	height: 6px;
+	overflow: hidden;
+}
+
+.ld-pc__bar-fill {
+	height: 100%;
+	background: linear-gradient(to right, #67AD5B, #4994EC);
+	border-radius: 4px;
+	transition: width 0.4s ease;
+}
+
+.ld-empty-msg {
+	font-size: 12px;
+	opacity: 0.5;
+	text-align: center;
+	padding: 8px 0;
+}
+
+/* SECTION 4: explore other collections (adapted from the l4k language grid) */
+.learning-dashboard[data-version="new"] .ld-collection-grid {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 20px 18px;
+	margin-top: 15px;
+}
+
+.learning-dashboard[data-version="new"] .ld-collection-card {
+	border: 1px solid #ccc;
+	text-align: center;
+	text-decoration: none;
+	color: inherit;
+	padding: 8px;
+	background: #f5f5f5;
+	border-radius: 5px;
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.learning-dashboard[data-version="new"] .ld-collection-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+.learning-dashboard[data-version="new"] .ld-collection-card img {
+	width: 82%;
+	max-width: 120px;
+	margin: 0 auto;
+	aspect-ratio: 4 / 3;
+	object-fit: contain;
+	border-radius: 10px;
+	display: block;
+}
+
+.learning-dashboard[data-version="new"] .ld-collection-card span {
+	display: block;
+	margin-top: 10px;
+	font-size: 14px;
+	line-height: 1.35;
+	color: #444;
+}
+
+/* SECTION 5: for grown-ups */
+.learning-dashboard[data-version="new"] .ld-grownups__toggle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 500;
+	font-size: 18px;
+	margin-bottom: 10px;
+	cursor: pointer;
+	user-select: none;
+}
+
+.learning-dashboard[data-version="new"] .ld-grownups__toggle:hover {
+	color: #f90;
+}
+
+.learning-dashboard[data-version="new"] .ld-grownups__arrow {
+	display: inline-flex;
+	align-items: center;
+}
+
+.learning-dashboard[data-version="new"] .ld-grownups__body {
+	display: none;
+	padding-top: 12px;
+}
+
+.learning-dashboard[data-version="new"] .ld-grownups__list {
+	list-style: disc;
+	padding-left: 18px;
+	margin: 0;
+}
+
+.learning-dashboard[data-version="new"] .ld-grownups__list li {
+	line-height: 1.8;
+}
+
+.learning-dashboard[data-version="new"] .ld-grownups__list li span {
+	font-weight: 600;
+	color: #222;
+}
+
+/*
+	----------------------------------------------------------------
+	Learning Dashboard — graduated responsive scale (pattern from lote4kids):
+	stories & collections step down 5 -> 4 -> 3 -> 2, tiles 3 -> 2, and the
+	popup padding / tile text shrink on smaller screens.
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1000px) {
+
+	.learning-dashboard[data-version="new"] .ld-stories {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	.learning-dashboard[data-version="new"] .ld-collection-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	/* stack the tile icon above its label so the tiles stay compact */
+	.learning-dashboard[data-version="new"] .ld-tile .icon {
+		display: block;
+		margin: 0 0 6px 0;
+	}
+
+}
+
+@media (max-width: 800px) {
+
+	.learning-dashboard[data-version="new"] .ld-tiles {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.learning-dashboard[data-version="new"] .ld-stories {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.learning-dashboard[data-version="new"] .ld-collection-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	/* tighter popup padding + smaller tile text so the 2-col tiles fit cleanly */
+	.learning-dashboard.embed__overlay .embed__content {
+		padding: 20px;
+	}
+
+	.learning-dashboard[data-version="new"] .ld-tile {
+		padding: 10px;
+	}
+
+	.learning-dashboard[data-version="new"] .ld-tile .label {
+		font-size: 20px;
+	}
+
+	.learning-dashboard[data-version="new"] .ld-tile .value {
+		font-size: 13px;
+	}
+
+}
+
+@media (max-width: 480px) {
+
+	.learning-dashboard[data-version="new"] .ld-stories {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.learning-dashboard[data-version="new"] .ld-collection-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+}

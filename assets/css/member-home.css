@@ -1,0 +1,380 @@
+/*
+	----------------------------------------------------------------
+	Member Home (round 11 redesign)
+	Collections in a left nav, the member's Learning Journey as the hero,
+	Continue Reading below. The page background follows the zone the
+	map is showing (see below). Colours chosen for WCAG 2 AA;
+	ratios noted where they aren't obvious.
+	----------------------------------------------------------------
+*/
+
+/*
+	----------------------------------------------------------------
+	Background: follows the map. journey-background.js samples the colours of
+	the zone the journey slider is showing and sets --jz-bg-1/2/3 on <body>
+	(lightened so the page's dark text stays AA); journey-slider.css
+	registers them as colours so the gradient fades from one zone to the next. The body::before
+	layer in style.css inherits it, so the accessibility filters still
+	reach it.
+	Until the first zone has been read (or if it can't be), the colours come
+	from where the member is on the journey (body.mh-band-*, from
+	ebo_lj_memberBackgroundBand()): journeys 1-3 blue and green (agreed),
+	the zone-* ones matched to each zone's art.
+	----------------------------------------------------------------
+*/
+
+body.page-template-page-templatespage-member-home-php {
+	background-color: #b8e0f0;
+	background-image: linear-gradient(180deg, var(--jz-bg-1) 0%, var(--jz-bg-2) 55%, var(--jz-bg-3) 100%);
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+	transition: --jz-bg-1 0.9s ease, --jz-bg-2 0.9s ease, --jz-bg-3 0.9s ease;
+}
+
+body.mh-band-zone-1 { --jz-bg-1: #b3e0a0; --jz-bg-2: #d9ec8a; --jz-bg-3: #9ccc65; }   /* meadow */
+body.mh-band-zone-2 { --jz-bg-1: #fbe3b0; --jz-bg-2: #f6c983; --jz-bg-3: #e9a85c; }   /* desert */
+body.mh-band-zone-3 { --jz-bg-1: #ffd8c2; --jz-bg-2: #f5a98a; --jz-bg-3: #e0806a; }   /* lava */
+body.mh-band-zone-4 { --jz-bg-1: #e3f3fb; --jz-bg-2: #c4e3f3; --jz-bg-3: #a3cfe6; }   /* frost */
+body.mh-band-zone-5 { --jz-bg-1: #bdeee3; --jz-bg-2: #8fd9c4; --jz-bg-3: #5fbf9f; }   /* tropical */
+body.mh-band-zone-6 { --jz-bg-1: #fde7c4; --jz-bg-2: #f3c58c; --jz-bg-3: #d99a5b; }   /* autumn */
+
+@media (prefers-reduced-motion: reduce) {
+	body.page-template-page-templatespage-member-home-php { transition: none; }
+}
+
+.member-home-wrap {
+	--mh-ink: #1f1f1f;
+	--mh-shadow: 0 4px 16px rgba(26, 26, 24, 0.12);
+	--mh-shadow-sm: 0 2px 8px rgba(26, 26, 24, 0.10);
+	--mh-stroke: #3f4a3c;          /* tile + card edges: 9.3:1 on white */
+
+	padding: 24px 0 48px;
+	color: var(--mh-ink);
+}
+
+/*
+	----------------------------------------------------------------
+	Layout: left nav (20-25% of the page) | journey
+	----------------------------------------------------------------
+*/
+
+/* the rail and the journey stand the same height: the rail's content sets
+   the row, and the journey stretches to it (journey-slider.js then fits
+   the map to that height -- see the --js-fit block below) */
+.mh-split {
+	display: grid;
+	grid-template-columns: clamp(250px, 23%, 340px) minmax(0, 1fr);
+	gap: 20px;
+	align-items: stretch;
+}
+
+/*
+	----------------------------------------------------------------
+	Journey (shared slider look in journey-slider.css)
+	----------------------------------------------------------------
+*/
+
+/* side by side with the rail (above 1000px): the map fills the rail's
+   height instead of keeping its own shape. --js-fit tells
+   journey-slider.js to size the page from the height; the viewport has
+   no aspect-ratio here, so it adds nothing to the row's height itself. */
+@media (min-width: 1001px) {
+
+	.mh-journey {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.mh-journey .journey-slider__frame {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.mh-journey .journey-slider__viewport {
+		--js-fit: 1;
+		flex: 1;
+		min-height: 380px;
+		aspect-ratio: auto !important;   /* JS sets one inline when not fitting */
+	}
+
+}
+
+/* the level buttons under the map do the dots' job here */
+.mh-journey .journey-slider__levels:not([hidden]) ~ .journey-slider__dots {
+	display: none;
+}
+
+/* A locked book's popup (lj-lock-modal.css, the Learning Journey page's)
+   covers the map only, not the whole window: it lives inside the map's
+   frame, which clips its overlay to the frame's rounded corners, with the
+   box centred on the map. Above the arrows, chip and key (z-index 5). */
+.mh-journey .journey-slider__frame .lj-modal {
+	position: absolute;   /* (keeps lj-lock-modal.css's 24px padding: room for the box's overhanging close button) */
+	z-index: 10;
+}
+
+/* "Learning Journey" — opens the full Learning Journey page */
+.mh-journey__chip {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	z-index: 5;
+	padding: 8px 14px;
+	border-radius: 999px;
+	background: rgba(26, 26, 24, 0.9);
+	color: #fff;
+	font-size: 14px;
+	font-weight: 700;
+	text-decoration: none;
+	box-shadow: var(--mh-shadow-sm);
+}
+
+.mh-journey__chip:hover {
+	background: #1a1a18;
+	color: #fff;
+}
+
+.mh-journey__chip:focus-visible {
+	outline: 3px solid #0b57d0;
+	outline-offset: 3px;
+}
+
+.mh-journey__legend {
+	position: absolute;
+	left: 14px;
+	bottom: 14px;
+	z-index: 5;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.mh-journey__legend li {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 10px;
+	border-radius: 999px;
+	background: #fff;
+	box-shadow: var(--mh-shadow-sm);
+	font-size: 12px;
+	font-weight: 700;
+	color: #3a3835;
+}
+
+.mh-key {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	flex: 0 0 auto;
+}
+
+.mh-key.is-here   { background: #ffd166; box-shadow: 0 0 0 2px #ffb300; }
+.mh-key.is-done   { background: #2e7d32; }
+.mh-key.is-locked { background: #3a3835; }
+
+/*
+	----------------------------------------------------------------
+	Continue Reading -- the books the member has already read
+	(ebo_getContinueReading)
+	----------------------------------------------------------------
+*/
+
+.mh-reading {
+	margin-top: 28px;
+}
+
+.mh-section-title {
+	margin: 0 0 12px;
+	font-size: 20px;
+	font-weight: 700;
+	color: #2c2a27;
+}
+
+/* all on one row, no scrolling (--mh-picks: the columns, set in the
+   template -- six, so a short list keeps the cards their usual size) */
+.mh-reading__row {
+	list-style: none;
+	margin: 0;
+	padding: 4px 0 12px;
+	display: grid;
+	grid-template-columns: repeat(var(--mh-picks, 5), minmax(0, 1fr));
+	gap: 16px;
+}
+
+.mh-reading__row li {
+	min-width: 0;
+}
+
+.mh-book {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 10px;
+	background: #fff;
+	border: 3px solid var(--mh-stroke);
+	border-radius: 16px;
+	box-shadow: var(--mh-shadow);
+	text-decoration: none;
+	color: var(--mh-ink);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mh-book:hover,
+.mh-book:focus-visible {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(26, 26, 24, 0.18);
+}
+
+.mh-book:focus-visible {
+	outline: 3px solid #0b57d0;
+	outline-offset: 3px;
+}
+
+/* Each cover at its own shape, the full width of the card -- never cropped
+   or stretched. Cards on the same row share three rows of the grid (label,
+   cover, title) through subgrid, so the cover row is as tall as the row's
+   tallest cover (a portrait one, when there is one): a landscape cover sits
+   vertically centred in that height, and the labels on top and the titles
+   at the foot line up across the row. Without subgrid the cards stack as a plain column. */
+.mh-book__cover {
+	display: flex;
+	align-items: center;
+}
+
+.mh-book__cover img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 10px;
+	background: #f1eee6;   /* while the cover loads */
+	transition: transform 0.2s ease;
+}
+
+.mh-book:hover .mh-book__cover img,
+.mh-book:focus-visible .mh-book__cover img {
+	transform: scale(1.03);
+}
+
+@supports (grid-template-rows: subgrid) {
+
+	.mh-reading__row .mh-book {
+		display: grid;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+		row-gap: 8px;
+	}
+
+	/* the li is the grid item; the card inside it spans the same three rows */
+	.mh-reading__row > li {
+		display: grid;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+	}
+
+	/* (.mh-reading__row for the weight to beat the plain rules further down)
+	   A label sits at the foot of its row, just above its cover, so the gap
+	   to the cover is the same when a neighbour's longer name wraps to two
+	   lines; centred across, a pill rather than the card's full width. */
+	.mh-reading__row .mh-book__collection { align-self: end; justify-self: center; }
+	.mh-reading__row .mh-book__title { align-self: start; }
+
+}
+
+.mh-book__title {
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.3;
+	text-align: center;
+}
+
+/* which collection it's from, in that collection's colour; the text is
+   ebo_getContrastColor()'s black or white for it */
+.mh-book__collection {
+	align-self: center;
+	max-width: 100%;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.3;
+	text-align: center;
+	overflow-wrap: anywhere;   /* a long name ("Traditional Tales Library") wraps rather than being cut off */
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mh-book, .mh-book__cover img { transition: none; }
+}
+
+/*
+	================================================================
+	MEDIA QUERIES
+	================================================================
+*/
+
+/*
+	----------------------------------------------------------------
+	1000px snap — collections go across the top in one row
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1000px) {
+
+	.mh-split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	800px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 800px) {
+
+	.member-home-wrap ._maxwrap {
+		padding: 0 16px;
+	}
+
+	/* the key sits under the map rather than over a phone-sized one */
+	.mh-journey .journey-slider__frame {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.mh-journey__legend {
+		position: static;
+		order: 2;
+		padding: 8px;
+		justify-content: center;
+	}
+
+	.mh-journey__chip {
+		top: 10px;
+		right: 10px;
+		font-size: 13px;
+	}
+
+	/* five or six across is too small on a phone: they wrap, three a row */
+	.mh-reading__row {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+}
+
+@media (max-width: 480px) {
+
+	.mh-reading__row {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+}

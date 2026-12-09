@@ -1,0 +1,870 @@
+/*
+	----------------------------------------------------------------
+	Single Book — video embed + book info + sidebar
+	Layout matches lote4kids single-book.
+	----------------------------------------------------------------
+*/
+
+.main-mid.book {
+	padding: 40px 0 20px 0;
+}
+
+.book-wrap {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 60px;
+	align-items: start;
+	margin: 0 0 50px 0;
+}
+
+.book-parent__wrapper {
+	overflow: hidden;
+}
+
+/*
+	----------------------------------------------------------------
+	Flipbook (ported exactly from lote4kids book.css)
+	----------------------------------------------------------------
+*/
+
+.flipbook-parent {
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 65px 40px;
+    overflow: hidden;
+}
+
+.flipbook-wrapper {
+	position: relative;
+	display: inline-block;
+	margin: 0 auto;
+	width: 100%;
+	max-width: 100%;
+	overflow: hidden;
+}
+
+.flipbook-wrapper__loading {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: #ffffff;
+	color: white;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 50px;
+	display: block;
+	z-index: 9;
+}
+
+.flipbook-wrapper__loading ._loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#flipbook {
+	width: 1000px;
+	height: 600px;
+	overflow: hidden;
+	position: relative;
+	display: block;
+	cursor: pointer;
+}
+
+#flipbook .sheet {
+	background: white;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	border: 1px solid rgba(0, 0, 0, 0.11);
+}
+
+#flipbook .hard {
+	color: #fff;
+	font-weight: bold;
+	border: none;
+}
+
+#flipbook .sheet img {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.flipbook-controls {
+	text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+	gap: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flipbook-controls #flipbook-btn-refresh 			{ order: 1 }
+.flipbook-controls #flipbook-btn-autoplay 			{ order: 2 }
+.flipbook-controls #flipbook-btn-audio 				{ order: 3 }
+.flipbook-controls .flipbook-audio 					{ order: 4 }
+.flipbook-controls #flipbook-btn-audio-bilingual 	{ order: 5 }
+.flipbook-controls .flipbook-audio-bilingual 		{ order: 6 }
+.flipbook-controls #flipbook-btn-prev 				{ order: 7 }
+.flipbook-controls #flipbook-btn-next 				{ order: 8 }
+.flipbook-controls #flipbook-btn-rtl 				{ order: 9 }
+.flipbook-controls #flipbook-btn-ltr 				{ order: 10 }
+.flipbook-controls #flipbook-btn-fullscreen 		{ order: 11 }
+
+.flipbook-controls.rtl #flipbook-btn-prev { order: 8; transform: rotate(180deg); }
+.flipbook-controls.rtl #flipbook-btn-next { order: 7; transform: rotate(180deg); }
+
+.flipbook-controls.rtl #flipbook-btn-prev::after { transform: rotate(-180deg) scale(1); bottom: 52px; }
+.flipbook-controls.rtl #flipbook-btn-next::after { transform: rotate(-180deg) scale(1); bottom: 52px; }
+
+.flipbook-controls.rtl #flipbook-btn-prev:hover,
+.flipbook-controls.rtl #flipbook-btn-next:hover {
+	transform: rotate(180deg) scale(1.1);
+}
+
+.flipbook-controls.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.flipbook-controls button {
+	background: none;
+	border: none;
+	font-size: 3rem;
+	margin: 0 10px;
+	color: #222222;
+	position: relative;
+	margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flipbook-controls button:hover {
+	transform: scale(1.1);
+}
+
+.flipbook-controls button i {
+	font-weight: 700;
+    background: #cccccc;
+    border-radius: 15px;
+    border: 1px solid #222222;
+    font-size: 26px;
+    padding: 5px 15px;
+    box-shadow: 0em .15em .65em 0em rgba(0,0,0,.25);
+    cursor: pointer;
+    height: 26px;
+    transition: all .25s ease;
+}
+
+.flipbook-controls button:hover i {
+	background: #bbb;
+}
+
+.flipbook-controls button span {
+	font-size: 18px;
+	font-weight: normal;
+}
+
+.flipbook-controls button img {
+	width: 55px;
+	display: block;
+	cursor: pointer;
+}
+
+.flipbook-controls button.disabled i {
+	border: 1px solid #cccccc;
+    color: #aaa;
+    cursor: default;
+}
+
+
+.flipbook-controls button::after {
+	content: attr(data-tooltip);
+	position: absolute;
+	bottom: -80%; /* below the link */
+	background: #efefef;
+	color: #222222;
+	padding: 3px 8px;
+	border-radius: 3px;
+	border: 1px solid #cccccc;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s;
+	font-size: 12px;
+	line-height: 12px;
+}
+
+.flipbook-controls button:hover::after {
+	opacity: 1;
+}
+
+.flipbook-audio audio,
+.flipbook-audio-bilingual audio {
+	display: none;
+	height: 38px;
+}
+
+/*
+	----------------------------------------------------------------
+	Flipbook fullscreen styles
+	----------------------------------------------------------------
+*/
+
+.flipbook-parent.is-fullscreen {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 99999; /* high enough to clear header/nav/overlays */
+    background: #000;
+	background-size: 100% 100%; /* stretches image to fill both axes */
+	background-position: center;
+	background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.flipbook-parent.is-fullscreen #flipbook {
+    transform-origin: center center;
+    transform: scale(var(--fb-scale, 1)) !important;
+    flex-shrink: 0;
+}
+
+/*
+	----------------------------------------------------------------
+	Embedded (book_type = embedded) — raw embed_code iframe
+	----------------------------------------------------------------
+*/
+
+.embedded-wrapper {
+	display: flex;
+	justify-content: center;
+	margin: 0 0 20px 0;
+}
+
+/* sensible default size; embeds with their own inline style keep it */
+.embedded-wrapper iframe {
+	width: 100%;
+	height: 600px;
+	max-width: 100%;
+	border: 0;
+	border-radius: 10px;
+}
+
+/*
+	----------------------------------------------------------------
+	Video (16:9)
+	----------------------------------------------------------------
+*/
+
+.video-wrapper {
+	position: relative;
+	padding-top: 56.25%;   /* 16:9 aspect ratio */
+	height: 0;
+	overflow: hidden;
+	margin: 0 0 20px 0;
+	border-radius: 10px;
+}
+
+.video-wrapper iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+/*
+	----------------------------------------------------------------
+	Actions (copy link + playback reminder) — from lote4kids book.css
+	----------------------------------------------------------------
+*/
+
+.actions-wrapper {
+	float: right;
+	position: relative;
+	line-height: 1.3em;
+	font-size: 14px;
+	margin-left: 30px;
+	max-width: 290px;
+}
+
+.action-item {
+	position: relative;
+	padding: 10px 15px;
+	border-radius: 5px;
+	width: fit-content;
+	display: inline-block;
+	transition: all .25s ease;
+}
+
+.action-item.playback-reminder {
+	color: #222222;
+	display: block;
+	margin: 0 0 15px 0;
+	background: rgba(255, 255, 255, 0.5);
+}
+
+/*
+	----------------------------------------------------------------
+	Book details section
+	----------------------------------------------------------------
+*/
+
+.book-info {
+	overflow: hidden;
+	width: auto;
+}
+
+/* "Read it your way" — "Read in:" format buttons under the player (from lote4kids).
+   .book-info is overflow: hidden, so the top padding keeps the ._btn hover lift
+   and shadow from clipping. */
+.ebo-book-versions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding: 10px 0 16px;
+	font-size: 14px;
+}
+
+.ebo-book-versions > strong {
+	font-size: 20px;
+}
+
+.ebo-book-versions__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.ebo-book-versions__links ._btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	height: 44px;
+	box-sizing: border-box;
+}
+
+.ebo-book-versions__links ._btn i {
+	font-size: 17px;
+	line-height: 1;
+}
+
+.book-info h1,
+.book-info .views,
+.book-info .date,
+.book-info .description {
+	margin: 0;
+	line-height: 1.5em;
+}
+
+.book-info h1 {
+	margin: 0 0 10px 0;
+	font-weight: 600;
+}
+
+.book-info .meta {
+	margin: 0 0 10px 0;
+	display: inline-flex;
+	gap: 10px;
+	width: 100%;
+	flex-wrap: wrap;
+}
+
+.book-info .meta span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: rgba(255, 255, 255, 0.5);
+	padding: 3px 10px;
+	border-radius: 5px;
+	font-size: 14px;
+	white-space: nowrap;
+	box-sizing: border-box;
+	min-height: 27px;
+}
+
+.book-info .description {
+	font-weight: 400;
+	margin: 5px 0 0 0;
+	line-height: 1.5em;
+}
+
+.book-info .description i,
+.book-info .description em {
+	font-weight: 400;
+	color: #666;
+	margin: 0 0 2px 0;
+	display: block;
+}
+
+.book-info .description > i:first-of-type {
+	display: block;
+}
+
+/* hide the leading <br> from nl2br() so the description doesn't start with a gap */
+.book-info .description > br:first-of-type {
+	display: none;
+}
+
+/* quiz + learning-tool popups need room for the 840px embed (same as lote4kids book.css) */
+.embed__overlay.quiz .embed__wrap,
+.embed__overlay.tool .embed__wrap {
+	max-width: 850px !important;
+}
+
+@media (max-width: 850px) {
+	.embed__overlay.quiz .iframe__wrap iframe {
+		width: 100% !important;
+		max-width: 100%;
+		height: max(250px, 54vw) !important;
+	}
+}
+
+/* reading assessment popup is deliberately bigger than the quiz. The CMS embed
+   sizes the iframe; this caps the popup at 1110px and keeps a fixed-px iframe
+   from spilling past the popup on smaller screens. */
+.embed__overlay.assessment .embed__wrap {
+	max-width: 1110px !important;
+}
+
+/* the base inner box caps at 70vh, so a taller embed spilled out the bottom of
+   the white popup. Lift the cap here and clamp the iframe to what's left after
+   the inner padding (20px top + 5px bottom), whatever height the CMS embed sets. */
+.embed__overlay.assessment .embed__wrap .embed__wrap__inner {
+	max-height: 85vh;
+}
+
+.embed__overlay.assessment .iframe__wrap iframe {
+	max-width: 100%;
+	max-height: calc(85vh - 25px);
+	display: block;
+}
+
+/*
+	----------------------------------------------------------------
+	Comment form - overwrite WPDiscuz styles (copied from lote4kids)
+	----------------------------------------------------------------
+*/
+
+.wc_name-wrapper,
+.wc_email-wrapper {
+    display: none !important;
+}
+
+.comments {
+	position: relative;
+	width: 100%;
+}
+
+#wpdiscuz-comment-message {
+	top: 10px !important;
+	right: 0px !important;
+    position: absolute !important;
+    background: none !important;
+    color: red !important;
+    padding: 0 !important;
+}
+
+.wpdiscuz-message-error {
+    background: none !important;
+    color: red !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    text-align: right !important;
+}
+
+#wpdcom .wc_comm_submit.wpd-prim-button {
+	display: inline-block;
+	background: var(--ebo-yellow);
+	padding: 14px 20px;
+	font-size: 16px;
+	box-shadow: 0em .15em .65em 0em rgba(0,0,0,.25);
+	border-radius: 10px;
+	text-align: center;
+	font-weight: 500;
+	line-height: 1em;
+	cursor: pointer;
+	color: #1e1e1e;
+	box-sizing: border-box;
+	white-space: nowrap;
+
+	font-family: "Poppins", sans-serif !important;
+	letter-spacing: 0px !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    transition: all .25s ease;
+}
+
+#wpdcom .wc_comm_submit.wpd-prim-button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0em .35em 1em rgba(0,0,0,.3);
+	background: var(--ebo-yellow-hover);
+	text-decoration: none !important;
+}
+
+#wpdcom .wpd-comment-footer {
+	display: none !important;
+}
+
+#wpdcom.wpd-layout-2 .wpd-form .wpdiscuz-textarea-wrap textarea {
+	height: 64px !important;
+}
+
+#wpdcom .wpd-blog-guest .wpd-comment-author,
+#wpdcom .wpd-blog-guest .wpd-comment-author a {
+	color: #222222 !important;
+}
+
+#comments,
+#wpdcom {
+	margin: 0 !important;
+	max-width: 100% !important;
+}
+
+#wpdcom .wpd-form-head {
+	display: none !important;
+}
+
+#wpdcom .wpd-form-wrap {
+	margin-top: 20px !important;
+}
+
+#wpdcom.wpd-layout-2 .wpd-comment {
+	margin-bottom: 0 !important;
+}
+
+#wpdcom .wpd-thread-head {
+	border-bottom: 0px !important;
+}
+
+#wpdcom .wpd-comment .wpd-comment-right {
+	padding-bottom: 15px !important;
+    flex-grow: 0 !important;
+    width: 100% !important;
+    background: #efefef !important;
+    padding: 15px 20px !important;
+    margin-bottom: 10px !important;
+    border-radius: 5px !important;
+    position: relative;
+}
+
+#wpdcom .wpd-comment-text {
+	margin: 10px 0 0 0 !important;
+	padding: 0 0 0 0 !important;
+}
+
+#wpdiscuz-loading-bar {
+	display: none !important;
+}
+
+#wpdcom .wpd-thread-list {
+	padding: 0 !important;
+	margin: 20px 0 0 0;
+}
+
+#wpdcom form {
+	width: 100% !important;
+}
+
+#wpdcom #wpd-threads {
+	margin-top: 0 !important;
+}
+
+#wpdcom .wpd-blog-post_author .wpd-comment-author,
+#wpdcom .wpd-blog-post_author .wpd-comment-author a {
+	color: #222222 !important;
+}
+
+#wpdcom .wpd-form .wpd-avatar img,
+#wpdcom .wpd-form .wpd-avatar img.avatar {
+	background: none !important;
+	border: none !important;
+}
+
+#wpdcom.wpd-layout-2 .wpd-form .wpd-avatar img,
+#wpdcom.wpd-layout-2 .wpd-form .wpd-avatar img.avatar {
+	max-width: 60px !important;
+	width: 60px !important;
+	height: 60px !important;
+}
+
+.custom_field_6939180959ceb-wrapper {
+	display: none !important;
+}
+
+.wpd-cf-label {
+	display: none !important;
+}
+
+.wpd-bottom-custom-fields {
+	padding: 0 !important;
+	margin: 0 !important;
+	position: absolute !important;
+	top: 30px !important;
+	right: 20px !important;
+}
+
+.wpd-cf-value {
+	padding: 0 !important;
+	color: #222222 !important;
+	text-align: right !important;
+	font-style: italic !important;
+	font-size: 15px !important;
+}
+
+#wpdcom .wpd-comment-text p {
+	margin: 0 !important;
+}
+
+#wpdcom .wpd-comment .wpd-blog-administrator {
+	margin-left: 40px !important;
+}
+
+#wpdcom.wpd-layout-2 .wpd-comment.wpd-reply .wpd-comment-wrap.wpd-blog-post_author {
+	border-left: 2px solid #f9bc38 !important;
+    border-radius: 0px 5px 5px 0px !important;
+    padding: 0px !important;
+    margin: 0 0 15px 0 !important;
+}
+
+#wpdcom.wpd-layout-2 .wpd-comment.wpd-reply .wpd-comment-wrap.wpd-blog-post_author .wpd-comment-right {
+	margin: 0px !important;
+}
+
+#wpdcom .wpd-comment .wpd-blog-administrator .wpd-avatar {
+	display: none !important;
+}
+
+#wpdcom.wpd-layout-2 .wpd-comment .wpd-avatar img,
+#wpdcom.wpd-layout-2 .wpd-comment .wpd-avatar img.avatar {
+	border-bottom: none !important;
+    border-radius: 50% !important;
+    padding: 4px !important;
+}
+
+/*
+	================================================================
+	MEDIA QUERIES
+	================================================================
+*/
+
+/*
+	----------------------------------------------------------------
+	1400px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1400px) {
+
+.book-wrap {
+		gap: 30px;
+		grid-template-columns: 1fr 250px;
+	}
+
+	.actions-wrapper {
+		max-width: 250px;
+	}
+
+	/* narrow column: scale label down so it stays on one line instead of wrapping/clipping */
+	.action-item__buttons ._btn {
+		white-space: nowrap;
+		font-size: 14px;
+		padding: 12px 14px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	1200px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1200px) {
+
+.actions-wrapper {
+		max-width: 200px;
+	}
+
+	/* tightest column: shrink the label a touch more so the longest one fits one line */
+	.action-item__buttons ._btn {
+		font-size: 13px;
+		padding: 12px 12px;
+	}
+
+	.flipbook-controls {
+		flex-wrap: wrap;
+	}
+
+	.flipbook-controls .flipbook-audio,
+	.flipbook-controls .flipbook-audio-bilingual {
+		order: 20;
+		flex-basis: 100%;
+	  	display: flex;
+  		justify-content: center;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	1000px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1000px) {
+
+.book-wrap {
+		grid-template-columns: 1fr 200px;
+	}
+
+	.flipbook-controls {
+		gap: 10px;
+	}
+
+	.flipbook-parent {
+		padding: 40px 30px 30px 30px;
+	}
+
+.actions-wrapper {
+		float: none;
+		margin: 0;
+		max-width: 100%;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		display: none;
+	}
+
+	.actions-wrapper .action-item.playback-reminder {
+		display: inline-block;
+	}
+
+	.actions-wrapper ._btn {
+		white-space: nowrap;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	800px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 800px) {
+
+.book-wrap {
+		display: block;
+		margin-bottom: 20px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	600px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 600px) {
+
+	/* drop the comments box padding so it uses the full width on small screens */
+	#wpdcom {
+		padding: 0 !important;
+	}
+
+.flipbook-controls {
+		gap: 4px;
+		flex-wrap: wrap;
+	}
+
+	.flipbook-controls button i {
+		height: 18px;
+		font-size: 18px;
+		padding: 5px 10px;
+	}
+
+	.flipbook-controls button img {
+		width: 44px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	Touch devices (no hover)
+	----------------------------------------------------------------
+*/
+
+@media (hover: none) {
+
+.flipbook-controls button::after {
+		display: none;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	Mark as Favorite / Want to Read buttons (ported from lote4kids book.css)
+	----------------------------------------------------------------
+*/
+
+.action-item__buttons ._btn.mark-favorite,
+.action-item__buttons ._btn.watch-later {
+	margin-bottom: 10px;
+}
+
+.action-item__buttons ._btn.mark-favorite.is-loading,
+.action-item__buttons ._btn.watch-later.is-loading {
+	background: #cccccc;
+	box-shadow: none;
+	pointer-events: none;
+	cursor: default;
+}
+
+.action-item__buttons ._btn.mark-favorite.is-favorite,
+.action-item__buttons ._btn.watch-later.is-saved {
+	background: #66BB6A;
+	cursor: pointer;
+}
+
+/* hover the marked buttons to reveal the "Unmark..." action in gray */
+.action-item__buttons ._btn.mark-favorite.is-favorite:hover,
+.action-item__buttons ._btn.watch-later.is-saved:hover {
+	background: #9e9e9e;
+}
+
+/* keep the "Removing..." state gray (overrides the marked green) */
+.action-item__buttons ._btn.mark-favorite.is-favorite.is-loading,
+.action-item__buttons ._btn.watch-later.is-saved.is-loading {
+	background: #9e9e9e;
+}

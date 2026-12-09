@@ -1,0 +1,405 @@
+/*
+	----------------------------------------------------------------
+	Teacher subscription signup (pattern from lote4kids)
+	Two-column form layout (details left, Stripe + trailing fields right)
+	----------------------------------------------------------------
+*/
+
+.teacher-wrap {
+	margin: 40px 0;
+}
+
+.teacher-wrap .text {
+	margin: 0 0 30px 0;
+}
+
+.teacher-wrap .wpforms-field-container {
+	display: flex;
+	gap: 40px;
+}
+
+.teacher-wrap .wpforms-field-container > .teacher-col-left,
+.teacher-wrap .wpforms-field-container > .teacher-col-right {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+/*
+	----------------------------------------------------------------
+	School/State + Country/Phone as 2 aligned columns at every width
+	(l4k does this with a WPForms Pro "Layout" field; EBO runs Lite, so
+	the same look is built here from the field order 2,10,5,4). Mirrors
+	the Email/Confirm-Email column scheme so all rows' column edges line
+	up: each column an exact 50% with inner-only 10px padding (= a
+	centered 20px gutter). The .teacher-col-left wrapper is created by
+	teacher-subscription.js.
+	----------------------------------------------------------------
+*/
+
+.teacher-wrap .teacher-col-left {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	/* the column is stretched to match the (taller) Stripe column; without this,
+	   align-content: stretch distributes that extra height between the field
+	   rows and every row gap grows (~29px instead of l4k's 15px) */
+	align-content: flex-start !important;
+}
+
+.teacher-wrap .teacher-col-left > div {
+	width: 100%;
+}
+
+.teacher-wrap .teacher-col-left > div[data-field-id="2"],
+.teacher-wrap .teacher-col-left > div[data-field-id="10"],
+.teacher-wrap .teacher-col-left > div[data-field-id="5"],
+.teacher-wrap .teacher-col-left > div[data-field-id="4"] {
+	width: 50% !important;
+	box-sizing: border-box !important;
+}
+
+/* left cells: School (2) + Country (5) */
+.teacher-wrap .teacher-col-left > div[data-field-id="2"],
+.teacher-wrap .teacher-col-left > div[data-field-id="5"] {
+	padding-right: 10px !important;
+}
+
+/* right cells: State (10) + Phone (4) */
+.teacher-wrap .teacher-col-left > div[data-field-id="10"],
+.teacher-wrap .teacher-col-left > div[data-field-id="4"] {
+	padding-left: 10px !important;
+}
+
+.teacher-wrap div.wpforms-container-full .wpforms-field.wpforms-field-checkbox ul li input+label {
+	padding-inline-start: 6px !important;
+	color: #222 !important;
+	font-weight: 300 !important;
+}
+
+/*
+	----------------------------------------------------------------
+	Teacher sign up form
+	----------------------------------------------------------------
+*/
+
+.teacher-form {
+	margin-top: 10px !important;
+}
+
+.teacher-form .wpforms-field-label {
+	display: block !important;
+	font-size: 14px !important;
+	margin: 0 0 5px 0 !important;
+	color: #222222 !important;
+	font-weight: 300 !important;
+}
+
+.teacher-form .wpforms-field {
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+.teacher-form textarea,
+.teacher-form input,
+.teacher-form select {
+	margin: 0 0 15px 0 !important;
+	padding: 12px !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+	border-radius: 5px !important;
+	border: 1px solid #cccccc !important;
+}
+
+.teacher-form input {
+	padding: 12px 15px;
+}
+
+.teacher-form input[type='checkbox'] {
+	border: none !important;
+}
+
+.teacher-form .wpforms-field select {
+	line-height: 1em !important;
+}
+
+.teacher-form .wpforms-field.wpforms-field-checkbox ul li {
+	margin: 10px 0 0 0 !important;
+}
+
+.teacher-form .wpforms-field.wpforms-field-checkbox ul li > :first-child {
+	width: 20px !important;
+	flex-shrink: 0 !important;
+	margin-left: 2px !important;
+}
+
+.teacher-form .wpforms-field.wpforms-field-checkbox ul li input {
+	margin: 2px 0 0 0 !important;
+}
+
+.teacher-form .wpforms-field-row.wpforms-field-medium {
+	max-width: 100% !important;
+}
+
+.teacher-wrap .wpforms-field.wpforms-field-stripe-credit-card {
+	padding: 20px !important;
+	border: 1px solid #333333;
+	border-radius: 5px !important;
+	margin: 5px 0 10px 0 !important;
+	background: rgba(255, 255, 255, 0.3);
+}
+
+.teacher-wrap div.wpforms-container-full .wpforms-form .wpforms-field input.wpforms-error {
+	margin-top: 0px !important;
+}
+
+.teacher-form .copy-paste-not-allowed .wpforms-field-label {
+	display: flex !important;
+}
+
+.teacher-form .ebo-currency-field {
+	margin-bottom: 20px !important;
+}
+
+.teacher-form .ebo-currency-radios {
+	display: flex !important;
+	gap: 20px;
+}
+
+/*
+	----------------------------------------------------------------
+	Radio buttons
+	----------------------------------------------------------------
+*/
+
+.teacher-form .wpforms-field.wpforms-field-radio ul {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	gap: 10px 20px !important;
+	margin: 5px 0px 5px 0 !important;
+	padding-bottom: 10px !important;
+	border-bottom: 1px solid #cccccc !important;
+}
+
+.teacher-form .wpforms-field.wpforms-field-radio ul li {
+	margin: 0 !important;
+	display: flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+}
+
+.teacher-form .wpforms-field.wpforms-field-radio ul li > :first-child {
+	width: 20px !important;
+	flex-shrink: 0 !important;
+}
+
+.teacher-form input[type='radio'] {
+	appearance: none !important;
+	-webkit-appearance: none !important;
+	width: 18px !important;
+	height: 18px !important;
+	min-width: 18px !important;
+	border: 2px solid #cccccc !important;
+	border-radius: 50% !important;
+	margin: 0 10px 2px 0 !important;
+	padding: 0 !important;
+	cursor: pointer !important;
+	position: relative !important;
+	background: #ffffff !important;
+	transition: border-color .2s ease !important;
+}
+
+.teacher-form input[type='radio']:checked {
+	border-color: var(--ebo-orange) !important;
+	background: #ffffff !important;
+}
+
+.teacher-form input[type='radio']:checked::after {
+	content: '' !important;
+	display: block !important;
+	width: 8px !important;
+	height: 8px !important;
+	border-radius: 50% !important;
+	background: var(--ebo-orange) !important;
+	position: absolute !important;
+	margin: auto !important;
+	top: calc(1px + var(--wpforms-field-border-size, 1px)) !important;
+	left: calc(1px + var(--wpforms-field-border-size, 1px)) !important;
+}
+
+.teacher-form input[type='radio']:hover {
+	border-color: var(--ebo-orange) !important;
+}
+
+.teacher-form input[type='radio']:focus {
+	outline: none !important;
+	box-shadow: 0 0 0 3px rgba(255, 153, 0, .2) !important;
+}
+
+.teacher-form .form-privacy span {
+	font-size: 12px;
+	display: block;
+	margin: 1px 0 0 5px;
+	float: left;
+}
+
+.teacher-form .actions {
+	margin: 10px 0 0 0;
+}
+
+/* anchor for the absolutely-positioned submit spinner (style.css) */
+.teacher-form .wpforms-submit-container {
+	position: relative !important;
+}
+
+/* WPForms resets button styles inside the form, so re-apply the site ._btn look */
+.teacher-form ._btn {
+	background: var(--ebo-yellow) !important;
+	padding: 14px 20px !important;
+	font-size: 16px !important;
+	box-shadow: 0em .15em .65em 0em rgba(0,0,0,.25) !important;
+	border-radius: 10px !important;
+	text-align: center !important;
+	font-weight: 500 !important;
+	line-height: 1em !important;
+	cursor: pointer !important;
+	color: #1e1e1e !important;
+	box-sizing: border-box !important;
+	white-space: nowrap !important;
+	height: 100% !important;
+
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 5px !important;
+
+	transition: all .25s ease !important;
+	margin: 20px 0 0 0;
+	outline: none;
+}
+
+.teacher-form ._btn:hover {
+	transform: translateY(-2px) !important;
+	box-shadow: 0em .35em 1em rgba(0,0,0,.3) !important;
+	background: var(--ebo-yellow-hover) !important;
+	text-decoration: none !important;
+}
+
+.teacher-form .wpforms-error {
+	margin: 5px 0 10px 0 !important;
+}
+
+.teacher-form .wpforms-field-description {
+	margin-bottom: 10px !important;
+}
+
+.teacher-form .wpforms-list-3-columns ul {
+	background: #efefef;
+	padding: 20px !important;
+	margin: 10px 0 !important;
+	border-radius: 5px;
+	gap: 0px !important;
+}
+
+/*
+	----------------------------------------------------------------
+	Terms popup
+	----------------------------------------------------------------
+*/
+
+.terms-btn {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	cursor: pointer;
+	transition: all .25s ease;
+}
+
+.terms-btn:hover {
+	color: var(--ebo-orange);
+}
+
+.embed__content.terms {
+	line-height: 1.6em;
+	text-align: left;
+}
+
+.embed__content.terms p {
+	margin: 0 0 10px 0;
+}
+
+.embed__content.terms a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.embed__content.terms a:hover {
+	color: var(--ebo-orange);
+}
+
+.embed__content.terms ol {
+	list-style-type: decimal;
+	padding-left: 20px;
+	margin: 0 0 10px 0;
+}
+
+.embed__content.terms ol ol {
+	list-style-type: lower-alpha;
+	padding-left: 20px;
+	margin: 0 0 10px 0;
+}
+
+.embed__content.terms ul {
+	list-style-type: circle;
+	padding-left: 20px;
+	margin: 0 0 10px 0;
+}
+
+.embed__overlay.terms .embed__wrap {
+	max-width: 1000px;
+}
+
+/* Confirm email label: full text by default, shortened at <=400px */
+.teacher-form .ebo-label-short {
+	display: none;
+}
+
+/*
+	----------------------------------------------------------------
+	MEDIA QUERIES
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1000px) {
+
+	.teacher-wrap {
+		max-width: 700px;
+		margin: 0 auto;
+	}
+
+	.teacher-wrap .wpforms-field-container {
+		flex-direction: column;
+		gap: 0;
+	}
+
+	.teacher-wrap .wpforms-field-container > .teacher-col-right > .wpforms-field-stripe-credit-card {
+		margin-top: 20px !important;
+	}
+
+}
+
+@media (max-width: 400px) {
+
+	/* stack the currency options vertically on narrow screens */
+	.teacher-form .ebo-currency-radios {
+		flex-direction: column !important;
+		gap: 0px !important;
+	}
+
+	.teacher-form .ebo-label-full {
+		display: none;
+	}
+
+	.teacher-form .ebo-label-short {
+		display: inline;
+	}
+
+}

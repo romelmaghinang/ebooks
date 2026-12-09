@@ -1,0 +1,268 @@
+/*--------------------------------
+
+Lineicons regular free icon font -- SUBSET
+
+Only the icons the theme uses are kept (font + classes). A new lni-* class
+renders BLANK until you run `python scripts/subset-lineicons.py`, which
+rebuilds this file's icons section and lineicons-subset.woff2 from
+source/ (the full font + class map; not enqueued).
+
+-------------------------------- */
+
+@font-face {
+  font-family: 'Lineicons';
+  font-display: swap;
+  src: url('lineicons-subset.woff2') format('woff2');
+}
+
+/* base class */
+.lni {
+  display: inline-block;
+  font: normal normal normal 1em/1 'Lineicons';
+  color: inherit;
+  flex-shrink: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* size examples - relative units */
+.lni-sm {
+  font-size: 0.8em;
+}
+
+.lni-lg {
+  font-size: 1.2em;
+}
+
+/* size examples - absolute units */
+.lni-16 {
+  font-size: 16px;
+}
+
+.lni-32 {
+  font-size: 32px;
+}
+
+/* rotate the icon infinitely */
+.lni-is-spinning {
+  animation: lni-spin 1s infinite linear;
+}
+
+@keyframes lni-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* transform */
+.lni-rotate-90 {
+  transform: rotate(90deg);
+}
+
+.lni-rotate-180 {
+  transform: rotate(180deg);
+}
+
+.lni-rotate-270 {
+  transform: rotate(270deg);
+}
+
+.lni-flip-y {
+  transform: scaleY(-1);
+}
+
+.lni-flip-x {
+  transform: scaleX(-1);
+}
+
+/* icons */
+.lni-arrow-left::before {
+  content: "\ea28";
+}
+
+.lni-arrow-right::before {
+  content: "\ea2a";
+}
+
+.lni-arrow-right-circle::before {
+  content: "\ea2b";
+}
+
+.lni-arrow-upward::before {
+  content: "\ea2c";
+}
+
+.lni-ban-2::before {
+  content: "\ea36";
+}
+
+.lni-book-1::before {
+  content: "\ea4b";
+}
+
+.lni-buildings-1::before {
+  content: "\ea5e";
+}
+
+.lni-calendar-days::before {
+  content: "\ea68";
+}
+
+.lni-check::before {
+  content: "\ea78";
+}
+
+.lni-check-circle-1::before {
+  content: "\ea79";
+}
+
+.lni-chevron-down::before {
+  content: "\ea7b";
+}
+
+.lni-chevron-left::before {
+  content: "\ea7d";
+}
+
+.lni-chevron-up::before {
+  content: "\ea80";
+}
+
+.lni-colour-palette-3::before {
+  content: "\ea98";
+}
+
+.lni-direction-ltr::before {
+  content: "\eab0";
+}
+
+.lni-direction-rtl::before {
+  content: "\eab1";
+}
+
+.lni-download-1::before {
+  content: "\eab9";
+}
+
+.lni-exit::before {
+  content: "\ead1";
+}
+
+.lni-expand-arrow-1::before {
+  content: "\ead3";
+}
+
+.lni-expand-square-4::before {
+  content: "\ead4";
+}
+
+.lni-eye::before {
+  content: "\ead6";
+}
+
+.lni-file-pencil::before {
+  content: "\eadf";
+}
+
+.lni-heart::before {
+  content: "\eb13";
+}
+
+.lni-home-2::before {
+  content: "\eb19";
+}
+
+.lni-layers-1::before {
+  content: "\eb37";
+}
+
+.lni-locked-2::before {
+  content: "\eb47";
+}
+
+.lni-menu-cheesburger::before {
+  content: "\eb54";
+}
+
+.lni-menu-hamburger-1::before {
+  content: "\eb55";
+}
+
+.lni-minus::before {
+  content: "\eb63";
+}
+
+.lni-minus-circle::before {
+  content: "\eb64";
+}
+
+.lni-monitor-code::before {
+  content: "\eb67";
+}
+
+.lni-pause::before {
+  content: "\eb8c";
+}
+
+.lni-phone::before {
+  content: "\eb92";
+}
+
+.lni-play::before {
+  content: "\eb9d";
+}
+
+.lni-plus::before {
+  content: "\eba1";
+}
+
+.lni-power-button::before {
+  content: "\eba7";
+}
+
+.lni-question-mark-circle::before {
+  content: "\ebb0";
+}
+
+.lni-refresh-circle-1-clockwise::before {
+  content: "\ebb5";
+}
+
+.lni-share-1::before {
+  content: "\ebcf";
+}
+
+.lni-spinner-2-sacle::before {
+  content: "\ebeb";
+}
+
+.lni-spinner-3::before {
+  content: "\ebec";
+}
+
+.lni-star-fat::before {
+  content: "\ebf3";
+}
+
+.lni-text-paragraph::before {
+  content: "\ec0c";
+}
+
+.lni-user-4::before {
+  content: "\ec2e";
+}
+
+.lni-volume-1::before {
+  content: "\ec39";
+}
+
+.lni-xmark::before {
+  content: "\ec52";
+}
+
+.lni-xmark-circle::before {
+  content: "\ec53";
+}

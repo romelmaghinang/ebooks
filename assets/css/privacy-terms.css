@@ -1,0 +1,151 @@
+.privacy-wrap {
+	margin: 40px auto;
+	line-height: 1.8rem;
+}
+
+.privacy-wrap * {
+	line-height: 1.8rem;
+}
+
+.privacy-wrap h1 {
+	text-align: center;
+	font-size: 30px;
+	font-weight: 600;
+	margin: 0 0 30px 0;
+}
+
+.privacy-wrap h3 {
+	font-size: 19px;
+	margin: 2rem 0 0.5rem 0;
+}
+
+.privacy-wrap ul {
+	list-style-type: circle;
+	padding-left: 40px;
+}
+
+.privacy-wrap ol {
+	list-style-type: lower-alpha;
+	padding-left: 40px;
+}
+
+.privacy-wrap ol ol {
+    list-style-type: lower-roman;
+}
+
+.privacy-wrap table {
+	width: 100%;
+	margin: 20px 0 0 0;
+}
+
+.privacy-wrap table thead {
+	background: #ffffff;
+	text-align: left;
+	font-weight: 600;
+}
+
+.privacy-wrap table tr td,
+.privacy-wrap table tr th {
+	padding: 10px 15px;
+	border: 1px dotted #efefef;
+	border-collapse: collapse;
+}
+
+.privacy-wrap a:hover {
+	color: #632c00; /* dark brown: orange doesn't show on the meadow background (5.3:1 or better on it) */
+}
+
+.main-text {
+	line-height: 1.5em;
+}
+
+.main-text strong {
+	font-weight: 600;
+}
+
+.main-text p {
+	margin: 10px 0;
+}
+
+.main-text a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.main-image img {
+	display: block;
+	margin: 20px auto;
+}
+
+.download-wrap {
+	float: right;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    gap: 5px;
+}
+
+/* 
+	----------------------------------------------------------------
+	1400px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1400px) {
+
+}
+
+/* 
+	----------------------------------------------------------------
+	1200px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1200px) {
+
+}
+
+/* 
+	----------------------------------------------------------------
+	1000px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1000px) {
+
+}
+
+/* 
+	----------------------------------------------------------------
+	800px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 800px) {
+
+	.privacy-wrap table {
+		width: 100%;
+		border-collapse: collapse;
+		display: block;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+}
+
+/* 
+	----------------------------------------------------------------
+	480px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 480px) {
+
+}
+/* On the meadow background (body.ebo-meadow: the Privacy Policy and Terms)
+   the content's own inline link blue (#0066cc, 2.7:1 on the green) is
+   darkened to a blue that stays 4.6:1 or better on all of it. !important only
+   because the colour is inline in the page content. */
+body.ebo-meadow .privacy-wrap a[style*="color"] {
+	color: #00438a !important;
+}

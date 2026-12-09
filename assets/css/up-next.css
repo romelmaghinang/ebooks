@@ -1,0 +1,603 @@
+/*
+	----------------------------------------------------------------
+	Up Next: end-of-video popup over a read-along's player (pattern
+	from lote4kids up-next.css). Sits inside .video-wrapper, so it
+	covers the video only; the dialog scrolls when the player is small.
+	----------------------------------------------------------------
+*/
+
+.ebo-end-video-popup {
+	--ebo-countdown-track: #f6e2c8;
+	--ebo-popup-line: #e5e5e5;
+	--ebo-popup-muted: #5f5f5a; /* 6.4:1 on white */
+	position: absolute;
+	inset: 0;
+	z-index: 20;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	padding: 36px 40px; /* room for the platypus and book hanging over the dialog edges */
+	font-family: "Poppins", sans-serif;
+	color: var(--ebo-text);
+}
+
+.ebo-end-video-popup.is-open {
+	display: flex;
+	animation: ebo-up-next-in .25s ease-out;
+}
+
+@keyframes ebo-up-next-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+.ebo-end-video-popup__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, .55);
+}
+
+.ebo-end-video-popup__dialog {
+	position: relative;
+	width: min(100%, 780px);
+	box-sizing: border-box;
+	max-height: 100%;
+	display: flex;
+	flex-direction: column;
+	border-radius: 12px;
+	background: var(--ebo-white);
+	box-shadow: 0 12px 40px rgba(0, 0, 0, .28);
+}
+
+/* scrolls instead of the dialog, so the decorations can overhang its edge */
+.ebo-end-video-popup__scroll {
+	min-height: 0;
+	overflow: auto;
+	padding: 22px;
+	border-radius: 12px;
+}
+
+/* the same platypus and book as the quiz and other pop-ups (.embed__overlay) */
+.ebo-end-video-popup__decoration,
+.ebo-end-video-popup__decoration-2 {
+	position: absolute;
+	z-index: 2;
+	pointer-events: none;
+}
+
+.ebo-end-video-popup__decoration img,
+.ebo-end-video-popup__decoration-2 img {
+	display: block;
+	width: 100%;
+}
+
+.ebo-end-video-popup__decoration {
+	bottom: -26px;
+	left: -38px;
+	width: 70px;
+}
+
+.ebo-end-video-popup__decoration-2 {
+	top: -32px;
+	right: 50px;
+	width: 60px;
+}
+
+.ebo-end-video-popup__close {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 3;
+	display: inline-flex;
+	width: 32px;
+	height: 32px;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	border-radius: 50%;
+	background: #efefef;
+	color: var(--ebo-text);
+	font-size: 16px;
+	cursor: pointer;
+}
+
+.ebo-end-video-popup__close[hidden] {
+	display: none;
+}
+
+.ebo-end-video-popup__title {
+	margin: 0 0 18px;
+	padding: 0 0 14px;
+	border-bottom: 1px solid var(--ebo-popup-line);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.25;
+	text-align: center;
+	text-wrap: balance;
+}
+
+.ebo-end-video-popup__body {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ebo-end-video-popup__left,
+.ebo-end-video-popup__right {
+	display: flex;
+	min-width: 0;
+	box-sizing: border-box;
+	flex-direction: column;
+	justify-content: center;
+	gap: 18px;
+}
+
+.ebo-end-video-popup__left {
+	padding-right: 20px;
+	border-right: 1px solid var(--ebo-popup-line);
+}
+
+.ebo-end-video-popup__right {
+	padding-left: 20px;
+}
+
+/* no next book: one centred column of buttons */
+.ebo-end-video-popup__body.has-no-next {
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: center;
+}
+
+.ebo-end-video-popup__body.has-no-next .ebo-end-video-popup__left {
+	width: 100%;
+	max-width: 380px;
+	padding-right: 0;
+	border-right: 0;
+}
+
+.ebo-end-video-popup__body h3 {
+	margin: 0 0 12px;
+	color: var(--ebo-text);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: .04em;
+}
+
+/* Learning buttons / Read again; look and hover come from the site-wide ._btn */
+.ebo-end-video-popup__ctas {
+	display: grid;
+	gap: 10px;
+}
+
+.ebo-end-video-popup .ebo-end-video-popup__cta {
+	box-sizing: border-box;
+	width: 100%;
+}
+
+/* Read again / Back to the collection: the same button, outlined */
+.ebo-end-video-popup .ebo-end-video-popup__cta--outline {
+	border: 2px solid var(--ebo-orange);
+	background: var(--ebo-white);
+	color: var(--ebo-orange-text);
+	box-shadow: none;
+}
+
+.ebo-end-video-popup .ebo-end-video-popup__cta--outline:hover {
+	background: #fff6e8;
+}
+
+.ebo-end-video-popup__cta i,
+.ebo-end-video-popup__play i {
+	font-size: 17px;
+	line-height: 1;
+}
+
+/* Suggested: one prompt at a time between two round arrows, dots under it
+   (lote4kids' Suggested carousel, in EBO's colours) */
+/* a panel of its own, so it reads as a separate section from the buttons
+   above: warm cream (#fff6e8, the outline buttons' hover) with a soft edge */
+.ebo-end-video-popup__suggested {
+	padding: 12px 12px 6px;
+	border: 1px solid #f3dfbf;
+	border-radius: 12px;
+	background: #fff6e8;
+}
+
+/* the arrows: white on the cream panel */
+.ebo-end-video-popup__suggested .ebo-end-video-popup__carousel-arrow {
+	background: var(--ebo-white);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+
+.ebo-end-video-popup__suggested .ebo-end-video-popup__carousel-arrow:hover {
+	background: #fdebd0;
+}
+
+/* the button's hover: a shade deeper than the panel */
+.ebo-end-video-popup__suggested .ebo-end-video-popup__suggestion-action:hover {
+	background: #fdebd0;
+}
+
+.ebo-end-video-popup__carousel {
+	display: grid;
+	grid-template-columns: 32px minmax(0, 1fr) 32px;
+	align-items: center;
+	gap: 8px;
+}
+
+.ebo-end-video-popup__carousel-track {
+	grid-column: 2;
+	min-width: 0;
+	overflow: hidden;
+}
+
+/* all the prompts in a row, a track-width each; up-next.js slides the row
+   along by one prompt (translateX in 100% steps) */
+.ebo-end-video-popup__carousel-slides {
+	display: flex;
+	transition: transform .4s ease;
+}
+
+.ebo-end-video-popup__suggestion {
+	display: grid;
+	flex: 0 0 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	justify-items: center;
+	align-content: center;
+	gap: 10px;
+	padding: 0 4px 4px;   /* room for the button's focus ring inside the clip */
+	text-align: center;
+}
+
+.ebo-end-video-popup__suggestion p {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.4;
+	text-wrap: balance;
+}
+
+.ebo-end-video-popup__suggestion-action {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 14px;
+	border: 2px solid var(--ebo-orange);
+	border-radius: 999px;
+	background: var(--ebo-white);
+	color: var(--ebo-orange-text);
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background .2s ease;
+}
+
+.ebo-end-video-popup__suggestion-action:hover {
+	background: #fff6e8;
+}
+
+.ebo-end-video-popup__carousel-arrow {
+	display: inline-flex;
+	width: 32px;
+	height: 32px;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #efefef;
+	color: var(--ebo-text);
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.ebo-end-video-popup__carousel-arrow.is-prev { grid-column: 1; grid-row: 1; }
+.ebo-end-video-popup__carousel-arrow.is-next { grid-column: 3; grid-row: 1; }
+.ebo-end-video-popup__carousel-arrow[hidden] { display: none; }
+
+/* the icon set has no plain chevron-right: the left one, turned round */
+.ebo-end-video-popup__carousel-arrow.is-next i { transform: scaleX(-1); }
+
+.ebo-end-video-popup__carousel-arrow:hover {
+	background: #e2e2e2;
+}
+
+.ebo-end-video-popup__carousel-dots {
+	display: flex;
+	justify-content: center;
+	gap: 4px;
+	margin-top: 8px;
+}
+
+/* a 24px target round an 8px dot */
+.ebo-end-video-popup__carousel-dot {
+	position: relative;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.ebo-end-video-popup__carousel-dot::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #c9c9c4;
+	transform: translate(-50%, -50%);
+}
+
+.ebo-end-video-popup__carousel-dot[aria-current="true"]::before {
+	width: 18px;
+	border-radius: 4px;
+	background: var(--ebo-orange);
+}
+
+.ebo-end-video-popup__suggestion-action:focus-visible,
+.ebo-end-video-popup__carousel-arrow:focus-visible,
+.ebo-end-video-popup__carousel-dot:focus-visible {
+	outline: 3px solid var(--ebo-orange-text);
+	outline-offset: 2px;
+}
+
+/* Focus rings sit INSIDE the buttons: Play now is focused as the popup opens,
+   and a ring outside it made it look wider than everything else in line */
+.ebo-end-video-popup ._btn:focus-visible {
+	outline: 3px solid var(--ebo-orange-text);
+	outline-offset: -3px;
+}
+
+/* the outlined buttons' own 2px border is the ring's edge */
+.ebo-end-video-popup .ebo-end-video-popup__cta--outline:focus-visible {
+	outline-offset: -5px;
+}
+
+.ebo-end-video-popup__close:focus-visible,
+.ebo-end-video-popup__book:focus-visible .ebo-end-video-popup__thumb {
+	outline: 3px solid var(--ebo-orange-text);
+	outline-offset: 2px;
+}
+
+/* cover on the left; title and collection beside it; the countdown, then
+   Play now, full width underneath. The link is display: contents so its two
+   children sit on the section's grid while the whole card still clicks
+   through. */
+.ebo-end-video-popup__up-next {
+	display: grid;
+	/* the cover never takes more than 55% of a narrow column, so the title keeps room */
+	grid-template-columns: fit-content(55%) minmax(0, 1fr);
+	column-gap: 14px;
+	row-gap: 14px;
+	align-content: start;
+}
+
+.ebo-end-video-popup__up-next > h3 {
+	grid-column: 1 / -1;
+	margin-bottom: -2px;
+}
+
+.ebo-end-video-popup__book {
+	display: contents;
+	color: inherit;
+	text-decoration: none;
+}
+
+.ebo-end-video-popup__thumb {
+	position: relative;
+	display: block;
+	grid-column: 1;
+	justify-self: start;
+	overflow: hidden;
+	max-width: 100%;
+	height: 130px;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	background: var(--ebo-white);
+	outline-offset: 2px;
+}
+
+.ebo-end-video-popup__thumb img {
+	display: block;
+	width: auto;
+	max-width: min(200px, 100%);
+	height: 100%;
+	/* contain, not cover: covers are portrait and landscape */
+	object-fit: contain;
+}
+
+/* the same play badge as the sidebar's Up Next covers (sidebar-book.css
+   .similar-books .img__wrap i), orange on hover like there */
+.ebo-end-video-popup__thumb i {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	padding: 5px;
+	border: 2px solid #fff;
+	border-radius: 10px;
+	background: rgba(0, 0, 0, .5);
+	color: #fff;
+	font-size: 18px;
+	font-weight: 700;
+	transform: translate(-50%, -50%);
+	transition: all .25s ease;
+	pointer-events: none;
+}
+
+.ebo-end-video-popup__book:hover .ebo-end-video-popup__thumb i {
+	background: #ff9900;
+}
+
+.ebo-end-video-popup__book-copy {
+	display: grid;
+	grid-column: 2;
+	align-self: center;
+	gap: 5px;
+	line-height: 1.35;
+}
+
+.ebo-end-video-popup__book-copy strong {
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.ebo-end-video-popup__book:hover strong {
+	text-decoration: underline;
+}
+
+.ebo-end-video-popup__book-copy > span {
+	color: var(--ebo-popup-muted);
+	font-size: 13px;
+}
+
+.ebo-end-video-popup__countdown-row {
+	display: flex;
+	grid-column: 1 / -1;
+	align-items: center;
+	gap: 10px;
+	font-size: 14px;
+}
+
+.ebo-end-video-popup__countdown {
+	position: relative;
+	display: inline-flex;
+	width: 44px;
+	height: 44px;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	/* the orange ring is the timer; up-next.js runs --ebo-countdown-progress from 1 to 0 */
+	background: conic-gradient(var(--ebo-orange) calc(var(--ebo-countdown-progress, 1) * 360deg), var(--ebo-countdown-track) 0);
+	font-size: 19px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.ebo-end-video-popup__countdown::before {
+	content: "";
+	position: absolute;
+	inset: 5px;
+	border-radius: 50%;
+	background: var(--ebo-white);
+}
+
+.ebo-end-video-popup__countdown > span {
+	position: relative;
+}
+
+.ebo-end-video-popup .ebo-end-video-popup__play {
+	grid-column: 1 / -1;
+	font-size: 20px;
+	font-weight: 700;
+}
+
+/* Too small to fit over the video (up-next.js decides, by measuring): the
+   wrapper grows to its content and the popup follows the video as a card, so
+   the countdown and Play now are never scrolled out of sight. The wrapper's
+   padding-top is the video's 16:9 box; the popup sits after it. */
+.video-wrapper.has-up-next-below {
+	height: auto;
+	overflow: visible;
+}
+
+/* the iframe's height: 100% would now take in the popup too: keep it 16:9,
+   with the corners the wrapper's overflow used to round */
+.video-wrapper.has-up-next-below iframe {
+	height: auto;
+	aspect-ratio: 16 / 9;
+	border-radius: 10px;
+}
+
+.video-wrapper.has-up-next-below .ebo-end-video-popup {
+	position: static;
+	padding: 14px 0 0;
+	animation-name: ebo-up-next-drop;
+}
+
+.video-wrapper.has-up-next-below .ebo-end-video-popup__backdrop,
+.video-wrapper.has-up-next-below .ebo-end-video-popup__decoration,
+.video-wrapper.has-up-next-below .ebo-end-video-popup__decoration-2 {
+	display: none;
+}
+
+.video-wrapper.has-up-next-below .ebo-end-video-popup__dialog {
+	width: 100%;
+	max-height: none;
+	box-shadow: 0 4px 18px rgba(0, 0, 0, .14);
+}
+
+.video-wrapper.has-up-next-below .ebo-end-video-popup__scroll {
+	overflow: visible;
+}
+
+@keyframes ebo-up-next-drop {
+	from { opacity: 0; transform: translateY(-8px); }
+	to { opacity: 1; transform: none; }
+}
+
+/* a small player (tablet portrait, phone): one column, smaller cover */
+@media (max-width: 760px) {
+	.ebo-end-video-popup {
+		padding: 10px;
+	}
+
+	.ebo-end-video-popup__decoration,
+	.ebo-end-video-popup__decoration-2 {
+		display: none;
+	}
+
+	.ebo-end-video-popup__scroll {
+		padding: 14px;
+	}
+
+	.ebo-end-video-popup__title {
+		margin-bottom: 14px;
+		padding-bottom: 10px;
+		font-size: 19px;
+	}
+
+	.ebo-end-video-popup__body {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	/* Up Next first: it's what happens next */
+	.ebo-end-video-popup__right {
+		order: -1;
+		padding-left: 0;
+	}
+
+	.ebo-end-video-popup__left {
+		padding-right: 0;
+		padding-top: 16px;
+		border-right: 0;
+		border-top: 1px solid var(--ebo-popup-line);
+	}
+
+	.ebo-end-video-popup__body.has-no-next .ebo-end-video-popup__left {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.ebo-end-video-popup__thumb {
+		height: 84px;
+	}
+
+	.ebo-end-video-popup .ebo-end-video-popup__play {
+		font-size: 18px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ebo-end-video-popup.is-open {
+		animation: none;
+	}
+
+	.ebo-end-video-popup__carousel-slides {
+		transition: none;
+	}
+}

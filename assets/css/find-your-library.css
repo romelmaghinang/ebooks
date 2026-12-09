@@ -1,0 +1,349 @@
+/*
+	----------------------------------------------------------------
+	Find Your Library page — a single two-column row: intro copy above
+	the form on the left (60%), image on the right (40%). Below 800px
+	it stacks to one column and the image drops to the bottom. Close
+	to the library Training page (.training-wrap in library.css), but
+	that file only loads on single-library, so the layout lives here.
+
+	Everything is scoped under .find-library-wrap so .main-text /
+	.column / .form don't clash with other pages.
+	----------------------------------------------------------------
+*/
+
+.find-library-wrap {
+	margin: 40px 0;
+}
+
+/*
+	----------------------------------------------------------------
+	Intro copy — sits at the top of the left column, above the form
+	----------------------------------------------------------------
+*/
+
+.find-library-wrap .main-text {
+	line-height: 1.8em;
+	margin: 0 0 40px 0;
+}
+
+.find-library-wrap .main-text h2 {
+	font-size: 36px;
+	font-weight: 700;
+	color: var(--ebo-text);
+	margin: 0 0 20px 0;
+	line-height: 1.3em;
+}
+
+.find-library-wrap .main-text h3 {
+	font-size: 22px;
+	font-weight: 600;
+	color: var(--ebo-text);
+	margin: 30px 0 15px 0;
+	line-height: 1.4em;
+}
+
+.find-library-wrap .main-text p {
+	margin: 15px 0;
+	font-weight: 500;
+}
+
+.find-library-wrap .main-text strong {
+	font-weight: 600;
+}
+
+.find-library-wrap .main-text a {
+	color: #000000;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.find-library-wrap .main-text a:hover {
+	color: #632c00; /* dark brown: orange doesn't show on the meadow background (5.3:1 or better on it) */
+}
+
+/*
+	----------------------------------------------------------------
+	The row — text + form | image
+	----------------------------------------------------------------
+*/
+
+/* 60 / 40 split. minmax(0, Nfr) rather than 60%/40% so the gap comes out
+   of the row instead of overflowing it, and so a long field label or a
+   wide image can't push its column past its share. */
+.find-library-wrap .form-image-section {
+	display: grid;
+	grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+	gap: 60px;
+	align-items: start;
+	margin: 0 0 60px 0;
+}
+
+.find-library-wrap .form-image-section .column {
+	min-width: 0; /* let grid children shrink instead of forcing the row wider */
+}
+
+.find-library-wrap .image-wrap .image img {
+	display: block;
+	max-width: 50%;
+	height: auto;
+	max-width: 100%;
+	margin: 0 auto;
+}
+
+/*
+	----------------------------------------------------------------
+	Form (WPForms) — the form carries the "competition-form" class from
+	its form settings. These are the same rules library.css applies to
+	the trial/competition forms, minus the form-6220-specific ones, so
+	this page's form matches the rest of the site.
+	----------------------------------------------------------------
+*/
+
+.find-library-wrap .competition-form .wpforms-field-label {
+	display: block !important;
+	font-size: 14px !important;
+	margin: 0 0 5px 0 !important;
+	font-weight: 500 !important;
+	color: #222222 !important;
+}
+
+.find-library-wrap .competition-form .wpforms-field {
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+.find-library-wrap .competition-form textarea,
+.find-library-wrap .competition-form input,
+.find-library-wrap .competition-form select {
+	margin: 0 0 15px 0 !important;
+	padding: 12px !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+	border-radius: 5px !important;
+	border: 1px solid #cccccc !important;
+}
+
+.find-library-wrap .competition-form input {
+	padding: 12px 15px;
+}
+
+.find-library-wrap .competition-form input[type='checkbox'] {
+	border: none !important;
+}
+
+.find-library-wrap .competition-form .wpforms-field.wpforms-field-checkbox ul li {
+	margin: 10px 0 0 0 !important;
+}
+
+.find-library-wrap .competition-form .wpforms-field.wpforms-field-checkbox ul li > :first-child {
+	width: 20px !important;
+	flex-shrink: 0 !important;
+}
+
+.find-library-wrap .competition-form .wpforms-field.wpforms-field-checkbox ul li input {
+	margin: 2px 0 0 0 !important;
+}
+
+.find-library-wrap .competition-form .wpforms-error {
+	margin: 0 0 10px 0 !important;
+}
+
+.find-library-wrap .competition-form .wpforms-field-description {
+	margin-bottom: 10px !important;
+}
+
+/* multi-select checkbox fields render as a boxed list — the "categories you
+   are most interested in" field is set to 3 columns in the form builder */
+.find-library-wrap .competition-form .wpforms-list-2-columns ul,
+.find-library-wrap .competition-form .wpforms-list-3-columns ul {
+	background: #efefef;
+	padding: 20px !important;
+	margin: 10px 0 !important;
+	border-radius: 5px;
+	gap: 0px !important;
+}
+
+.find-library-wrap .competition-form ._btn,
+.find-library-wrap .competition-form button[type='submit'],
+.find-library-wrap .competition-form .wpforms-submit {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 5px !important;
+	background: var(--ebo-yellow) !important;
+	color: #1E1E1E !important;
+	padding: 14px 20px !important;
+	font-size: 16px !important;
+	box-shadow: 0em .15em .65em 0em rgba(0, 0, 0, .25) !important;
+	border-radius: 10px !important;
+	font-weight: 500 !important;
+	line-height: 1em !important;
+	cursor: pointer !important;
+	box-sizing: border-box !important;
+	white-space: nowrap !important;
+	border: none !important;
+	margin: 20px 0 0 0 !important;
+	transition: all .25s ease !important;
+}
+
+.find-library-wrap .competition-form ._btn:hover,
+.find-library-wrap .competition-form button[type='submit']:hover,
+.find-library-wrap .competition-form .wpforms-submit:hover {
+	transform: translateY(-2px) !important;
+	box-shadow: 0em .35em 1em rgba(0, 0, 0, .3) !important;
+	background: var(--ebo-yellow-hover) !important;
+	text-decoration: none !important;
+}
+
+/* shrink the submit container to the button so the spinner centres over the
+   button rather than the full-width row (see library.css for the long note) */
+.find-library-wrap .competition-form .wpforms-submit-container {
+	position: relative !important;
+	width: fit-content !important;
+	padding: 0 !important;
+	margin-top: 20px !important;
+}
+
+.find-library-wrap .competition-form .wpforms-submit-container .wpforms-submit {
+	margin-top: 0 !important;
+}
+
+.find-library-wrap .competition-form .wpforms-submit-container .wpforms-submit-spinner {
+	left: 50% !important;
+}
+
+.find-library-wrap .wpforms-confirmation-container-full {
+	padding: 30px !important;
+}
+
+/*
+	----------------------------------------------------------------
+	1400px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1400px) {
+
+}
+
+/*
+	----------------------------------------------------------------
+	1200px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1200px) {
+
+	.find-library-wrap .form-image-section {
+		gap: 40px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	1000px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1000px) {
+
+	.find-library-wrap .form-image-section {
+		gap: 30px;
+		margin: 0 0 40px 0;
+	}
+
+	.find-library-wrap .main-text h2 {
+		font-size: 30px;
+	}
+
+	/* three checkbox columns get too cramped once the form column is this
+	   narrow — drop the categories list to two */
+	.find-library-wrap .competition-form .wpforms-list-3-columns ul {
+		grid-template-columns: 1fr 1fr !important;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	800px snap — collapse to one column. The image column keeps its
+	source order, so it lands last: intro copy → form → image.
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 800px) {
+
+	.find-library-wrap {
+		margin: 20px 0;
+	}
+
+	.find-library-wrap .main-text {
+		margin: 0 0 20px 0;
+	}
+
+	.find-library-wrap .form-image-section {
+		grid-template-columns: 1fr;
+		gap: 20px;
+		margin: 0 0 20px 0;
+	}
+
+	.find-library-wrap .image-wrap .image img {
+		max-width: 400px;
+		margin: 20px auto 0 auto;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	700px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 700px) {
+
+	.find-library-wrap .main-text h2 {
+		font-size: 26px;
+	}
+
+	.find-library-wrap .competition-form .wpforms-list-2-columns ul,
+	.find-library-wrap .competition-form .wpforms-list-3-columns ul {
+		grid-template-columns: 1fr !important;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	480px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 480px) {
+
+	.find-library-wrap .main-text h2 {
+		font-size: 22px;
+	}
+
+	.find-library-wrap .image-wrap .image img {
+		max-width: 260px;
+	}
+
+	.find-library-wrap .competition-form .wpforms-list-2-columns ul,
+	.find-library-wrap .competition-form .wpforms-list-3-columns ul {
+		padding: 15px !important;
+	}
+
+	.find-library-wrap .competition-form ._btn,
+	.find-library-wrap .competition-form button[type='submit'],
+	.find-library-wrap .competition-form .wpforms-submit {
+		width: 100% !important;
+	}
+
+	.find-library-wrap .competition-form .wpforms-submit-container {
+		width: 100% !important;
+	}
+
+}

@@ -1,0 +1,42 @@
+/*
+	----------------------------------------------------------------
+	404 page (pattern from lote4kids, plain variant only)
+	----------------------------------------------------------------
+*/
+
+.error-wrap {
+	line-height: 1.8em;
+	text-align: center;
+	margin: 40px 0 100px;
+}
+
+.error-wrap img {
+	max-width: 200px;
+}
+
+.error-head {
+	font-size: 50px;
+	font-weight: 500;
+	line-height: 60px;
+}
+
+.error-sub {
+	font-size: 20px;
+	font-weight: bolder;
+	margin: 0 0 20px 0;
+}
+
+.error-msg {
+	font-size: 18px;
+	max-width: 1000px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.error-msg a {
+	font-weight: 500;
+}
+
+.error-msg a:hover {
+	color: var(--ebo-orange);
+}

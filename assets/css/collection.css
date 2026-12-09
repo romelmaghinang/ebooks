@@ -1,0 +1,1884 @@
+/*
+	----------------------------------------------------------------
+	Single Collection — profile collections row (compact)
+	Same row as Member Home, sized a bit smaller.
+	----------------------------------------------------------------
+*/
+
+.collection-wrap {
+	padding: 0 0 40px 0;
+}
+
+/* Collections row — always one line, centered, capped at 800px */
+.collections-row {
+	display: grid;
+	grid-auto-flow: column;      /* keep every card on a single row */
+	grid-auto-columns: auto;     /* columns size to the (height-capped) images so they sit close together */
+	justify-content: center;     /* centre the packed row within the max-width */
+	gap: 12px;
+	align-items: start;
+	max-width: 1000px;
+	margin: 0 auto;
+}
+
+.collection-card {
+	display: block;
+	min-width: 0;                /* allow cards to shrink instead of overflowing */
+	text-align: center;
+	text-decoration: none;
+	color: inherit;
+}
+
+.collection-card__img {
+	position: relative;
+}
+
+.collection-card__img img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 10px;
+}
+
+/* collections-row thumbnails — cap the height (image size is otherwise driven
+   by the column width). Adjust max-height to taste. */
+.collections-row .collection-card__img img {
+	width: auto;
+	max-height: 120px;
+	margin: 0 auto;
+}
+
+/* Current collection — the others sit dimmed until hovered, so the one
+   you're in reads at a glance */
+.collections-row .collection-card {
+	position: relative;             /* anchor for the hover tooltip */
+	opacity: .5;
+	transition: opacity .25s ease;
+}
+
+/* Hover tooltip (data-tooltip) — same look as the toolbox (style.css) */
+.collection-card[data-tooltip]:not([data-tooltip=""])::after {
+	content: attr(data-tooltip);
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	margin-top: 8px;
+	background: #efefef;
+	color: #222222;
+	padding: 3px 8px;
+	border-radius: 3px;
+	border: 1px solid #cccccc;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s;
+	font-size: 12px;
+	line-height: 12px;
+	z-index: 2;
+}
+
+.collection-card[data-tooltip]:not([data-tooltip=""]):hover::after {
+	opacity: 1;
+}
+
+.collections-row .collection-card:hover,
+.collections-row .collection-card.is-current {
+	opacity: 1;
+}
+
+/*
+	----------------------------------------------------------------
+	Groups filter — dropdown styled like the lote4kids single-language
+	READING_LEVELS filter selects (native select, custom caret)
+	----------------------------------------------------------------
+*/
+
+.filter {
+	margin: 15px 0 0 0;
+	text-align: center;
+}
+
+.filter .filter__item {
+	margin: 10px 8px;
+	display: inline-block;
+	position: relative;
+}
+
+.filter .filter__item-inner {
+	display: inline-block;
+	white-space: nowrap;
+	position: relative;
+}
+
+.filter .filter__item strong {
+	margin: 0 10px 0 0;
+}
+
+.filter .filter__item .filter-category-select,
+.filter .filter__item .filter-tags-select {
+	margin: 0;
+	height: 29px;                 /* match the search input beside them */
+	/* extra right padding leaves space after the caret (caret sits 14px in) */
+	padding: 4px 32px 4px 10px;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	font-size: 14px;
+	font-family: inherit;
+	color: inherit;
+	cursor: pointer;
+	vertical-align: middle;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	background-color: #fff;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23666' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 14px center;
+	background-size: 11px 11px;
+}
+
+/* hide IE/Edge legacy dropdown arrow (we draw our own caret) */
+.filter .filter__item .filter-category-select::-ms-expand,
+.filter .filter__item .filter-tags-select::-ms-expand {
+	display: none;
+}
+
+/* search input — same look as the filter dropdowns beside it */
+.filter .search input {
+	margin: 0;
+	height: 29px;
+	padding: 4px 10px 4px 32px;   /* room for the search icon on the left */
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	font-size: 14px;
+	font-family: inherit;
+	color: inherit;
+	outline: none;
+	vertical-align: middle;
+	max-width: 300px;
+	width: 220px;
+	box-sizing: border-box;
+	background-color: #fff;
+	background-image: url('../img/icon-search.png');
+	background-repeat: no-repeat;
+	background-position: 10px center;
+	background-size: 14px;
+}
+
+/* reset link — clears category, tags and search; underlined so it reads as clickable */
+.filter .filter__item .filter-reset {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.filter .filter__item .filter-reset:hover {
+	color: var(--ebo-orange);
+}
+
+#no-results {
+	display: none;
+	text-align: center;
+	margin-top: 45px;
+}
+
+/*
+	----------------------------------------------------------------
+	Books in this collection — cover grid (patterned from single-language)
+	----------------------------------------------------------------
+*/
+
+/* Each category group: folder-tab label on a rule, then its grid.
+   Pill/rule color comes from --label-bg (a darker shade of the collection's
+   background_color, set inline on .collection-wrap) — yellow fallback. */
+.books-group {
+	margin: 25px 0 0 0;
+	padding: 0 0 20px 0;
+}
+
+.books-group__label {
+	position: relative;
+	margin: 0 0 25px 0;
+	font-size: 28px;
+	font-weight: 500;
+	line-height: 1;
+	text-align: center;
+}
+
+/* the rule runs behind the label, vertically centered on it */
+.books-group__label::before {
+	content: '';
+	position: absolute;
+	top: 48%;
+	left: 0;
+	right: 0;
+	border-top: 4px solid var(--label-bg, #ffda5d);
+}
+
+/* the label: pill centered on the rule */
+.books-group__label span {
+	position: relative;
+	display: inline-block;
+	padding: 12px 28px 10px 28px;
+	background: var(--label-bg, #ffda5d);
+	color: var(--label-text, inherit);
+	border-radius: 8px;
+	line-height: 1.4em;
+}
+
+/* centered flex "grid": rows always center, whether full or partial —
+   item widths mimic a 6-column grid (breakpoints below adjust the count) */
+.books-wrap {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 30px;
+	margin: 0;
+}
+
+.books-wrap .book-item {
+	width: calc((100% - 5 * 30px) / 6);   /* 6 per row, minus the 5 gaps */
+	max-width: 250px;
+	text-align: center;
+	line-height: 1.4em;
+}
+
+/* forces the wrap: landscape covers end here, portraits start on a new row
+   (inserted by collection.js between the two sets) */
+.books-wrap .books-wrap__break {
+	flex-basis: 100%;
+	height: 0;
+}
+
+.books-wrap .book-item .title {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	margin-bottom: 10px;
+}
+
+/* definite height so every cover starts at the same line (like single-language) */
+.books-wrap .book-item h4 {
+	margin: 0;
+	font-size: 19px;
+	font-weight: 600;
+	min-height: 58px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	overflow: hidden;
+}
+
+/* Covers span the full book-item width — portrait or landscape, the image
+   fills the column and its height follows its own aspect ratio. */
+.books-wrap .book-item .book {
+	position: relative;
+	transition: all .25s ease;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.books-wrap .book-item .book:hover {
+	transform: scale(1.05);
+}
+
+.books-wrap .book-item .book a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+}
+
+.books-wrap .book-item img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 5px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 0 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Guided Reading: an L-shaped bracket on the cover's top-right corner, in the
+   level's own colour (inherited from .books-group's --label-bg), so a book
+   still reads as belonging to its level once it's scrolled away from the label.
+   Only groups that HAVE a level colour carry the class — Learning Guides and
+   every other collection are unaffected.
+
+   .book is a full-width flex wrapper around the cover, so its box is the
+   cover's box; :has(img) keeps the bracket off the rare book with no artwork,
+   where .book collapses to zero height.
+
+   Offset outwards so it frames the corner instead of sitting on the artwork.
+   The 6px overhang clears on both axes: the title above leaves a 10px margin,
+   and the grid gap between cards is 30px. */
+.books-group.has-level-color .books-wrap .book-item .book:has(img)::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 18px;
+    height: 18px;
+    border-top: 4px solid var(--label-bg);
+    border-right: 4px solid var(--label-bg);
+    border-top-right-radius: 8px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* skeleton shimmer while the cover lazy-loads (like single-language) */
+.books-wrap .book-item .book img:not(.is-loaded) {
+	width: 100%;
+	height: 200px;
+	object-fit: contain;
+	background: linear-gradient(90deg, #e9ecef 0%, #f5f7fa 50%, #e9ecef 100%);
+	background-size: 200% 100%;
+	animation: book-image-skeleton 1.4s ease-in-out infinite;
+	box-shadow: none;
+	color: transparent;
+}
+
+@keyframes book-image-skeleton {
+	0%   { background-position: 200% 0; }
+	100% { background-position: -200% 0; }
+}
+
+/* Action buttons under each cover (View / Read-along / Guide) — matches
+   single-language: 2-col grid, full-size ._btn with its shadow (EBO yellow) */
+/* buttons fill the whole row, but stay fluid — each starts from its own
+   label width and the leftover space is shared, so wider labels stay wider */
+.books-wrap .book-item .featured-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	margin: 20px auto 0;
+}
+
+.books-wrap .book-item .featured-buttons > * {
+	flex: 1 1 auto;
+}
+
+/* a button that sits alone on its row doesn't stretch across it, but is
+   always at least half the wrapper wide (the .is-alone class is measured
+   and set by collection.js, since CSS can't detect flex wrapping) */
+.books-wrap .book-item .featured-buttons > .is-alone {
+	flex-grow: 0;
+	min-width: 50%;
+}
+
+/* smaller than the base ._btn, like single-language (keeps EBO yellow + base shadow) */
+.books-wrap .book-item .featured-buttons ._btn {
+	padding: 8px 8px 6px 8px;
+	font-size: 13px;
+	border-radius: 5px;
+	gap: 6px;
+	line-height: 1.4em;
+	white-space: normal;
+}
+
+.books-wrap .book-item .featured-buttons ._btn img {
+	width: 20px;
+	height: auto;
+	box-shadow: none;
+	margin: 0 0 2px 0;
+}
+
+/* icon gives a quick wiggle on hover (same as lote4kids single-language) */
+.books-wrap .book-item .featured-buttons ._btn:hover img {
+	animation: subtleShake 0.4s ease-in-out;
+}
+
+@keyframes subtleShake {
+	0%   { transform: translateX(0); }
+	25%  { transform: translateX(-1px); }
+	50%  { transform: translateX(1px); }
+	75%  { transform: translateX(-1px); }
+	100% { transform: translateX(0); }
+}
+
+/* coming-soon books — greyed out, nothing clickable */
+.books-wrap .book-item.coming-soon .book .no-link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+}
+
+.books-wrap .book-item.coming-soon .book,
+.books-wrap .book-item.coming-soon .book:hover {
+	transform: none;
+	cursor: default;
+}
+
+/* reuses the global ._btn.disabled grey — just soften the cursor to default */
+.books-wrap .book-item.coming-soon .featured-buttons ._btn.disabled,
+.books-wrap .book-item.coming-soon .featured-buttons ._btn.disabled:hover {
+	cursor: default;
+	box-shadow: 0em .15em .65em 0em rgba(0, 0, 0, .25);
+}
+
+.books-empty {
+	text-align: center;
+	color: #666;
+	margin-top: 40px;
+}
+
+
+
+
+
+
+
+/*
+	----------------------------------------------------------------
+	Playlists row (patterned from lote4kids single-language playlist-wrap).
+	Cover stack shows the read-along versions of the collection+grouping books.
+	----------------------------------------------------------------
+*/
+
+.collection-playlists {
+    padding: 5px 55px 0px 55px;   /* side gutters hold the arrows fully outside the slider */
+    position: relative;   /* anchor for the absolutely-positioned arrows */
+}
+
+/* slick clips its list with overflow:hidden, which cuts off the View Playlist
+   button's shadow (and cover hover) — pad the list so they have room */
+.collection-playlists .slick-list {
+    padding: 6px 0 16px;
+}
+
+/* single-row slick slider — column count is driven by slidesToShow (collection.js) */
+.collection-playlists .playlist-wrap {
+	width: 100%;
+}
+
+/* before slick initialises (or if JS is unavailable): show a clipped single row
+   instead of a vertical stack */
+.collection-playlists .playlist-wrap:not(.slick-initialized) {
+	display: flex;
+	flex-wrap: nowrap;
+	overflow: hidden;
+}
+
+.collection-playlists .playlist-wrap:not(.slick-initialized) .playlist-item {
+	flex: 0 0 12.5%;   /* ~8 across */
+}
+
+.collection-playlists .playlist-item {
+	padding: 0 12px;    /* gap between slides (slick has no gap of its own) */
+	box-sizing: border-box;
+	text-align: center;
+	line-height: 1.6em;
+}
+
+.collection-playlists .playlist-item .title {
+	margin-bottom: 10px;
+}
+
+.collection-playlists .playlist-item h4 {
+	font-weight: 600;
+	font-size: 15px;
+	line-height: 1.4em;
+	margin: 0;
+	min-height: 44px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+.collection-playlists .playlist-item .book {
+	position: relative;
+	transition: transform .25s ease;
+}
+
+.collection-playlists .playlist-item .book:hover {
+	transform: scale(1.05);
+}
+
+/* the stack sits in a fixed 4:3 box so every card is the same size regardless
+   of how many read-along covers are behind the front one */
+.collection-playlists .playlist-stack {
+	--count: 1;   /* number of covers (set inline from PHP) */
+	--step: 10px; /* peek offset per layer */
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	margin: 0 0 10px 0;
+	font-size: 0;
+	line-height: 0;
+}
+
+.collection-playlists .playlist-stack__img {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: calc(100% - (var(--count) - 1) * var(--step));
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	object-position: top;   /* portrait covers show their upper part, not the middle */
+	margin: 0;
+	border-radius: 5px;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.08), 0 0 4px rgba(0,0,0,0.06);
+	z-index: calc(10 - var(--i));
+	/* peek up-right; vertical offset is 3/4 of horizontal to match the 4:3 box */
+	transform: translate(calc(var(--i) * var(--step)), calc(var(--i) * var(--step) * -0.75));
+	transition: transform .45s ease;
+}
+
+.collection-playlists .featured-buttons {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	margin: 10px auto 0;
+}
+
+/* same button size as the book cards below, but spanning the full card width */
+.collection-playlists .featured-buttons ._btn {
+	width: 100%;
+	padding: 8px 8px 6px 8px;
+	font-size: 13px;
+	border-radius: 5px;
+	gap: 6px;
+	line-height: 1.4em;
+	white-space: normal;
+}
+
+.collection-playlists .featured-buttons ._btn img {
+	width: 20px;
+	height: auto;
+	box-shadow: none;
+	margin: 0 0 2px 0;
+}
+
+.collection-playlists .featured-buttons ._btn:hover img {
+	animation: subtleShake 0.4s ease-in-out;
+}
+
+/* the lni icon on the See all Favorites button takes the same 20px(+2px) box
+   as the play img icon, so both buttons come out exactly the same height */
+.collection-playlists .featured-buttons ._btn i {
+	font-size: 17px;
+	height: 20px;
+	display: inline-flex;
+	align-items: center;
+	margin: 0 0 2px 0;
+}
+
+.collection-playlists .featured-buttons ._btn:hover i {
+	animation: subtleShake 0.4s ease-in-out;
+}
+
+/* slider arrows (markup injected by slick in collection.js) */
+.collection-playlists .slick-arrow {
+	position: absolute;
+	top: 42%;
+	transform: translateY(-50%);
+	z-index: 5;
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: var(--ebo-yellow);
+	color: #1E1E1E;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 18px;
+	line-height: 1;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+	transition: all .25s ease;
+}
+
+.collection-playlists .slick-arrow:hover {
+	background: var(--ebo-yellow-hover);
+	transform: translateY(-50%) scale(1.08);
+}
+
+/* sit fully outside the slider wrapper, in the side gutters */
+.collection-playlists .slick-prev { left: -48px; }
+.collection-playlists .slick-next { right: -48px; }
+
+.collection-playlists .slick-arrow.slick-disabled {
+	opacity: .35;
+	cursor: default;
+}
+
+.collection-playlists .slick-arrow.slick-disabled:hover {
+	background: var(--ebo-yellow);
+	transform: translateY(-50%);
+}
+
+/*
+	================================================================
+	MEDIA QUERIES
+	================================================================
+*/
+
+/*
+	----------------------------------------------------------------
+	1400px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1400px) {
+
+	.collections-row {
+		margin-top: 20px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	1200px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1200px) {
+
+
+.books-wrap .book-item {
+		width: calc((100% - 3 * 30px) / 4);   /* 4 per row */
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	1000px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1000px) {
+
+	/* books with 2+ action buttons collapse to icon-only (the bare text label is
+	   hidden via font-size:0; the <img> keeps its explicit 20px). A book with a
+	   single button keeps its label — :has(> :nth-child(2)) only matches 2+ buttons. */
+	.books-wrap .book-item .featured-buttons:has(> :nth-child(2)) ._btn {
+		font-size: 0;
+		gap: 0;
+		padding: 8px;
+		/* size each button to its icon and let the wrapper center them, instead
+		   of stretching to fill the row (overrides the base flex:1 / .is-alone) */
+		flex: 0 0 auto;
+		min-width: 0;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	800px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 800px) {
+
+	/* switch the centered flex layout to a full-width 3-column grid */
+	.books-wrap {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+	}
+
+	.books-wrap .book-item {
+		width: auto;        /* the grid column sizes the item now */
+		max-width: none;    /* let it fill the whole column */
+	}
+
+	/* the landscape/portrait break (collection.js) must span all columns to
+	   still force the portrait set onto a new row in grid mode */
+	.books-wrap .books-wrap__break {
+		grid-column: 1 / -1;
+	}
+
+	.collections-row {
+		gap: 5px;
+	}
+
+	/* Filter bar stacks: each label sits ABOVE its dropdown. Category and Tags
+	   share the top row (2 columns, 50% each — a fixed 50% so a lone dropdown,
+	   when the other filter is disabled, still stays half-width). Search always
+	   spans a full row on its own, then Reset. The gap adds a small space. */
+	.filter {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 10px;
+		text-align: left;
+	}
+
+	.filter .filter__item {
+		margin: 0;
+		display: block;
+	}
+
+	.filter .filter__item-inner {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		white-space: normal;
+		width: 100%;
+	}
+
+	.filter .filter__item strong {
+		margin: 0;   /* label above the control, not beside it — drop the base 10px right margin */
+	}
+
+	/* the gap belongs on the <label>: it's the flex item here, while <strong>
+	   sits inline inside it, so a margin-bottom on the strong never rendered */
+	.filter .filter__item label {
+		margin: 0 0 5px 0;
+	}
+
+	/* fixed 50% (minus half the 12px column gap) so it never grows to fill the
+	   row when the sibling filter is disabled */
+	.filter .filter__item.type   { flex: 0 0 calc(50% - 6px); }   /* Category */
+	.filter .filter__item.tags   { flex: 0 0 calc(50% - 6px); }   /* Tags */
+	.filter .filter__item.search { flex: 0 0 calc(50% - 6px); align-self: flex-end; }   /* Search — bottom-aligned, see below */
+	.filter .filter__item.reset  { flex: 0 0 calc(50% - 6px); align-self: center; }   /* Reset — beside Search, vertically centered to it */
+
+	/* Search has no <label>, so with the row's align-items: flex-start its input
+	   sat at the top while a sibling dropdown sat below its label — visibly out of
+	   line whenever one filter is disabled and Tags shares the row with Search.
+	   Both controls are 29px tall, so aligning Search to the row's bottom edge
+	   lines the two up regardless of which filters are present. */
+
+	.filter .filter__item .filter-category-select,
+	.filter .filter__item .filter-tags-select {
+		width: 100%;
+	}
+
+	.filter .search input {
+		width: 100%;
+		max-width: none;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	600px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 600px) {
+
+
+	/* 2-column grid (inherits the grid display + break handling from 800px) */
+	.books-wrap {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	/* Keep the strip on one row by shrinking the tiles rather than letting them
+	   run off the side. Two things cause the overflow: the tracks are
+	   grid-auto-columns: auto, so they size to the image, and the image is
+	   `width: auto; max-height: 120px` (see the thumbnail rule near the top),
+	   so it never shrinks. Equal 1fr tracks divide the width the row actually
+	   has, however many sibling collections there are, and the image then
+	   follows its track. The `gap: 0` this replaces was trying to claw back
+	   the same width the hard way. */
+	.collections-row {
+		grid-auto-columns: minmax(0, 1fr);
+		gap: 8px;
+	}
+
+	/* max-width, not width: 100%, so the aspect ratio survives the shrink;
+	   max-height still caps a tile when there are few enough to be roomy */
+	.collections-row .collection-card__img img {
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		max-height: 90px;
+	}
+
+	.books-group__label {
+		font-size: 20px;
+	}
+
+	/* playlists row: hide the prev/next arrows and drop the side gutters (which
+	   only existed to hold the arrows) so the row fills the full width */
+	.collection-playlists {
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	/* slick sets an inline display on the arrows, so !important is needed to hide them */
+	.collection-playlists .slick-arrow {
+		display: none !important;
+	}
+
+	/* counter each slide's 12px side padding so the first/last covers sit flush
+	   with the container edges (full-bleed row now that the arrows are gone) */
+	.collection-playlists .slick-list {
+		margin-left: -12px;
+		margin-right: -12px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	480px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 480px) {
+
+	/* the stacked filter needs more breathing room off the collections strip
+	   above it, and a gap before the playlists row it now sits tight against */
+	.filter {
+		margin: 20px 0 15px 0;
+	}
+
+	/* the playlist cards get narrow enough here that the full label crowds the
+	   play icon out — drop to just "View". Its own flex item (._btn is flex with
+	   a 5px gap), so hiding it leaves "View" spaced off the icon exactly as before. */
+	.collection-playlists .playlist-item ._btn__long {
+		display: none;
+	}
+
+	/* tighter gutter between slides so the cards get more of the narrow row */
+	.collection-playlists .playlist-item {
+		padding: 0 8px;
+	}
+
+	/* keep the full-bleed pull in step with the padding above — the negative
+	   margin only exists to cancel it, so -12px would overhang by 4px a side */
+	.collection-playlists .slick-list {
+		margin-left: -8px;
+		margin-right: -8px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	Heart / star save icons on each cover (ported from lote4kids
+	language.css .book-actions)
+	----------------------------------------------------------------
+*/
+
+.books-wrap .book-item .book .book-actions {
+	position: absolute;
+	left: 12px;
+	bottom: 12px;
+	display: flex;
+	gap: 10px;
+	z-index: 2;
+	transition: transform .25s ease;
+}
+
+/* the cover scales 1.05 on hover; counter-scale the icons so they keep
+   their size and stay pinned to the corner */
+.books-wrap .book-item .book:hover .book-actions {
+	transform: scale(calc(1 / 1.05));
+	transform-origin: bottom left;
+}
+
+/* soft scrim radiating from the cover's bottom-left corner so the white
+   icon circles stay visible on white/light cover art. Lives on the actions
+   wrap itself, so it only exists (and moves) with the icons. */
+.books-wrap .book-item .book .book-actions::before {
+	content: "";
+	position: absolute;
+	left: -12px;   /* the wrap sits 12px in from the cover corner — reach back to it */
+	bottom: -12px;
+	width: 130px;
+	height: 90px;
+	background: radial-gradient(ellipse at bottom left,
+		rgba(0, 0, 0, 0.32),
+		rgba(0, 0, 0, 0.16) 45%,
+		rgba(0, 0, 0, 0) 72%);
+	/* match the cover's 5px corner — the scrim sits behind the img at the exact
+	   bottom-left corner, so a square corner here shows through the img's rounded
+	   cutout and makes the cover look un-rounded there */
+	border-bottom-left-radius: 5px;
+	pointer-events: none;
+	z-index: -1;
+}
+
+.books-wrap .book-item .book .book-action {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	background: #ffffff;
+	border-radius: 50%;
+	color: #1e1e1e;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+	transition: color .15s ease, background .15s ease;
+}
+
+.books-wrap .book-item .book .book-action.is-active {
+	color: #ffffff;
+	background: #f90;
+	box-shadow: 0 0 0 2px #ffffff, 0 2px 8px rgba(255, 153, 0, 0.6);
+}
+
+/* keep the glyph white on hover — the generic hover below turns it #f90,
+   which would vanish against the active badge's orange fill */
+.books-wrap .book-item .book .book-action.is-active:hover {
+	color: #ffffff;
+}
+
+.books-wrap .book-item .book .book-action i {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	font-size: 18px;
+	line-height: 1;
+	-webkit-text-stroke: 0.7px currentColor;
+}
+
+.books-wrap .book-item .book .book-action:hover {
+	color: #f90;
+}
+
+/* tooltip above each icon (styled like the filter/toolbox tooltips) */
+.books-wrap .book-item .book .book-action[data-tooltip]:not([data-tooltip=""])::after {
+	content: attr(data-tooltip);
+	position: absolute;
+	bottom: 130%;
+	left: 50%;
+	transform: translateX(-50%);
+	background: #efefef;
+	color: #222222;
+	padding: 3px 8px;
+	border-radius: 3px;
+	border: 1px solid #cccccc;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s;
+	font-size: 12px;
+	line-height: 12px;
+	z-index: 3;
+}
+
+.books-wrap .book-item .book .book-action[data-tooltip]:not([data-tooltip=""]):hover::after {
+	opacity: 1;
+}
+
+/*
+	----------------------------------------------------------------
+	"My Favorites" playlist card (ported from lote4kids language.css):
+	loading state while a favorite request is in flight — the card's
+	content gives way to a centered spinner
+	----------------------------------------------------------------
+*/
+
+.collection-playlists .favorites-card.is-loading {
+	position: relative;
+}
+
+.collection-playlists .favorites-card.is-loading .book,
+.collection-playlists .favorites-card.is-loading .featured-buttons {
+	opacity: 0;
+	pointer-events: none;
+	transition: none;
+}
+
+.collection-playlists .favorites-card.is-loading::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 32px;
+	height: 32px;
+	margin: -16px 0 0 -16px;
+	border: 3px solid rgba(0, 0, 0, 0.15);
+	border-top-color: #f90; /* matches the active heart/star icons */
+	border-radius: 50%;
+	animation: eboFavCardSpin 0.7s linear infinite;
+}
+
+@keyframes eboFavCardSpin {
+	to { transform: rotate(360deg); }
+}
+
+/* reading assessment popup (the cards' "Assessment" button). Same sizing as the
+   book page's version in book.css, which isn't loaded here: wider than the
+   default 600px popup, and the iframe clamped inside the 85vh inner box so a
+   tall CMS embed can't spill out the bottom. */
+.embed__overlay.assessment .embed__wrap {
+	max-width: 1110px !important;
+}
+
+.embed__overlay.assessment .embed__wrap .embed__wrap__inner {
+	max-height: 85vh;
+}
+
+.embed__overlay.assessment .iframe__wrap iframe {
+	max-width: 100%;
+	max-height: calc(85vh - 25px);
+	display: block;
+}
+
+/* the book name is injected into a <span>, and style.css shrinks title spans
+   to 16px (meant for small sub-labels), so give it back the title's full size */
+.embed__overlay.assessment .embed__title .assessment-title {
+	font-size: inherit;
+	margin: 0;
+}
+
+/*
+	================================================================
+	ROUND 11 REDESIGN (collection pages only -- body.single-collection,
+	since the Learning Journey page loads this file for its own strip)
+
+	The collections nav on the left (collections-rail.css), the same width
+	as on the member home, which the "Collections" button by the
+	breadcrumbs hides so the books fill the page. Filter by level and
+	search only; playlists on top; books in white bubbles, each level
+	folded to one row until its "See all" (collection.js). Every clickable
+	button gets the soft gold border.
+
+	Colours chosen for WCAG 2 AA: #8b5a00 (button border) is 5.9:1 on
+	white and 4.3:1 on the yellow fill; #567045 (level badge) carries white
+	at 5.5:1; ratios for the rest noted where they are not obvious.
+	================================================================
+*/
+
+body.single-collection {
+	--cl-btn-stroke: #8b5a00;
+	--cl-shadow: 0 4px 16px rgba(26, 26, 24, 0.12);
+	--cl-shadow-sm: 0 2px 8px rgba(26, 26, 24, 0.10);
+	--cl-ink: #2c2a27;
+}
+
+/* ---- breadcrumbs row, with the nav toggle in front ------------------ */
+
+/* clear of the header's torn edge, which overhangs the top of the page */
+body.single-collection .ebo-breadcrumb-bar {
+	padding-top: 22px;
+}
+
+body.single-collection .ebo-breadcrumb-bar ._maxwrap {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+}
+
+body.single-collection .cl-nav-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 14px;
+	border: 2px solid var(--cl-btn-stroke);
+	border-radius: 10px;
+	background: var(--ebo-yellow);
+	color: #1f1f1f;
+	box-shadow: var(--cl-shadow-sm);
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background 0.2s ease;
+}
+
+body.single-collection .cl-nav-toggle:hover {
+	background: var(--ebo-yellow-hover);
+}
+
+body.single-collection .cl-nav-toggle svg {
+	flex: 0 0 auto;
+	display: block;
+}
+
+/* the chevron points the way the nav will go: left to close it, right to open */
+body.single-collection .cl-nav-toggle[aria-expanded="true"] .cl-nav-toggle__chev {
+	transform: rotate(180deg);
+}
+
+/* ---- layout: nav | books --------------------------------------------- */
+
+body.single-collection .collection-wrap {
+	padding: 16px 0 48px;
+}
+
+/* Closing the nav: it fades out first, then its column closes up (the
+   delays below); opening runs the other way round -- the column opens,
+   then the nav fades in. The nav never leaves the page, so this can
+   animate; visibility:hidden is what takes it out of the tab order and
+   away from screen readers once it's closed. */
+body.single-collection .cl-split {
+	display: grid;
+	grid-template-columns: clamp(250px, 23%, 340px) minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+	transition: grid-template-columns 0.35s ease, column-gap 0.35s ease;
+}
+
+body.single-collection .cl-split.is-nav-closed {
+	grid-template-columns: 0px minmax(0, 1fr);
+	column-gap: 0;
+	transition-delay: 0.12s;
+}
+
+/* pinned to the top left while the books scroll; on a short window (a
+   1366x768 laptop) it's capped to the window and scrolls inside itself,
+   or its last tiles could never be reached while it's pinned */
+body.single-collection .cl-split .cr-rail {
+	position: sticky;
+	top: 16px;
+	box-sizing: border-box;          /* the cap includes its padding */
+	max-height: calc(100vh - 32px);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	min-width: 0;
+	transition: opacity 0.2s ease 0.25s, visibility 0s linear 0s;
+}
+
+/* signed in to WordPress: the admin bar is fixed across the top of the
+   window, so the rail sticks below it (and its cap leaves room for it).
+   WordPress sets --wp-admin--admin-bar--height (32px here: the rail is only
+   sticky above 1200px, and the bar is only 46px below 783px). */
+body.single-collection.admin-bar .cl-split .cr-rail {
+	top: calc(16px + var(--wp-admin--admin-bar--height, 32px));
+	max-height: calc(100vh - 32px - var(--wp-admin--admin-bar--height, 32px));
+}
+
+body.single-collection .cl-split.is-nav-closed .cr-rail {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	overflow: hidden;
+	transition: opacity 0.15s ease, visibility 0s linear 0.47s;
+}
+
+body.single-collection .cl-main {
+	min-width: 0;
+}
+
+body.single-collection .cl-section-title {
+	margin: 0 0 8px;
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--cl-ink);
+}
+
+/* ---- filters: sitting on the page, no panel --------------------------- */
+
+body.single-collection .filter {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 18px;
+	text-align: left;
+}
+
+body.single-collection .filter .filter__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	flex: 0 0 auto;
+}
+
+body.single-collection .filter .filter__item.search {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+body.single-collection .filter label {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 700;
+	color: #3a3835;
+	white-space: nowrap;
+}
+
+/* #5c5c54 edges are 6.6:1 on white (non-text contrast needs 3:1) */
+body.single-collection .filter .filter__item .filter-category-select {
+	height: 44px;
+	min-width: 150px;
+	padding: 0 34px 0 12px;
+	border: 1.5px solid #5c5c54;
+	border-radius: 10px;
+	background-color: #fff;
+	box-shadow: var(--cl-shadow-sm);
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--cl-ink);
+}
+
+body.single-collection .filter .search input {
+	width: 100%;
+	max-width: none;
+	height: 44px;
+	padding: 0 14px 0 38px;
+	border: 1.5px solid #5c5c54;
+	border-radius: 10px;
+	background-position: 13px center;
+	box-shadow: var(--cl-shadow-sm);
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--cl-ink);
+}
+
+body.single-collection .filter .search input::placeholder {
+	color: #5c5c54;
+	opacity: 1;
+}
+
+/* #7a3800 on the page colours used so far: 6:1+ on sage */
+body.single-collection .filter .filter-reset {
+	min-height: 44px;
+	padding: 0 6px;
+	border: 0;
+	background: none;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 700;
+	color: #7a3800;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+body.single-collection .filter .filter-reset:hover {
+	color: #4a2200;
+}
+
+body.single-collection .filter select:focus-visible,
+body.single-collection .filter input:focus-visible,
+body.single-collection .filter .filter-reset:focus-visible,
+body.single-collection .cl-nav-toggle:focus-visible,
+body.single-collection .books-group__more:focus-visible,
+body.single-collection .collection-wrap ._btn:focus-visible,
+body.single-collection .collection-playlists .slick-arrow:focus-visible {
+	outline: 3px solid #0b57d0;
+	outline-offset: 3px;
+}
+
+/* ---- playlists: white bubbles in the slider --------------------------- */
+
+body.single-collection .collection-playlists {
+	padding: 0;
+	margin: 0 0 8px;
+}
+
+/* the arrows sit in these gutters, either side of the cards */
+body.single-collection .collection-playlists .playlist-wrap {
+	width: auto;
+	margin: 0 52px;
+}
+
+body.single-collection .collection-playlists .slick-list {
+	padding: 6px 0 14px;
+}
+
+/* each slide is the gap + a bubble drawn behind it (slick gives the slide
+   itself the width, so the bubble is a pseudo-element inset from it) */
+body.single-collection .collection-playlists .playlist-item {
+	position: relative;
+	isolation: isolate;
+	container-type: inline-size;   /* lets a narrow card drop "Playlist" below */
+	padding: 8px 12px 10px;
+	line-height: 1.3;
+}
+
+body.single-collection .collection-playlists .playlist-item::before {
+	content: '';
+	position: absolute;
+	inset: 0 4px;
+	z-index: -1;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: var(--cl-shadow);
+}
+
+/* Every card in the row lines up: slides share the tallest one's height
+   (flex track), each title has the same two-line box with its text
+   centred in it -- "My Favorites" on one line sits level with
+   "Level 01 / Playlist" on two -- and the button is pinned to the bottom. */
+body.single-collection .collection-playlists .slick-track {
+	display: flex;
+}
+
+body.single-collection .collection-playlists .playlist-item.slick-slide,
+body.single-collection .collection-playlists .playlist-wrap:not(.slick-initialized) .playlist-item {
+	display: flex;
+	flex-direction: column;
+	height: auto;
+	float: none;
+}
+
+body.single-collection .collection-playlists .playlist-item .title {
+	margin-bottom: 6px;
+}
+
+body.single-collection .collection-playlists .playlist-item h4 {
+	height: 32px;            /* two lines: the name and "Playlist" */
+	min-height: 0;
+	justify-content: center;
+	overflow: hidden;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--cl-ink);
+}
+
+body.single-collection .collection-playlists .playlist-item__name,
+body.single-collection .collection-playlists .playlist-item__word {
+	display: block;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* #4a4844 on white: 9:1 */
+body.single-collection .collection-playlists .playlist-item__word {
+	font-size: 10.5px;
+	font-weight: 600;
+	color: #4a4844;
+}
+
+body.single-collection .collection-playlists .playlist-stack {
+	margin-bottom: 6px;
+}
+
+body.single-collection .collection-playlists .featured-buttons {
+	margin-top: auto;
+	padding-top: 6px;
+}
+
+body.single-collection .collection-playlists .featured-buttons ._btn {
+	min-height: 34px;
+	padding: 4px 6px;
+	border: 2px solid var(--cl-btn-stroke);
+	border-radius: 9px;
+	box-shadow: 0 1px 3px rgba(26, 26, 24, 0.10);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.2;
+	gap: 4px;
+}
+
+body.single-collection .collection-playlists .featured-buttons ._btn img {
+	width: 14px;
+	margin: 0;
+}
+
+/* eight cards beside the open nav are too narrow for "View Playlist" */
+@container (max-width: 112px) {
+	body.single-collection .collection-playlists .playlist-item ._btn__long {
+		display: none;
+	}
+}
+
+body.single-collection .collection-playlists .featured-buttons ._btn i {
+	font-size: 14px;
+	height: auto;
+	margin: 0;
+}
+
+body.single-collection .collection-playlists .slick-arrow {
+	top: 50%;
+	width: 44px;
+	height: 44px;
+	border: 2px solid var(--cl-btn-stroke);
+	box-shadow: var(--cl-shadow-sm);
+}
+
+body.single-collection .collection-playlists .slick-prev { left: -52px; }
+body.single-collection .collection-playlists .slick-next { right: -52px; }
+
+/* ---- level groups: numbered heading + "See all" ----------------------- */
+
+/* content-visibility: the browser skips laying out and painting levels that
+   are off screen. A long collection (Guided Reading: 13 levels, ~400 books)
+   otherwise re-lays the whole page on every frame of the See all and nav
+   animations. The intrinsic size is a placeholder until a level has been
+   shown once (auto = remember its real size after that). */
+body.single-collection .books-group {
+	/* content-visibility also clips painting to this box, and .books-wrap
+	   reaches 12px past it (right and bottom) for the cards' shadows and
+	   level corners -- so the box widens by the same 12px, pulled back by
+	   the margins, or those edges get cut off */
+	margin: 18px -12px 0;
+	padding: 0 12px 12px;
+	content-visibility: auto;
+	contain-intrinsic-size: auto 320px;
+}
+
+body.single-collection .books-group__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 10px;
+}
+
+/* in the level's own colour, as the old label pill was (Guided Reading sets
+   --label-bg / --label-text per level on .books-group; other collections
+   get the collection's label colour from .collection-wrap). --label-text is
+   ebo_getContrastColor()'s black or white, at least 3:1 on every level
+   colour -- AA for this 20px bold (large) number. */
+body.single-collection .books-group__num {
+	flex: 0 0 auto;
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	background: var(--label-bg, #567045);
+	color: var(--label-text, #fff);
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 40px;
+	text-align: center;
+}
+
+body.single-collection .books-group__title {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: #1f1f1f;
+}
+
+/* #3a3835 on the sage page colour is about 6:1 */
+body.single-collection .books-group__count {
+	display: block;
+	margin-top: 2px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #3a3835;
+}
+
+body.single-collection .books-group__more {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	padding: 0 12px;
+	border: 2px solid var(--cl-btn-stroke);
+	border-radius: 10px;
+	background: var(--ebo-yellow);
+	color: #1f1f1f;
+	box-shadow: 0 1px 3px rgba(26, 26, 24, 0.10);
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+body.single-collection .books-group__more[hidden] {
+	display: none;
+}
+
+body.single-collection .books-group__more:hover {
+	background: var(--ebo-yellow-hover);
+}
+
+body.single-collection .books-group__more svg {
+	transition: transform 0.2s ease;
+}
+
+body.single-collection .books-group__more[aria-expanded="true"] svg {
+	transform: rotate(180deg);
+}
+
+/* ---- the books: a grid of white bubbles ------------------------------ */
+
+/* Folded levels are clipped to their first row (collection.js sets the
+   max-height), so the box clips -- padded out past the cards (and pulled
+   back by the same amount) so their shadows and hover lift aren't cut off. */
+body.single-collection .books-wrap {
+	box-sizing: border-box;
+	overflow: hidden;
+	padding: 8px 12px 12px;
+	margin: -8px -12px -12px;
+	display: grid;
+	/* six to a row at most beside the open nav (eight with it closed, below):
+	   a wider screen makes the cards and their buttons bigger rather than
+	   fitting more in. Fewer where they won't fit at 152px each (five at
+	   1280, two on a phone): 152px keeps View and Read-along on one row
+	   (see the @container rules on the buttons). */
+	grid-template-columns: repeat(auto-fill, minmax(max(152px, calc((100% - 5 * 14px) / 6)), 1fr));
+	justify-content: center;   /* a short level's fixed columns (collection.js) sit in the middle */
+	align-items: stretch;
+	gap: 14px;
+}
+
+/* closing the nav makes room for one or two more books a row: up to
+   eight (collection.js re-measures the folded rows once the slide ends) */
+body.single-collection .cl-split.is-nav-closed .books-wrap {
+	grid-template-columns: repeat(auto-fill, minmax(max(152px, calc((100% - 7 * 14px) / 8)), 1fr));
+}
+
+body.single-collection .books-wrap .books-wrap__break {
+	grid-column: 1 / -1;
+	height: 0;
+	margin-top: -14px;   /* cancel the row gap the break's own (empty) row adds */
+}
+
+/* the rows past the first, clipped from view until the level's "See all"
+   (collection.js): still laid out, but out of the tab order and away from
+   screen readers */
+body.single-collection .books-wrap .book-item.is-folded {
+	visibility: hidden;
+}
+
+/* the books "See all" brings in fade up as the box opens */
+body.single-collection .books-wrap .book-item.is-revealing {
+	animation: cl-reveal 0.45s ease both;
+}
+
+@keyframes cl-reveal {
+	from { opacity: 0; transform: translateY(8px); }
+	to   { opacity: 1; transform: none; }
+}
+
+body.single-collection .books-wrap .book-item {
+	position: relative;   /* anchors the level-colour corner below */
+	width: auto;
+	max-width: none;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px 5px 10px;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: var(--cl-shadow);
+	line-height: 1.3;
+}
+
+/* Guided Reading's level-colour corner moves from the cover to the card:
+   the same L-shaped bracket, hugging the white card's top-right corner, so
+   a book still reads as belonging to its level away from the heading */
+body.single-collection .books-group.has-level-color .books-wrap .book-item .book:has(img)::after {
+	content: none;
+}
+
+body.single-collection .books-group.has-level-color .books-wrap .book-item::after {
+	content: '';
+	position: absolute;
+	top: -3px;
+	right: -3px;
+	width: 24px;
+	height: 24px;
+	border-top: 4px solid var(--label-bg);
+	border-right: 4px solid var(--label-bg);
+	border-top-right-radius: 18px;
+	pointer-events: none;
+	z-index: 2;
+}
+
+/* cover first, then the title, then the buttons along the bottom */
+body.single-collection .books-wrap .book-item .book  { order: 1; }
+body.single-collection .books-wrap .book-item .title { order: 2; margin: 0; }
+body.single-collection .books-wrap .book-item .featured-buttons { order: 3; }
+
+/* Cards on the same row share three rows of the grid -- cover, title,
+   buttons -- through subgrid, so those line up across the row: a title on
+   one line sits level with a neighbour's two, and a single row of buttons
+   (View + Read-along) sits centred beside a card with two rows (+ Guide).
+   Without subgrid support the cards keep the flex column above. */
+@supports (grid-template-rows: subgrid) {
+
+	body.single-collection .books-wrap .book-item {
+		display: grid;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+		row-gap: 6px;
+		align-items: center;
+	}
+
+	body.single-collection .books-wrap .book-item .book {
+		align-self: start;
+	}
+
+	/* (.books-group adds the weight to beat the base button-row rule further
+	   down, whose margin-top: auto would pin the row to its cell's bottom) */
+	body.single-collection .books-group .books-wrap .book-item .featured-buttons {
+		align-self: center;
+		align-content: center;
+		margin: 0;
+		padding-top: 0;
+	}
+
+}
+
+body.single-collection .books-wrap .book-item .book:hover {
+	transform: scale(1.03);
+}
+
+body.single-collection .books-wrap .book-item img {
+	border-radius: 10px;
+	box-shadow: var(--cl-shadow-sm);
+}
+
+/* a cover with its size known (width/height attributes) keeps its real
+   shape while it loads, instead of the fixed 200px loading skeleton */
+body.single-collection .books-wrap .book-item .book img[width]:not(.is-loaded) {
+	height: auto;
+}
+
+body.single-collection .books-wrap .book-item h4 {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	min-height: 0;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--cl-ink);
+}
+
+/* View + Read-along share the top row, Guide (and Assessment) below:
+   sized so the pair fits a card six across beside the open nav */
+/* the button row is the size container (not the card: containment on the
+   card would switch off its subgrid, below) */
+body.single-collection .books-wrap .book-item .featured-buttons {
+	container-type: inline-size;
+	gap: 3px;
+	margin: auto 0 0;
+	padding-top: 2px;
+}
+
+body.single-collection .books-wrap .book-item .featured-buttons ._btn {
+	min-height: 34px;   /* a bigger target for small hands (was 28px) */
+	padding: 3px 5px;
+	border: 2px solid var(--cl-btn-stroke);
+	border-radius: 8px;
+	box-shadow: 0 1px 3px rgba(26, 26, 24, 0.10);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.2;
+	gap: 3px;
+	white-space: nowrap;
+}
+
+body.single-collection .books-wrap .book-item .featured-buttons ._btn img {
+	width: 13px;
+	margin: 0;
+}
+
+/* bigger cards, bigger buttons: easier for small hands to hit. The button
+   row is the card less its 10px of padding, so these are cards of about
+   210px and 250px and up (six across on a wide screen, or with the nav closed) */
+@container (min-width: 200px) {
+	body.single-collection .books-wrap .book-item .featured-buttons {
+		gap: 5px;
+	}
+
+	body.single-collection .books-wrap .book-item .featured-buttons ._btn {
+		min-height: 38px;
+		padding: 5px 8px;
+		border-radius: 10px;
+		font-size: 14px;
+		gap: 5px;
+	}
+
+	body.single-collection .books-wrap .book-item .featured-buttons ._btn img {
+		width: 16px;
+	}
+}
+
+@container (min-width: 240px) {
+	body.single-collection .books-wrap .book-item .featured-buttons {
+		gap: 6px;
+	}
+
+	body.single-collection .books-wrap .book-item .featured-buttons ._btn {
+		min-height: 44px;
+		padding: 6px 10px;
+		border-radius: 12px;
+		font-size: 16px;
+		gap: 6px;
+	}
+
+	body.single-collection .books-wrap .book-item .featured-buttons ._btn img {
+		width: 18px;
+	}
+}
+
+/* a card six across beside the open nav: the mock-up's tighter buttons, so
+   View and Read-along still share a row */
+@container (max-width: 160px) {
+	body.single-collection .books-wrap .book-item .featured-buttons ._btn {
+		padding: 3px 4px;
+		font-size: 11.5px;   /* was 10px: still fits View + Read-along on one row */
+		gap: 3px;
+	}
+
+	body.single-collection .books-wrap .book-item .featured-buttons ._btn img {
+		width: 12px;
+	}
+}
+
+/* a card 160px wide or less (the button row is the card less its 10px of
+   padding): words only, the icons would crowd them */
+@container (max-width: 150px) {
+	body.single-collection .books-wrap .book-item .featured-buttons ._btn img {
+		display: none;
+	}
+}
+
+/* ...and from the first width they go (with the nav open or closed), they
+   stay gone: the auto-fill grid drops a column as the screen narrows, so the
+   cards widen again in steps and the icons would blink back in between */
+@media (max-width: 1300px) {
+	body.single-collection .books-wrap .book-item .featured-buttons ._btn img {
+		display: none;
+	}
+}
+
+/* Coming Soon keeps its grey, with a grey edge (#6b6b6b is 5.3:1 on white) */
+body.single-collection .books-wrap .book-item.coming-soon .featured-buttons ._btn.disabled {
+	border-color: #6b6b6b;
+	box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.single-collection .books-group__more svg,
+	body.single-collection .cl-nav-toggle,
+	body.single-collection .cl-split,
+	body.single-collection .cl-split .cr-rail,
+	body.single-collection .cl-split.is-nav-closed .cr-rail { transition: none; }
+	body.single-collection .books-wrap .book-item.is-revealing { animation: none; }
+}
+
+/* ---- smaller screens --------------------------------------------------- */
+
+/* above the books its tiles go across, as collections-rail.css does below
+   1000px (that file is shared with member home, which keeps 1000) */
+@media (max-width: 1200px) and (min-width: 801px) {
+	body.single-collection .cr-tiles {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+}
+
+/* the nav moves above the books, as their first row (its tiles go across) */
+@media (max-width: 1200px) {
+
+	body.single-collection .cl-split,
+	body.single-collection .cl-split.is-nav-closed {
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: 0;
+	}
+
+	/* above the books the nav folds up instead: its height (max-height, as
+	   the content's own height can't be animated) and spacing go to nothing */
+	body.single-collection .cl-split .cr-rail {
+		position: static;
+		max-height: 900px;
+		overflow: hidden;
+		transition: opacity 0.2s ease 0.2s, max-height 0.4s ease, padding 0.4s ease, margin 0.4s ease, visibility 0s linear 0s;
+	}
+
+	body.single-collection .cl-split.is-nav-closed .cr-rail {
+		max-height: 0;
+		padding-top: 0;
+		padding-bottom: 0;
+		margin-bottom: -20px;   /* the row gap below it closes too */
+		transition: opacity 0.15s ease, max-height 0.4s ease 0.1s, padding 0.4s ease 0.1s, margin 0.4s ease 0.1s, visibility 0s linear 0.5s;
+	}
+
+}
+
+@media (max-width: 800px) {
+
+	/* filters stack: the level dropdown and Reset share a row, search below */
+	body.single-collection .filter {
+		flex-wrap: wrap;
+		margin-top: 0;
+	}
+
+	body.single-collection .filter .filter__item.type {
+		flex: 1 1 auto;
+	}
+
+	body.single-collection .filter .filter__item.type select {
+		flex: 1 1 auto;
+		width: auto;
+		min-width: 0;
+	}
+
+	body.single-collection .filter .filter__item.search {
+		order: 3;
+		flex: 1 1 100%;
+	}
+
+	body.single-collection .collection-playlists .playlist-wrap {
+		margin: 0 48px;
+	}
+
+	body.single-collection .collection-playlists .slick-prev { left: -48px; }
+	body.single-collection .collection-playlists .slick-next { right: -48px; }
+
+	body.single-collection .books-group__title {
+		font-size: 16px;
+	}
+
+}
+
+/* the arrows are hidden here (base rules); the row runs edge to edge */
+@media (max-width: 600px) {
+
+	body.single-collection .collection-playlists .playlist-wrap {
+		margin: 0;
+	}
+
+	body.single-collection .collection-playlists .slick-list {
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	body.single-collection .collection-playlists .playlist-item {
+		padding: 8px 10px 10px;
+	}
+
+}
+
+/* phones: a compact nav, so the books aren't a whole screen down --
+   Buddy steps out and the tiles go four across */
+@media (max-width: 600px) {
+
+	body.single-collection .cl-split .cr-buddy {
+		display: none;
+	}
+
+	body.single-collection .cl-split .cr-tiles {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 8px;
+	}
+
+	body.single-collection .cl-split .cr-tile {
+		border-radius: 12px;
+	}
+
+}
+
+@media (max-width: 480px) {
+
+	body.single-collection .filter {
+		margin: 0 0 14px;
+	}
+
+	body.single-collection .collection-playlists .playlist-item {
+		padding: 8px 8px 10px;
+	}
+
+	body.single-collection .books-group__more {
+		padding: 0 10px;
+	}
+
+}

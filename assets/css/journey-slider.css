@@ -1,0 +1,509 @@
+/*
+	----------------------------------------------------------------
+	Learning Journey slider — shared by the public home and member home
+	(journey-slider.js builds the track; enqueued with home.css /
+	member-home.css). Colours picked for WCAG 2 AA: each text or icon
+	pair's ratio is noted where it isn't obvious.
+	----------------------------------------------------------------
+*/
+
+/* The page background's three colours, set on <body> by
+   journey-background.js from the zone the slider shows (home.css and
+   member-home.css use them). Registered as colours so the gradient fades
+   from one zone to the next; the initial values are the sky-to-meadow
+   gradient, shown until the first zone has been read. */
+@property --jz-bg-1 { syntax: '<color>'; inherits: true; initial-value: #9fd6f5; }
+@property --jz-bg-2 { syntax: '<color>'; inherits: true; initial-value: #c5e878; }
+@property --jz-bg-3 { syntax: '<color>'; inherits: true; initial-value: #8bc34a; }
+
+.journey-slider {
+	--js-stroke: #3f4a3c;          /* frame + dots: 9.3:1 on white */
+	--js-btn-stroke: #8b5a00;      /* soft button border: 3.3:1 on the yellow fill */
+	--js-label-bg: rgba(31, 36, 32, 0.88);
+}
+
+.journey-slider__frame,
+.journey-slider__dots {
+	position: relative;
+	z-index: 1;
+}
+
+.journey-slider__frame {
+	border: 3px solid var(--js-stroke);
+	border-radius: 28px;
+	box-shadow: 0 8px 28px rgba(26, 26, 24, 0.18);
+	overflow: hidden;
+	background: #c5d96a;
+}
+
+.journey-slider__viewport {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 1120 / 392;      /* JS sets the real page shape */
+	overflow: hidden;
+	touch-action: pan-y;           /* sideways is the map's drag (journey-slider.js); up and down still scrolls the page */
+}
+
+/* draggable with a mouse: a hand over the map, a closed hand while dragging */
+@media (hover: hover) and (pointer: fine) {
+	.journey-slider__viewport {
+		cursor: grab;
+	}
+
+	.journey-slider__viewport a {
+		cursor: pointer;
+	}
+}
+
+.journey-slider.is-dragging .journey-slider__viewport,
+.journey-slider.is-dragging .journey-slider__viewport a {
+	cursor: grabbing;
+}
+
+.journey-slider.is-dragging .journey-slider__track {
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+/* no hover lift on the books while the map slides under the pointer */
+.journey-slider.is-dragging .journey-slider__node {
+	pointer-events: none;
+}
+
+/* track px are the map art's own 1120x392-per-zone coordinates; JS scales them to fit */
+.journey-slider__track {
+	position: absolute;
+	top: 0;
+	left: 0;
+	transform-origin: 0 0;
+	transition: transform 0.7s ease;
+	--js-scale: 1;
+	--js-node: 1;
+}
+
+.journey-slider__zone {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 1120px;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+/* one book on the road; --js-node keeps it readable when the map is scaled down */
+.journey-slider__node {
+	position: absolute;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	transform: translate(-50%, -50%) scale(var(--js-node));
+	transform-origin: 50% 50%;
+	text-decoration: none;
+	color: inherit;
+}
+
+div.journey-slider__node {
+	pointer-events: none;
+}
+
+.journey-slider__cover {
+	position: relative;
+	width: 58px;
+	height: 58px;
+	border-radius: 50%;
+	border: 4px solid #fff;
+	background: #ffd166;
+	box-shadow: 0 5px 10px rgba(30, 50, 20, 0.3), 0 0 0 3px #e0a800;
+	transition: transform 0.2s ease;
+}
+
+.journey-slider__cover img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 50%;
+}
+
+a.journey-slider__node:hover .journey-slider__cover,
+a.journey-slider__node:focus-visible .journey-slider__cover {
+	transform: scale(1.08);
+}
+
+/* white on rgba(31,36,32,.88) over any map colour stays above 4.5:1 */
+.journey-slider__title {
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	margin-top: 8px;
+	max-width: 150px;
+	width: max-content;
+	padding: 3px 9px 4px;
+	border-radius: 10px;
+	background: var(--js-label-bg);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.25;
+	text-align: center;
+}
+
+/* with a stars row under the cover, the title drops below it */
+.journey-slider__stars + .journey-slider__title {
+	margin-top: 26px;
+}
+
+/* "Level 1" tag over each level's first book — white on #4a3420 is 11:1 */
+/* placed on the book's centre (journey-slider.js) and lifted to just over
+   its cover; in front of the character (z-index 4 over its 3) */
+.journey-slider__level {
+	position: absolute;
+	z-index: 4;
+	transform: translate(-50%, -50%) scale(var(--js-node)) translateY(-46px);
+	pointer-events: none;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: #4a3420;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+/* member home, with the character: the tag drops onto the top of the
+   cover, where the Learning Journey page has it (.ljm-node__level-tag's
+   translateY(-32px)), and covers the character's legs as it does there */
+.journey-slider.has-player .journey-slider__level {
+	transform: translate(-50%, -50%) scale(var(--js-node)) translateY(-32px);
+}
+
+/*
+	----------------------------------------------------------------
+	Member progress — done / open / locked, stars, "you are here"
+	----------------------------------------------------------------
+*/
+
+.journey-slider__node.is-completed .journey-slider__cover {
+	box-shadow: 0 5px 10px rgba(30, 50, 20, 0.3), 0 0 0 3px #2e7d32;
+}
+
+/* locked books stay in colour (the brief: no black-and-white versions); the lock badge says it */
+.journey-slider__node.is-locked .journey-slider__cover {
+	box-shadow: 0 5px 10px rgba(30, 50, 20, 0.3), 0 0 0 3px #5c5c54;
+}
+
+.journey-slider__node.is-current .journey-slider__cover {
+	box-shadow: 0 5px 10px rgba(30, 50, 20, 0.3), 0 0 0 4px #ffb300, 0 0 0 9px rgba(255, 179, 0, 0.35);
+}
+
+.journey-slider__badge {
+	position: absolute;
+	top: -6px;
+	right: -8px;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	border: 2px solid #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #fff;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.journey-slider__badge svg {
+	width: 14px;
+	height: 14px;
+}
+
+.journey-slider__badge.is-done   { background: #2e7d32; }   /* white tick 5.1:1 */
+.journey-slider__badge.is-locked { background: #3a3835; }   /* white lock 11:1 */
+
+.journey-slider__stars {
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	margin-top: 5px;
+	display: flex;
+	gap: 2px;
+}
+
+.journey-slider__stars svg {
+	display: block;
+	width: 16px;
+	height: 16px;
+	fill: rgba(255, 255, 255, 0.55);
+	stroke: #6b5200;
+	stroke-width: 1.5;
+	filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.journey-slider__stars .is-on svg {
+	fill: #ffd166;
+	stroke: #8a6a00;
+}
+
+/* The member's character, standing just above their current book, as the
+   Learning Journey page's map shows it (learning-journey-map.css
+   .ljm-player): bobbing gently while it waits, hopping as it walks
+   (journey-slider.js), turned to face the way it goes, with a soft shadow
+   on the ground. The wrapper is placed on the map and scaled with the books;
+   the body turns; the img bobs or hops. */
+.journey-slider__player {
+	position: absolute;
+	z-index: 3;
+	width: 64px;   /* .ljm-player's size */
+	/* feet just above the book's middle, standing on it as on the Learning
+	   Journey page (.ljm-player's margin-top: -96px on a 92px box) */
+	transform: translate(-50%, calc(-100% - 4px)) scale(var(--js-node));
+	transform-origin: 50% 100%;
+	pointer-events: none;
+}
+
+.journey-slider__player-body {
+	display: block;
+	transform-origin: 50% 100%;   /* turn around the feet */
+}
+
+.journey-slider__player.is-facing-left .journey-slider__player-body {
+	transform: scaleX(-1);
+}
+
+.journey-slider__player img {
+	display: block;
+	width: 100%;
+	height: auto;
+	filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.3));
+	animation: js-bob 1.6s ease-in-out infinite;
+}
+
+.journey-slider__player.is-walking img {
+	animation: js-hop 460ms ease-in-out infinite;
+}
+
+.journey-slider__player-shadow {
+	position: absolute;
+	left: 50%;
+	bottom: -6px;
+	width: 44px;
+	height: 12px;
+	border-radius: 50%;
+	background: rgba(30, 50, 25, 0.25);
+	filter: blur(2px);
+	transform: translateX(-50%);
+}
+
+/* the Learning Journey map's ljmBob / ljmHop */
+@keyframes js-bob {
+	0%, 100% { transform: translateY(0); }
+	50%      { transform: translateY(-6px); }
+}
+
+@keyframes js-hop {
+	0%, 100% { transform: translateY(0) scaleY(1); }
+	30%      { transform: translateY(-6px) scaleY(1.03); }
+	60%      { transform: translateY(-2px) scaleY(0.99); }
+}
+
+/*
+	----------------------------------------------------------------
+	Controls
+	----------------------------------------------------------------
+*/
+
+.journey-slider__arrow {
+	position: absolute;
+	top: 50%;
+	z-index: 5;
+	transform: translateY(-50%);
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	border: 2px solid var(--js-btn-stroke);
+	background: var(--ebo-yellow);
+	color: #1f1f1f;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 2px 8px rgba(26, 26, 24, 0.2);
+	cursor: pointer;
+	transition: background 0.2s ease;
+}
+
+.journey-slider__arrow:hover {
+	background: var(--ebo-yellow-hover);
+}
+
+.journey-slider__arrow--prev { left: 14px; }
+.journey-slider__arrow--next { right: 14px; }
+
+.journey-slider__dots {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px;
+	margin-top: 10px;
+}
+
+/* 24px hit area (WCAG 2.5.8) around a small visible dot */
+.journey-slider__dot {
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.journey-slider__dot::before {
+	content: '';
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.85);
+	border: 2px solid var(--js-stroke);
+	transition: all 0.2s ease;
+}
+
+.journey-slider__dot[aria-current="true"]::before {
+	width: 22px;
+	border-radius: 999px;
+	background: var(--js-stroke);
+}
+
+/* Level buttons (member home) — the Learning Journey page's strip under
+   its map (learning-journey-map.css .lj-levels-row), same shape and
+   states. Two colours are darker than that page's so they pass AA:
+   the grey text (#5f6858 on #f0f2ee, 5.6:1; the page's #9aa394 is 2.4:1)
+   and the done green (white on #2e7d32, 5.1:1; the page's #5a9c5e is 3.4:1). */
+.journey-slider__levels {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: safe center;   /* falls back to start once it overflows, so nothing is unreachable */
+	align-items: center;
+	gap: 5px;
+	padding: 12px 0 0;
+	overflow-x: auto;
+}
+
+.journey-slider__levels[hidden] {
+	display: none;
+}
+
+.journey-slider__level-btn {
+	flex: 1 1 0;
+	min-width: 64px;
+	height: 34px;
+	padding: 0 4px;
+	border: 2px solid #cdd4c8;
+	border-radius: 9px;
+	background: #f0f2ee;
+	color: #5f6858;
+	font-family: "Poppins", sans-serif;
+	font-size: 13px;
+	font-weight: 700;
+	white-space: nowrap;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: transform 0.12s ease;
+}
+
+.journey-slider__level-btn:hover,
+.journey-slider__level-btn:focus-visible {
+	transform: translateY(-2px);
+}
+
+.journey-slider__level-btn.is-done {
+	background: #2e7d32;
+	border-color: #1f5a23;
+	color: #fff;
+}
+
+/* #5a3d00 on #ffd166: 7.9:1 */
+.journey-slider__level-btn.is-active {
+	background: #ffd166;
+	border-color: #e0a800;
+	color: #5a3d00;
+}
+
+.journey-slider__level-short {
+	display: none;
+}
+
+.journey-slider__arrow:focus-visible,
+.journey-slider__level-btn:focus-visible,
+.journey-slider__dot:focus-visible,
+a.journey-slider__node:focus-visible {
+	outline: 3px solid #0b57d0;
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.journey-slider__track,
+	.journey-slider__cover { transition: none; }
+	.journey-slider__player img,
+	.journey-slider__player.is-walking img { animation: none; }
+}
+
+@media (max-width: 800px) {
+
+	.journey-slider__frame {
+		border-radius: 20px;
+	}
+
+	.journey-slider__arrow {
+		width: 40px;
+		height: 40px;
+	}
+
+	.journey-slider__arrow--prev { left: 8px; }
+	.journey-slider__arrow--next { right: 8px; }
+
+}
+
+/* mid widths: ten "Level N-M" labels only just fit, so a touch smaller */
+@media (max-width: 1200px) {
+
+	.journey-slider__level-btn {
+		font-size: 12px;
+		padding: 0 2px;
+	}
+
+}
+
+/* a narrow map (phones, or beside the rail just above 1000px): as on the
+   Learning Journey page's phone view, a 5-column grid of position numbers,
+   all levels visible at once (two rows for ten). Sized off the slider, not
+   the window, because the full labels stop fitting below about 720px of
+   slider width wherever that happens. */
+.journey-slider {
+	container: journey-slider / inline-size;
+}
+
+@container journey-slider (max-width: 720px) {
+
+	.journey-slider__levels {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		overflow-x: visible;
+	}
+
+	.journey-slider__level-btn {
+		min-width: 0;
+	}
+
+	.journey-slider__level-full  { display: none; }
+	.journey-slider__level-short { display: inline; }
+
+}

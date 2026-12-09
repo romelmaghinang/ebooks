@@ -1,0 +1,437 @@
+/*
+	----------------------------------------------------------------
+	Home page styles
+	(enqueued via ebo_loadStyles() when ebo_isTpl('home'))
+	Round 11 redesign: a three-column hero (intro | characters | find my
+	school or library) above the Learning Journey slider, on a sky-to-
+	meadow background. Colours chosen for WCAG 2 AA contrast; each pair's
+	ratio is noted where it isn't obvious.
+	----------------------------------------------------------------
+*/
+
+/* Sky-to-meadow page background instead of the site-wide texture, then,
+   like member home, the colours of the journey zone the slider is showing
+   (--jz-bg-1/2/3, set by journey-background.js and registered in
+   journey-slider.css so they fade from zone to zone). The body ::before
+   layer (style.css) inherits this, so the accessibility filters still
+   reach it. */
+body.page-template-page-templatespage-home-php {
+	background-color: #b8e0f0;
+	background-image: linear-gradient(180deg, var(--jz-bg-1) 0%, var(--jz-bg-2) 55%, var(--jz-bg-3) 100%);
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+	transition: --jz-bg-1 0.9s ease, --jz-bg-2 0.9s ease, --jz-bg-3 0.9s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.page-template-page-templatespage-home-php { transition: none; }
+}
+
+.home-wrap {
+	--home-ink: #1f1f1f;
+	--home-panel: #fff8e7;            /* cream panels */
+	--home-link: #7a3800;             /* 7.9:1 on the cream panel */
+	--home-btn-stroke: #8b5a00;       /* soft button border: 3.3:1 on the yellow fill, 5.9:1 on white */
+	--home-shadow: 0 4px 16px rgba(26, 26, 24, 0.12);
+	--home-map-stroke: #3f4a3c;
+
+	margin: 24px 0 40px;
+	color: var(--home-ink);
+}
+
+/* soft border on every clickable button on the page */
+.home-wrap ._btn {
+	border: 2px solid var(--home-btn-stroke);
+	font-weight: 700;
+}
+
+.home-panel {
+	background: var(--home-panel);
+	border-radius: 20px;
+	box-shadow: var(--home-shadow);
+	padding: 18px 20px;
+}
+
+/*
+	----------------------------------------------------------------
+	Hero — three columns
+	----------------------------------------------------------------
+*/
+
+.home-hero {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+	align-items: stretch;
+	margin-bottom: 24px;
+}
+
+/* above the journey map's grass glow (.home-journey::before), which reaches up behind them */
+.home-hero > * {
+	position: relative;
+	z-index: 1;
+}
+
+.home-hero__intro h1 {
+	font-size: clamp(26px, 2.3vw, 34px);
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	color: var(--home-ink);
+	margin: 0 0 14px;
+	text-wrap: balance;
+}
+
+.home-content__text {
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.55;
+}
+
+.home-content__text p {
+	margin: 0;
+}
+
+.home-content__text p + p {
+	margin-top: 10px;
+}
+
+/* the three characters stand on the grass that rises from the journey map (.home-journey::before) */
+.home-hero__characters {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	min-width: 0;
+	margin-bottom: -24px;          /* through .home-hero's bottom margin, so their feet touch the map */
+}
+
+.home-hero__characters img {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 440px;
+	height: auto;
+	filter: drop-shadow(0 3px 6px rgba(26, 26, 24, 0.18));
+}
+
+/*
+	----------------------------------------------------------------
+	Find my School or Library
+	----------------------------------------------------------------
+*/
+
+.home-content__find {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 8px;
+	padding: 22px 24px;
+}
+
+.home-content__find-title {
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0 0 4px;
+	color: var(--home-ink);
+}
+
+.home-content__find-label {
+	font-size: 13px;
+	font-weight: 700;
+	color: #3a3835;
+}
+
+.home-content__find-link {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--home-link);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	align-self: flex-start;
+}
+
+.home-content__find-link:hover {
+	color: var(--home-ink);
+}
+
+/* Search row — input + Login button side by side, matched height */
+.home-content__search {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 6px;
+}
+
+/* Input + suggestions dropdown share a relative wrapper so the list can anchor to the input */
+.home-content__search-field {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+}
+
+/* Pure-CSS animated "Loading..." overlay shown while the library list loads.
+   Animates from the very first paint (before JS runs). JS removes .is-loading
+   from the wrapper once the AJAX list has arrived. */
+.home-content__search-field.is-loading::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: #fff;
+	border: 2px solid #5c5c54;
+	border-radius: 10px;
+	z-index: 2;
+}
+.home-content__search-field.is-loading::after {
+	content: "Loading.";
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	padding: 0 14px;
+	font-family: "Poppins", sans-serif;
+	font-size: 14px;
+	color: #5c5c54;
+	z-index: 3;
+	pointer-events: none;
+	animation: eboLibLoadingDots 1.2s steps(1, end) infinite;
+}
+@keyframes eboLibLoadingDots {
+	0%   { content: "Loading."; }
+	33%  { content: "Loading.."; }
+	66%  { content: "Loading..."; }
+}
+
+/* 2px #5c5c54 border: 6.6:1 on white, so the field's edge is visible (WCAG 1.4.11) */
+.home-content__search input {
+	width: 100%;
+	height: 46px;
+	padding: 0 14px;
+	border: 2px solid #5c5c54;
+	border-radius: 10px;
+	font-family: "Poppins", sans-serif;
+	font-size: 15px;
+	color: var(--home-ink);
+	background: #fff;
+	box-sizing: border-box;
+}
+
+.home-content__search input::placeholder {
+	color: #5c5c54;
+	opacity: 1;
+}
+
+.home-content__search input:focus {
+	outline: 3px solid #0b57d0;
+	outline-offset: 2px;
+}
+
+/* red outline when a search has no match / nothing selected */
+.home-content__search input.not-found {
+	border-color: #c62828;
+}
+
+/* Suggestions dropdown */
+#suggestions {
+	position: absolute;
+	top: calc(100% + 4px);
+	left: 0;
+	right: 0;
+	z-index: 20;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	background: #fff;
+	border: 1px solid #ccc;
+	border-radius: 10px;
+	max-height: 260px;
+	overflow-y: auto;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+#suggestions:empty {
+	display: none;                 /* no border/box when there are no matches */
+}
+
+#suggestions li {
+	padding: 10px 14px;
+	font-family: "Poppins", sans-serif;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+#suggestions li:hover,
+#suggestions li.is-active {
+	background: #f1f1f1;
+}
+
+/* Button stays just wide enough for "Login" and matches the input height */
+.home-content__search ._btn {
+	flex: 0 0 auto;
+	height: 46px;
+	padding: 0 18px;
+	font-size: 15px;
+	display: inline-flex;
+	align-items: center;
+}
+
+/*
+	----------------------------------------------------------------
+	Learning Journey slider (shared look in journey-slider.css)
+	----------------------------------------------------------------
+*/
+
+/* Rolling hills behind the bottom of the hero, running the full browser
+   width (not just the content column) so they never stop short at the
+   sides. The characters stand on them; the map's top sits in them. They
+   fade out lower down, so beside the map there's no hard bottom edge. */
+.home-journey {
+	position: relative;
+}
+
+.home-journey::before {
+	content: '';
+	position: absolute;
+	left: 50%;
+	width: 100vw;
+	transform: translateX(-50%);
+	bottom: calc(100% - 120px);   /* the lower part sits behind the map */
+	height: 280px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 240' preserveAspectRatio='none'%3E%3Cpath d='M0 110 C 180 40 380 30 600 90 S 1060 20 1440 80 V240 H0 Z' fill='%2393c95a'/%3E%3Cpath d='M0 150 C 240 80 500 110 760 130 S 1180 60 1440 110 V240 H0 Z' fill='%2376ad3e'/%3E%3Cpath d='M0 185 C 280 140 600 165 900 170 S 1290 135 1440 160 V240 H0 Z' fill='%235e9431'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+	-webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+	mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+	pointer-events: none;
+	z-index: 0;
+}
+
+/* top centre of the map, clear of the books along the road below */
+.home-journey__cta {
+	position: absolute;
+	left: 50%;
+	top: 20px;
+	z-index: 5;
+	transform: translateX(-50%);
+	min-height: 50px;
+	padding: 0 26px;
+	font-size: 17px;
+}
+
+.home-journey__cta:hover {
+	transform: translateX(-50%) translateY(-2px);
+}
+
+.home-wrap ._btn:focus-visible,
+.home-content__find-link:focus-visible {
+	outline: 3px solid #0b57d0;
+	outline-offset: 3px;
+}
+
+/*
+	================================================================
+	MEDIA QUERIES
+	================================================================
+*/
+
+/*
+	----------------------------------------------------------------
+	1300px snap — characters drop below, intro and find side by side
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1300px) {
+
+	.home-hero {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.home-hero__characters {
+		grid-column: 1 / -1;
+		grid-row: 2;
+	}
+
+	.home-hero__characters img {
+		max-width: 360px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	800px snap — one column
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 800px) {
+
+	.home-wrap ._maxwrap {
+		padding: 0 16px;
+	}
+
+	.home-hero {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 18px;
+	}
+
+	/* last in the stack, so they still stand right on top of the map */
+	.home-hero__characters {
+		grid-row: auto;
+		order: 3;
+	}
+
+	.home-hero__characters img {
+		max-width: 300px;
+	}
+
+	.home-journey::before {
+		height: 170px;
+		bottom: calc(100% - 60px);
+	}
+
+	/* a strip above the map instead of over it: a phone-sized map has no room to spare */
+	.home-journey .journey-slider__frame {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.home-journey__cta {
+		order: -1;
+	}
+
+	.home-journey__cta,
+	.home-journey__cta:hover {
+		position: relative;
+		left: auto;
+		top: auto;
+		transform: none;
+		width: calc(100% - 24px);
+		margin: 12px auto;
+		min-height: 46px;
+		font-size: 15px;
+		white-space: normal;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	600px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 600px) {
+
+	.home-content__search {
+		flex-wrap: wrap;
+	}
+
+	.home-content__search-field {
+		flex-basis: 100%;
+	}
+
+	.home-content__search ._btn {
+		width: 100%;
+		justify-content: center;
+	}
+
+}

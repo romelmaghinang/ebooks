@@ -1,0 +1,2053 @@
+/*
+ Theme Name: ERA Books Online Child Theme
+ Theme URI: https://erabooksonline.com
+ Description:
+ Author:
+ Author URI:
+ Template: erabooksonline
+ Version: 1.0.0
+ License: GNU General Public License v2 or later
+ License URI: http://www.gnu.org/licenses/gpl-2.0.html
+ Text Domain: erabooksonline-child
+*/
+
+/* 
+	----------------------------------------------------------------
+	http://meyerweb.com/eric/tools/css/reset/ 
+	v2.0 | 20110126
+	License: none (public domain)
+	----------------------------------------------------------------
+*/
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+/* 
+	----------------------------------------------------------------
+	General
+	----------------------------------------------------------------
+*/
+
+/*
+	Palette + tokens taken directly from erabooksonline.com (X theme / Cornerstone):
+	  - notification bar:  background #f1850b, text #1e1e1e, 16px, centered
+	  - navbar:            transparent, min-height 90px, text #272727, Poppins
+	  - colophon (footer): transparent, 15px, text #272827, centered
+	  - footer divider:    0.5px black rule, 93% wide, centered
+*/
+:root {
+	--default-body-color: #B0B3AB;
+	--ebo-orange: #f1850b;        /* brand accent / notification bar */
+	--ebo-orange-text: #9a5407;   /* darkened orange for text on light bgs — 5:1 on #efefef, 5.8:1 on white (WCAG AA) */
+	--ebo-yellow: #ffda5d;        /* brand yellow — buttons, accents */
+	--ebo-yellow-hover: #ffe488;  /* lighter yellow for hovers */
+	--ebo-text: #272827;          /* footer + body dark text */
+	--ebo-navbar-text: #272727;   /* masthead nav text */
+	--ebo-logo-text: #48433c;     /* X .x-brand colour */
+	--ebo-white: #ffffff;
+	--ebo-navbar-height: 92px;    /* the white header; its torn edge hangs 14px below */
+	--ebo-maxwidth: 1200px;       /* X "max width" container */
+}
+
+body,
+html {
+	font-family: "Poppins", sans-serif;
+	color: var(--ebo-text);
+	font-weight: 300;
+	position: relative;
+  	z-index: 0;
+	overflow-x: hidden; /* keep the off-canvas drawer from creating a scrollbar */
+	/* clip does the same without making html/body scroll boxes of their own,
+	   which stopped position: sticky working (the collection pages' nav);
+	   browsers without clip keep the hidden above */
+	overflow-x: clip;
+}
+
+/* Page background — solid colour + repeating texture tile (site-wide) */
+body {
+	background-color: var(--default-body-color);
+	background-image: url('https://www.erabooksonline.com/wp-content/uploads/2024/12/background-texture-3.png.webp');
+	background-repeat: repeat;
+}
+
+/* Filterable background layer. The body's own background can't be filtered
+   for the grayscale / high-contrast toolbox options without breaking the
+   fixed toolbox & nav (a filtered element becomes the containing block for
+   its fixed descendants). This fixed ::before mirrors the same background
+   (inherits the colour + texture, including page-specific / inline values)
+   in a layer the accessibility filters CAN reach. */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background: inherit;
+	pointer-events: none;
+}
+
+/* The home page's sky-to-meadow background (home.css), for the public info
+   pages: Mobile App, FAQs, Contact Us, Privacy Policy, Terms, Find Your
+   Library ("Can't find your library or school"), Staff Access and the staff
+   dashboard it signs them in to (the
+   body.ebo-meadow class, from ebo_redesignBodyClass()). body::before above
+   inherits it, so the accessibility filters still reach it. Their links use a
+   dark brown (#632c00, 5.3:1 or better anywhere on the gradient)
+   instead of orange or yellow, which don't show up on it. */
+body.ebo-meadow {
+	background-color: #b8e0f0;
+	background-image: linear-gradient(180deg, #9fd6f5 0%, #c5e878 55%, #8bc34a 100%);
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+}
+
+a {
+	color: var(--ebo-text);
+	text-decoration: none;
+	transition: all .25s ease;
+}
+
+/* Content text links — underline with a little space (matches lote4kids) */
+.page-content a:not(._btn),
+.home-content a:not(._btn) {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.home-content a:not(._btn):hover {
+	color: var(--ebo-orange);
+}
+
+* {
+    user-select: none;       
+    -webkit-user-select: none; 
+    -moz-user-select: none;    
+    -ms-user-select: none;     
+}
+
+button {
+	transition: all .25s ease;   
+}
+
+/* height: auto so an <img> carrying width/height attributes (there to reserve
+   its space and stop layout shift) still follows its CSS width and keeps its
+   ratio; without it the height attribute wins and the image stretches. Any
+   rule that sets a height itself still overrides this. */
+img {
+	height: auto;
+	transition: all .25s ease;
+}
+
+h1 {
+	font-size: 30px;
+    font-style: normal;
+    font-weight: 500;
+    margin: 1rem 0;
+    line-height: 1.2em;
+}
+
+h3 {
+	font-size: 25px;
+    font-style: normal;
+    font-weight: 600;
+    margin: 1rem 0;
+	line-height: 1.2em;
+}
+
+h4 {
+	font-size: 25px;
+    font-style: normal;
+    font-weight: 600;
+    margin: 1rem 0;
+}
+
+em {
+	font-style: italic;
+}
+
+i {
+	font-style: italic;
+}
+
+b,
+strong {
+	font-weight: 600;
+}
+
+input,
+select {
+	font-family: "Poppins", sans-serif;
+}
+
+._clear {
+	clear: both !important;
+}
+
+/* Shared container — spans the full width of the page */
+.ebo-container {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+._maxwrap {
+	max-width: 2100px;
+	margin: 0 auto;
+	padding: 0 50px;
+	position: relative;
+}
+
+._maxwrap.medium {
+	max-width: 1600px;
+}
+
+._hidden {
+	display: none;
+}
+
+._maxwrap.small {
+	max-width: 1200px;
+}
+
+._maxwrap.extra-small {
+	max-width: 700px;	
+}
+
+/*
+	----------------------------------------------------------------
+	Buttons (._btn) — patterned from lote4kids, ebo yellow (var(--ebo-yellow))
+	----------------------------------------------------------------
+*/
+
+._btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	font-family: "Poppins", sans-serif;
+	background: var(--ebo-yellow);
+	color: #1E1E1E;
+	padding: 14px 20px;
+	font-size: 16px;
+	box-shadow: 0em .15em .65em 0em rgba(0, 0, 0, .25);
+	border-radius: 10px;
+	text-align: center;
+	font-weight: 500;
+	line-height: 1em;
+	cursor: pointer;
+	box-sizing: border-box;
+	white-space: nowrap;
+	overflow: hidden;
+	border: none;
+	transition: all .25s ease;
+}
+
+._btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0em .35em 1em rgba(0, 0, 0, .3);
+	background: var(--ebo-yellow-hover);
+	text-decoration: none !important;
+}
+
+._btn i {
+	font-weight: 500;
+}
+
+._btn i.loading {
+	animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+	from { transform: rotate(0deg); }
+	to   { transform: rotate(360deg); }
+}
+
+._btn:disabled,
+._btn.disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	background-color: #ccc;
+	color: #222;
+}
+
+._btn:disabled:hover,
+._btn.disabled:hover {
+	transform: none;
+}
+
+/*
+	----------------------------------------------------------------
+	Utilities used by the flipbook (copied exactly from lote4kids)
+	----------------------------------------------------------------
+*/
+
+.pulse-shadow {
+    animation: pulseShadow 1.2s infinite ease-in-out;
+}
+
+@keyframes pulseShadow {
+	0% { box-shadow: 0 0 0 0 rgba(204, 122, 0, 0.7); }
+	100% { box-shadow: 0 0 0 12px rgba(204, 122, 0, 0); }
+}
+
+._loader {
+    width: 40px;
+    height: 40px;
+    --c:no-repeat linear-gradient(orange 0 0);
+    background: var(--c),var(--c),var(--c),var(--c);
+    background-size: 21px 21px;
+    animation: l5 1.5s infinite cubic-bezier(0.3,1,0,1);
+}
+
+@keyframes l5 {
+   0%   {background-position: 0    0,100% 0   ,100% 100%,0 100%}
+   33%  {background-position: 0    0,100% 0   ,100% 100%,0 100%; width:60px;height: 60px}
+   66%  {background-position: 100% 0,100% 100%,0    100%,0 0   ; width:60px;height: 60px}
+   100% {background-position: 100% 0,100% 100%,0    100%,0 0   }
+}
+
+._noscroll {
+    overflow: hidden !important;
+}
+
+/*
+	----------------------------------------------------------------
+	Notification Bar
+	(orange easy-notification-bar above the masthead — header.php)
+	live: .easy-notification-bar { background:#f1850b; color:#1e1e1e; font-size:16px; }
+	----------------------------------------------------------------
+*/
+
+.ebo-notification-bar {
+	position: relative;   /* positioning context for the close button */
+	width: 100%;
+	background: var(--ebo-orange);
+	color: #1e1e1e;
+}
+
+.ebo-notification-bar__inner {
+	max-width: var(--ebo-maxwidth);
+	margin: 0 auto;
+	padding: 10px 20px;
+	text-align: center;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+/* Second row: drop its top padding so the gap between rows matches the
+   top/bottom spacing (even 10px everywhere) and the two rows read as one */
+.ebo-notification-bar__inner.row-2 {
+	padding-top: 0;
+}
+
+/* Close (X) — pinned to the right edge, vertically centered at any bar height */
+.ebo-notification-bar .close {
+	position: absolute;
+	top: 50%;
+	right: 20px;
+	transform: translateY(-50%);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	font-size: 20px;
+	line-height: 1;
+	color: #1e1e1e;
+	transition: color 0.2s ease;
+}
+
+.ebo-notification-bar .close:hover {
+	color: var(--ebo-white);
+}
+
+/*
+	----------------------------------------------------------------
+	Masthead / Navbar
+	(transparent bar, logo left, nav/hamburger right — header.php)
+	live: .x-navbar-wrap{background:transparent} .x-navbar-inner{min-height:90px} .x-navbar{color:#272727}
+	----------------------------------------------------------------
+*/
+
+.ebo-masthead {
+	width: 100%;
+}
+
+/*
+	Header background — replicates live .x-navbar-inner:
+	grey base (#B0B3AB) + header graphic, tiled with background-repeat:round.
+*/
+.ebo-navbar {
+	color: var(--ebo-navbar-text);
+	height: var(--ebo-navbar-height);
+}
+
+/* Inner wrapper */
+.ebo-navbar__inner {
+	position: relative;   /* anchor for the centered library logo */
+}
+
+/* Header: plain white with the round 11 torn-paper edge, drawn in CSS
+   (a 14px white strip cut by a clip-path, copied from the mock-up) instead
+   of the old bg-header.webp graphic. On every page, so the redesigned
+   pages and the rest share one header. */
+.ebo-navbar {
+	position: relative;
+	z-index: 30;
+	background: #fff;
+}
+
+.ebo-navbar__inner {
+	height: var(--ebo-navbar-height);
+}
+
+.ebo-navbar::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 100%;
+	height: 14px;
+	background: #fff;
+	pointer-events: none;
+	clip-path:polygon(0 0,100% 0,100% 30%,99.5% 47%,98.7% 62%,97.5% 61%,96.1% 57%,95.4% 61%,94.8% 65%,94.2% 15%,92.7% 52%,91.5% 44%,90.7% 4%,89.5% 68%,88.7% 63%,88.1% 47%,86.5% 68%,85.9% 67%,84.3% 19%,83.1% 46%,81.9% 57%,80.7% 56%,79.4% 24%,77.9% 63%,76.4% 15%,75.7% 35%,74.4% 55%,73.1% 63%,72.1% 69%,71.0% 65%,70.3% 10%,68.9% 16%,68.0% 17%,67.2% 2%,66.1% 58%,64.6% 17%,63.6% 3%,62.6% 17%,61.5% 69%,60.5% 54%,59.4% 9%,57.8% 17%,56.7% 3%,55.9% 47%,55.1% 4%,54.5% 15%,53.5% 69%,52.8% 20%,51.8% 55%,51.0% 3%,50.4% 23%,48.9% 27%,48.1% 31%,47.3% 21%,45.9% 43%,44.4% 29%,43.0% 68%,42.1% 1%,40.6% 51%,39.0% 63%,37.7% 3%,36.6% 12%,35.7% 17%,34.5% 54%,33.7% 4%,33.0% 63%,31.8% 22%,30.5% 25%,29.6% 44%,28.8% 29%,28.0% 70%,27.0% 33%,25.9% 20%,24.7% 3%,24.0% 57%,23.1% 11%,22.1% 42%,21.1% 36%,19.6% 62%,18.5% 64%,17.6% 38%,16.1% 65%,15.4% 33%,14.6% 35%,13.4% 42%,12.7% 62%,11.2% 51%,10.0% 22%,9.2% 56%,7.8% 58%,6.3% 15%,5.6% 12%,4.7% 38%,3.9% 54%,2.5% 64%,1.5% 5%,0.7% 28%,0.0% 17%);
+}
+
+
+/* Logged-in library logo — in DOM between brand and toggle, but centered on the
+   viewport (the _maxwrap is viewport-centered, so 50% here = page center) */
+.ebo-navbar__library-logo {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+.ebo-navbar__library-logo img {
+	display: block;
+	max-height: 60px;
+	width: auto;
+}
+
+.ebo-navbar .ebo-container {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	height: 100%;
+}
+
+/* Brand / logo — vertically centered in the navbar */
+.ebo-brand {
+	flex: 0 0 auto;
+	display: inline-block;
+	line-height: 0;
+}
+
+.ebo-brand img {
+	display: block;
+	width: auto;
+	height: 42px;
+}
+
+.ebo-brand img:hover {
+	animation: subtleShake 0.4s ease-in-out;
+}
+
+@keyframes subtleShake {
+	0% { transform: translateX(0); }
+	25% { transform: translateX(-1px); }
+	50% { transform: translateX(1px); }
+	75% { transform: translateX(-1px); }
+	100% { transform: translateX(0); }
+}
+
+/*
+	Primary nav (#menu-main-menu) = off-canvas drawer.
+	Hidden off the right edge by default; slides in full-height when .is-open.
+*/
+.ebo-nav-wrap {
+	position: fixed;
+	top: 0;
+	right: 0;
+	z-index: 1000;
+	width: 320px;
+	max-width: 85vw;
+	height: 100vh;
+	background: var(--ebo-white);
+	box-shadow: -4px 0 24px rgba(0, 0, 0, 0.18);
+	padding: 30px;
+	box-sizing: border-box;
+	overflow-y: auto;
+	transform: translateX(100%);
+	transition: transform 0.3s ease;
+}
+
+.ebo-nav-wrap.is-open {
+	transform: translateX(0);
+}
+
+/* When logged in, WP's fixed admin bar (32px) would overlap the fixed drawer — push it down */
+body.admin-bar .ebo-nav-wrap {
+	top: 32px;
+	height: calc(100vh - 32px);
+}
+
+/* Drawer header — logo on top, close (X) button in the upper-right corner */
+.ebo-nav-header {
+	position: relative;
+	text-align: center;
+	margin-bottom: 24px;
+}
+
+.ebo-nav-logo {
+	display: inline-block;
+	width: auto;
+	height: 64px;
+}
+
+.ebo-nav-close {
+	position: absolute;
+	top: -20px;
+	right: -20px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	color: var(--ebo-navbar-text);
+	font-size: 26px;
+	line-height: 1;
+	transition: color 0.2s ease;
+}
+
+.ebo-nav-close:hover {
+	color: var(--ebo-orange);
+}
+
+.ebo-nav {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ebo-nav a {
+	display: block;
+	color: var(--ebo-navbar-text);
+	font-size: 18px;
+	font-weight: 400;
+	padding: 14px 30px;   /* horizontal padding matches the drawer's 30px inset */
+	margin: 0 -30px;      /* pull the row out so the hover bg spans edge to edge */
+	transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.ebo-nav a:hover,
+.ebo-nav .current-menu-item > a {
+	/* brand orange only reaches 2.3:1 on #efefef — use the darkened token */
+	color: var(--ebo-orange-text);
+	background-color: #efefef;
+}
+
+/* Hamburger toggle (lineicons) — always visible; the open drawer covers it */
+.ebo-navbar-toggle {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 44px;
+	padding: 0;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	color: var(--ebo-navbar-text);
+	font-size: 36px;
+	line-height: 1;
+	transition: color 0.2s ease;
+}
+
+.ebo-navbar-toggle:hover {
+	color: var(--ebo-orange);
+}
+
+/*
+	----------------------------------------------------------------
+	Top-right header buttons (pattern from lote4kids): Staff Access /
+	Your Account + Logout. margin-left:auto pins them beside the
+	hamburger (the library logo is absolutely centered, not in flow).
+	----------------------------------------------------------------
+*/
+
+.top-right-btns {
+	margin-left: auto;
+	white-space: nowrap !important;
+}
+
+.login-btn__wrap,
+.logout-btn__wrap {
+	width: fit-content;
+	display: flex;
+	gap: 20px;
+}
+
+.login-btn__wrap a,
+.logout-btn__wrap a,
+.login-btn__wrap > #header-login-btn {
+	font-weight: 500;
+	padding: 6px 12px;
+	background: var(--ebo-yellow);
+	border-radius: 5px;
+	border: none !important;
+	font-size: 15px;
+	color: #222;
+	text-transform: uppercase;
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 5px;
+	box-shadow: 0em .15em .65em 0em rgba(0, 0, 0, .25);
+	transition: all .25s ease;
+}
+
+.login-btn__wrap a:hover,
+.logout-btn__wrap a:hover,
+.login-btn__wrap > #header-login-btn:hover {
+	background: var(--ebo-yellow-hover);
+	text-decoration: none !important;
+	box-shadow: 0em .35em 1em rgba(0, 0, 0, .3);
+	transform: translateY(-1px);
+}
+
+/* keep the button visually still while the popup inside it is in use */
+.login-btn__wrap > #header-login-btn:has(.login-popup:hover) {
+	box-shadow: 0em .15em .65em 0em rgba(0, 0, 0, .25);
+	transform: none;
+}
+
+.find-lib-btn.desktop {
+	display: inline-flex;
+}
+
+.find-lib-btn.mobile {
+	display: none;
+}
+
+/*
+	----------------------------------------------------------------
+	Header login popup (pattern from lote4kids): find your library,
+	then log in by barcode without leaving the page
+	----------------------------------------------------------------
+*/
+
+#header-login-btn {
+	position: relative;
+	z-index: 2;   /* above the navbar's torn edge (.ebo-navbar::after); the hover
+	                 transform traps the popup's z-index inside this button */
+	cursor: pointer;
+}
+
+#header-login-btn > .lni-exit {
+	transform: rotate(180deg);
+	display: inline-block;
+}
+
+#header-login-btn .login-popup {
+	display: none;
+	position: absolute;
+	background: #efefef;
+	border-radius: 5px;
+	right: 0px;
+	top: 45px;
+	white-space: normal;
+	min-height: 20px;
+	padding: 20px;
+	min-width: 300px;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+	cursor: default;
+	border-top: 1px solid #cccccc;
+	z-index: 999;
+	text-transform: none;
+	font-weight: 400;
+}
+
+#header-login-btn .login-popup::before {
+	content: '';
+	position: absolute;
+	top: -11px;
+	right: 14px;
+	width: 0;
+	height: 0;
+	border-left: 11px solid transparent;
+	border-right: 11px solid transparent;
+	border-bottom: 11px solid rgba(0, 0, 0, 0.2);
+}
+
+#header-login-btn .login-popup::after {
+	content: '';
+	position: absolute;
+	top: -10px;
+	right: 15px;
+	width: 0;
+	height: 0;
+	border-left: 10px solid transparent;
+	border-right: 10px solid transparent;
+	border-bottom: 10px solid #efefef;
+}
+
+#header-login-btn .header-search__wrap,
+#header-login-btn .header-barcode__wrap {
+	position: relative;
+	margin: 0 0 15px 0;
+}
+
+#header-login-btn .login-popup input {
+	width: 100%;
+	height: 44px;
+	padding: 0 14px;
+	border: 1px solid #ccc;
+	border-radius: 10px;
+	font-family: "Poppins", sans-serif;
+	font-size: 14px;
+	box-sizing: border-box;
+	background: #fff;
+}
+
+#header-login-btn .login-popup input:focus {
+	outline: none;
+	border-color: var(--ebo-yellow);
+	box-shadow: 0 0 0 2px rgba(255, 218, 93, 0.35);
+}
+
+#header-login-btn #suggestions-header {
+	position: absolute;
+	top: calc(100% + 0px);
+	left: 0;
+	right: 0;
+	background: #fff;
+	max-height: 200px;
+	overflow-y: auto;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	z-index: 20;
+	border-radius: 5px;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, .15);
+}
+
+#header-login-btn #suggestions-header:empty {
+	display: none;
+}
+
+#header-login-btn #suggestions-header li {
+	padding: 7px 10px;
+	cursor: pointer;
+	font-size: 14px;
+	text-align: center;
+	border-bottom: 1px solid #efefef;
+	transition: background .25s ease;
+	font-weight: 400;
+	line-height: 1.4em;
+}
+
+#header-login-btn #suggestions-header li:last-child {
+	border-bottom: 0;
+}
+
+#header-login-btn #suggestions-header li:hover,
+#header-login-btn #suggestions-header li.is-active {
+	background: #f2f2f2;
+}
+
+#header-login-btn .login-popup__error {
+	display: none;
+	color: #c00;
+	font-size: 13px;
+	margin-top: 4px;
+	font-weight: 400;
+	line-height: 1.2em;
+}
+
+#header-login-btn .login-popup__loading {
+	display: none;
+	color: #444;
+	padding: 20px 4px;
+	text-align: center;
+}
+
+#header-login-btn .login-popup__loading i {
+	font-size: 32px;
+	display: inline-block;
+	animation: spin 1s linear infinite;
+}
+
+#header-login-btn input.search-txt.not-found,
+#header-login-btn input.barcode-txt.not-found {
+	border: 1px solid #c00;
+}
+
+#header-login-btn #lib-barcode-header {
+	text-transform: uppercase;
+}
+
+#header-login-btn #lib-barcode-header::placeholder {
+	text-transform: none;
+}
+
+/* Main content region opened in header.php, closed in footer.php */
+.site-content {
+	display: block;
+	min-height: 40vh;
+}
+
+/*
+	----------------------------------------------------------------
+	Colophon / Footer
+	(transparent, centered dark text + thin rule — footer.php)
+	live: .x-colophon{background:transparent;font-size:15px;color:#272827}
+	      .ftr-divider{height:.5px;background:black;width:93%;margin:auto}
+	      .footerlink{color:#272827}
+	----------------------------------------------------------------
+*/
+
+.ebo-colophon {
+	width: 100%;
+	background: transparent;
+	color: var(--ebo-text);
+	font-size: 15px;
+}
+
+.ebo-colophon-content {
+	padding: 15px 0;
+	text-align: center;
+	line-height: 1.7;
+	border-top: 1px solid #888888;
+}
+
+.ebo-colophon-content p {
+	margin: 5px 0;
+}
+
+/* Thin divider rule — 0.5px grey, 50px inset from each side */
+.ebo-ftr-divider {
+	height: 0.5px;
+	background-color: #888888;
+	border: none;
+	width: auto;
+	margin: 0 50px 10px;
+}
+
+.ebo-footerlink,
+.ebo-homepage-link {
+	color: var(--ebo-text);
+}
+
+.ebo-footerlink:hover,
+.ebo-homepage-link:hover {
+	color: var(--ebo-orange);
+}
+
+/*
+	----------------------------------------------------------------
+	Toolbox — floating widget (footer.php)
+	bottom-right cluster of round-ended buttons with pop-up menus
+	(patterned from lote4kids .fixed-elements-menu-items)
+	----------------------------------------------------------------
+*/
+
+.fixed-elements-menu-items {
+	position: fixed;
+	bottom: 50px;
+	right: 50px;
+	display: flex;
+	z-index: 18;
+	border-radius: 5px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08), 0 10px 25px rgba(0, 0, 0, 0.12);
+	transition: opacity .25s ease;
+	/* hidden until main.js adds .is-ready (page loaded AND the trial-checklist
+	   check settled) so every item appears at once — same idea as lote4kids */
+	opacity: 0;
+	pointer-events: none;
+}
+
+.fixed-elements-menu-items.is-ready {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* Wrappers stay unpositioned so menus + tooltips anchor to the fixed
+   container (.fixed-elements-menu-items) — matches lote4kids positioning */
+.scroll-top-wrapper.is-hidden {
+	display: none;
+}
+
+/* Round the outer corners — left on the first visible button, right on the last */
+.fixed-elements-menu-items > .toolbox-item:first-child .toolbox-link {
+	border-top-left-radius: 5px;
+	border-bottom-left-radius: 5px;
+}
+/* When scroll-top is hidden, the next item picks up the left rounded corners */
+.fixed-elements-menu-items > .scroll-top-wrapper.is-hidden + .toolbox-item .toolbox-link {
+	border-top-left-radius: 5px;
+	border-bottom-left-radius: 5px;
+}
+.fixed-elements-menu-items > .toolbox-item:last-child .toolbox-link {
+	border-top-right-radius: 5px;
+	border-bottom-right-radius: 5px;
+	border-right: 0;
+}
+
+/* Toggle buttons */
+.toolbox-link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 50px;
+	height: 50px;
+	background: #4054b2;   /* lote4kids toolbox blue */
+	color: #fff;
+	font-size: 30px;
+	line-height: 1;
+	cursor: pointer;
+	border-right: 1px solid #5669c2;
+	transition: all .25s ease;
+}
+
+.toolbox-link img {
+	display: block;
+	width: 34px;
+}
+
+.toolbox-link:hover,
+.toolbox-link.active {
+	background: #3648a0;
+	color: #ffcc33;
+}
+
+/* Loading state — spinner shown on #flag-toggle while Google Translate
+   lazy-loads on the first language click (uses ::before so it doesn't
+   clash with the data-tooltip ::after) */
+.toolbox-link.loading {
+	position: relative !important;
+	pointer-events: none;
+}
+.toolbox-link.loading > i,
+.toolbox-link.loading > img {
+	visibility: hidden;
+}
+#flag-toggle.toolbox-link.loading::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 24px;
+	height: 24px;
+	margin: -12px 0 0 -12px;
+	border: 3px solid #ffcc33;
+	border-right-color: transparent;
+	border-radius: 50%;
+	box-sizing: border-box;
+	animation: ebo-spin 0.7s linear infinite;
+}
+@keyframes ebo-spin {
+	to { transform: rotate(360deg); }
+}
+
+/* Language toggle -- text, not a flag (ported from lote4kids). A flag alone
+   wasn't reading as "change the language", and with this many languages the
+   icon could only ever show one of them (zh-CN/zh-TW share an image anyway).
+   The toggle reads "Change Language" in English and "Back to English"
+   otherwise; the menu marks the current language.
+
+   Wider than the 50px squares either side of it: the text needs the room at
+   a legible size, and .fixed-elements-menu-items is a right-anchored row, so
+   the extra width grows leftward without disturbing the other items. Height
+   stays 50px so the bar stays a clean pill. */
+#flag-toggle {
+	width: 88px;
+	flex-direction: column;
+	line-height: 1.25;
+	padding: 0 6px;
+	text-align: center;
+}
+
+/* Poppins runs "Language" -- the widest of the four rows -- to about 56px at
+   12px, comfortably inside the 76px of usable width. */
+.flag-toggle-label {
+	display: flex;
+	flex-direction: column;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	color: inherit;
+	pointer-events: none;
+}
+
+/* nowrap keeps each row on one line, so a row that outgrows the button
+   overflows visibly rather than re-wrapping and making the toggle taller than
+   the 50px bar it sits in. */
+.flag-toggle-label > span {
+	display: block;
+	white-space: nowrap;
+}
+
+.toolbox-link.loading > .flag-toggle-label {
+	visibility: hidden; /* hide behind the spinner while a switch is applying */
+}
+
+/* the toggle no longer shows a flag, so the menu is the only place the
+   current language is indicated */
+#flag-menu .gtranslate-btn.active {
+	font-weight: 700;
+	background: #f1f3fb;
+}
+
+/* Hover tooltip (data-tooltip) — styled exactly like lote4kids */
+.toolbox-link[data-tooltip]:not([data-tooltip=""])::after {
+	content: attr(data-tooltip);
+	position: absolute;
+	bottom: -55%;
+	background: #efefef;
+	color: #222222;
+	padding: 3px 8px;
+	border-radius: 3px;
+	border: 1px solid #cccccc;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s;
+	font-size: 12px;
+	line-height: 12px;
+	z-index: 2;
+}
+.toolbox-link[data-tooltip]:not([data-tooltip=""]):hover::after {
+	opacity: 1;
+}
+
+/* Pop-up menus */
+.toolbox-content {
+	position: absolute;
+	right: 0;
+	bottom: 100%;
+	margin-bottom: 20px;
+	width: 250px;
+	background: #fff;
+	color: #222;
+	border-radius: 8px;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+	opacity: 0;
+	transform: translateY(20px);
+	pointer-events: none;
+	transition: transform 0.25s ease, opacity 0.2s ease;
+	overflow: hidden;
+}
+
+.toolbox-content.active {
+	opacity: 1;
+	transform: translateY(0);
+	pointer-events: auto;
+}
+
+/* Debug panel (LOC/STG only) — GitHub-dark look, ported from lote4kids */
+#dev-debug-menu {
+	width: auto;
+	max-width: 800px;
+	max-height: calc(100vh - 250px);
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding: 20px;
+	text-align: left;
+	background: #0d1117;
+	color: #fff;
+	font-family: 'JetBrains Mono', ui-monospace, monospace;
+	font-size: 14px;
+	border-radius: 6px;
+	box-shadow: 0 0 0 1px #21262d, 0 16px 48px rgba(0, 0, 0, .6);
+}
+
+#dev-debug-menu .item {
+	white-space: nowrap;
+}
+
+#dev-debug-menu .item::before {
+	content: "∟ ";
+}
+
+/*
+	----------------------------------------------------------------
+	Cookie policy floating footer (patterned from lote4kids)
+	----------------------------------------------------------------
+*/
+
+.cookie-floating-footer {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	padding: 12px 50px;
+	justify-content: space-between;
+	align-items: center;
+	background: rgb(227, 235, 252);
+	color: #333;
+	font-size: 14px;
+	line-height: 1.4em;
+	box-sizing: border-box;
+	box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.15);
+	display: none;   /* revealed via JS unless already accepted */
+	z-index: 8;
+	gap: 20px;
+}
+
+.cookie-floating-footer a {
+	color: #333;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.cookie-floating-footer a:hover {
+	color: #f90;
+}
+
+.cookie-floating-footer #accept-cookie {
+	width: fit-content;
+	display: block;
+	padding: 5px 10px;
+	color: #fff;
+	background: #4054b2;
+	text-decoration: none !important;
+	border-radius: 5px;
+	white-space: nowrap;
+}
+
+.cookie-floating-footer #accept-cookie:hover {
+	color: #fff !important;
+	background: #334591 !important;
+}
+
+.toolbox-content ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.toolbox-content ul li a {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 8px;
+	padding: 10px 15px;
+	font-size: 16px;
+	color: #222222;
+	background: #efefef;
+	border-bottom: 1px solid #cccccc;
+	cursor: pointer;
+}
+
+.toolbox-content ul li a.heading {
+	font-weight: 600;
+	cursor: default;
+}
+
+.toolbox-content ul li a:not(.heading):hover {
+	background: #fff;
+	color: #f90;
+}
+
+.toolbox-content ul li img {
+	width: 25px;
+}
+
+/*
+	----------------------------------------------------------------
+	Toolbox — favorites / want-to-read lists (ported from lote4kids,
+	with a collection name badge standing in for the language flag)
+	----------------------------------------------------------------
+*/
+
+/* spinner while a list lazy-loads (reuses the #flag-toggle pattern) */
+#favorites-toggle.toolbox-link.loading::before,
+#for-later-toggle.toolbox-link.loading::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 24px;
+	height: 24px;
+	margin: -12px 0 0 -12px;
+	border: 3px solid #ffcc33;
+	border-right-color: transparent;
+	border-radius: 50%;
+	box-sizing: border-box;
+	animation: ebo-spin 0.7s linear infinite;
+}
+
+#favorites-menu,
+#for-later-menu {
+	min-width: 250px;
+	width: max-content;
+	max-width: 90vw;
+}
+
+#favorites-menu ul,
+#for-later-menu ul {
+	max-height: min(540px, 85vh); /* ~12 books + heading before scrolling */
+	overflow-y: auto;
+}
+
+#favorites-menu ul li a,
+#for-later-menu ul li a {
+	padding: 7px 15px;
+	white-space: nowrap;
+}
+
+#favorites-menu ul li a i,
+#for-later-menu ul li a i,
+#favorites-menu ul li a img,
+#for-later-menu ul li a img {
+	flex-shrink: 0;
+}
+
+#favorites-menu ul li a img.book-cover,
+#for-later-menu ul li a img.book-cover {
+	width: 32px;
+	height: 22px; /* fixed height so the cover doesn't grow the row */
+	object-fit: cover;
+	border-radius: 3px;
+}
+
+#favorites-menu ul li a.heading,
+#for-later-menu ul li a.heading {
+	position: sticky;
+	top: 0;
+}
+
+/* per-row collection badge: a small name pill pushed to the row's right edge */
+#favorites-menu ul li a .book-collection--row,
+#for-later-menu ul li a .book-collection--row {
+	margin-left: auto;
+	padding: 2px 6px;
+	max-width: 130px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	background: #e3ebfc;
+	color: #4054b2;
+	border-radius: 3px;
+	font-size: 11px;
+	line-height: 1.3;
+	flex-shrink: 0;
+}
+
+/* remove (trash) button on each book row */
+#favorites-menu ul li,
+#for-later-menu ul li {
+	position: relative;
+}
+
+#favorites-menu ul li a:not(.heading),
+#for-later-menu ul li a:not(.heading) {
+	padding-right: 38px; /* room for the trash button */
+}
+
+.ebo-remove-book {
+	position: absolute;
+	top: 50%;
+	right: 8px;
+	transform: translateY(-50%);
+	background: none;
+	border: none;
+	padding: 4px;
+	margin: 0;
+	cursor: pointer;
+	color: #999;
+	font-size: 16px;
+	line-height: 1;
+	z-index: 2;
+	transition: color .15s ease;
+}
+
+.ebo-remove-book:hover {
+	color: #c62828;
+}
+
+/* loading state shows "Removing..." text */
+.ebo-remove-book.is-removing {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 12px;
+	white-space: nowrap;
+	color: #999;
+	background: #efefef;
+	cursor: default;
+}
+
+/* tooltip styled like the toolbox icon tooltips, shown to the left so the
+   popup's overflow doesn't clip it */
+.ebo-remove-book[data-tooltip]:not([data-tooltip=""])::after {
+	content: attr(data-tooltip);
+	position: absolute;
+	right: 100%;
+	top: 50%;
+	transform: translateY(-50%);
+	margin-right: 6px;
+	background: #efefef;
+	color: #222222;
+	padding: 3px 8px;
+	border-radius: 3px;
+	border: 1px solid #cccccc;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s;
+	font-size: 12px;
+	line-height: 12px;
+	z-index: 3;
+}
+
+.ebo-remove-book[data-tooltip]:not([data-tooltip=""]):hover::after {
+	opacity: 1;
+}
+
+/* spinner icon used by the loading states (lineicons has no spin utility) */
+.lni-is-spinning {
+	display: inline-block;
+	animation: ebo-spin 0.7s linear infinite;
+}
+
+/*
+	----------------------------------------------------------------
+	Toolbox — trial checklist (ported from lote4kids). The shell renders
+	hidden (is-hidden) and main.js reveals it only for trial barcodes.
+	----------------------------------------------------------------
+*/
+
+.toolbox-item.trial-checklist.is-hidden {
+	display: none;
+}
+
+/* keep the left rounded corners correct when both the scroll-top button
+   AND the (hidden) trial checklist precede the first visible item */
+.fixed-elements-menu-items > .scroll-top-wrapper.is-hidden + .trial-checklist.is-hidden + .toolbox-item .toolbox-link {
+	border-top-left-radius: 5px;
+	border-bottom-left-radius: 5px;
+}
+
+#trial-menu {
+	width: auto;
+	max-width: 500px;
+}
+
+#trial-menu-status {
+	width: fit-content;
+	padding: 15px 18px 15px 15px;
+	box-sizing: border-box;
+	line-height: 1.4em;
+	font-size: 16px;
+	background: #efefef;
+	white-space: nowrap;
+	cursor: pointer;
+	overflow: hidden;
+}
+
+#trial-menu-status:hover {
+	background: #ffffff;
+}
+
+#trial-menu ul li a {
+	color: #222222;
+	padding: 10px 15px;
+	border-bottom: 1px solid #cccccc;
+	font-size: 14px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 4px;
+	background: #efefef;
+	white-space: nowrap;
+}
+
+#trial-menu ul li a .desc {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	color: blue;
+}
+
+#trial-menu ul li a.heading {
+	font-weight: 600;
+	cursor: pointer;
+	font-size: 16px;
+	text-decoration: none;
+	color: #222222;
+	gap: 3px;
+}
+
+#trial-menu ul li a:hover {
+	background: #fff;
+}
+
+#trial-menu ul li a.heading .trial-counter {
+	position: relative;
+}
+
+#trial-menu ul li a.heading .trial-counter i {
+	color: green;
+	font-weight: 600;
+	font-size: 30px;
+	right: -32px;
+	top: -8px;
+	position: absolute;
+}
+
+#trial-menu ul li span.num {
+	color: #222;
+	text-decoration: none;
+	width: 10px;
+	text-align: center;
+}
+
+#trial-menu ul li input {
+	cursor: pointer;
+}
+
+#trial-menu-status span.pulse-shadow {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	background: red;
+	border-radius: 50%;
+	margin: 0 0 2px 10px;
+}
+
+/*
+	----------------------------------------------------------------
+	Popup for trials (ported from lote4kids)
+	----------------------------------------------------------------
+*/
+
+.embed__overlay.trial-popup {
+	display: none; /* revealed by main.js for trial barcodes */
+}
+
+.embed__overlay.trial-popup .embed__wrap {
+	max-height: 100vh;
+}
+
+.embed__overlay.trial-popup .embed__wrap .embed__wrap__inner {
+	max-height: 90vh;
+}
+
+.embed__overlay .embed__content.trial-popup-content {
+	max-width: 600px;
+	line-height: 1.6em;
+	max-height: 80vh;
+}
+
+.embed__overlay .embed__content.trial-popup-content .trial-welcome {
+	font-size: 22px;
+	line-height: 1.6em;
+	margin: 0 0 10px 0;
+	font-weight: 500;
+}
+
+.embed__overlay .embed__content.trial-popup-content .trial-heading {
+	margin: 0 0 10px 0;
+	padding: 0 0 10px 0;
+	border-bottom: 1px solid #ccc;
+	align-items: center;
+}
+
+.embed__overlay .embed__content.trial-popup-content ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.embed__overlay .embed__content.trial-popup-content ul li {
+	display: flex;
+	align-items: center;
+	margin: 0 0 2px 0;
+}
+
+.embed__overlay .embed__content.trial-popup-content ul li span {
+	width: 15px;
+	margin: 0 8px 0 0;
+	text-align: center;
+}
+
+.embed__overlay .embed__content.trial-popup-content ul li a {
+	font-weight: 300;
+	margin: 0;
+	color: blue;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.embed__overlay .embed__content.trial-popup-content ul li a:hover {
+	color: #f90;
+}
+
+.embed__overlay .embed__content.trial-popup-content ul li input {
+	margin: 0 10px 0 0;
+	cursor: pointer;
+}
+
+.embed__overlay .embed__content.trial-popup-content .trial-cta {
+	margin: 20px auto 0 auto;
+}
+
+.embed__overlay .embed__content.trial-popup-content .trial-cta ._btn {
+	width: 50%;
+	margin: 0 auto;
+}
+
+.embed__overlay.trial-popup .embed__title {
+	font-size: 25px !important;
+}
+
+/* Accessibility filters (applied to the page + its background, not the toolbox
+   itself). body::before carries the page background so it's filtered too. */
+body.ebo-grayscale .ebo-masthead,
+body.ebo-grayscale .site-content,
+body.ebo-grayscale .ebo-colophon,
+body.ebo-grayscale::before {
+	filter: grayscale(1);
+}
+
+body.ebo-high-contrast .ebo-masthead,
+body.ebo-high-contrast .site-content,
+body.ebo-high-contrast .ebo-colophon,
+body.ebo-high-contrast::before {
+	filter: contrast(1.4);
+}
+
+/* The full-screen popups are moved out to <body> (see main.js) so the page
+   filter can't shift them, which also takes them out of the filtered subtree.
+   Re-apply the filter to the popups themselves so they stay in step with the
+   chosen accessibility mode — a filter on the fixed element does not affect its
+   own positioning, so this is shift-safe. */
+body.ebo-grayscale .embed__overlay {
+	filter: grayscale(1);
+}
+
+body.ebo-high-contrast .embed__overlay {
+	filter: contrast(1.4);
+}
+
+/*
+	----------------------------------------------------------------
+	Toast (copied from lote4kids)
+	----------------------------------------------------------------
+*/
+
+._toast {
+	position: fixed;
+	bottom: 50px;
+	left: 50px;
+	width: max-content;
+	max-width: 90vw;
+	white-space: normal;
+	z-index: 99999;
+	transition: all .25s ease !important;
+	pointer-events: none;
+}
+
+/* keep the toast below any open popup overlay (overlay is z-index: 999) */
+body._noscroll ._toast {
+	z-index: 998;
+}
+
+._toast-item {
+	background: #e8f5e9;
+	color: #222;
+	padding: 14px 18px;
+	font-size: 16px;
+	font-weight: 600;
+	margin: 10px 0 0 0;
+	border-radius: 5px;
+	align-items: center;
+    display: grid;
+    grid-template-columns: 30px max-content;
+    gap: 8px;
+	justify-content: left;
+	position: relative;
+	overflow: hidden;
+	width: fit-content;
+	pointer-events: auto;
+	border: 1px solid #2e7d32;
+
+    box-shadow:
+        0 4px 8px rgba(0,0,0,0.08),
+        0 10px 25px rgba(0,0,0,0.12);
+}
+
+._toast-item::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	height: 4px;
+	width: 100%;
+	background: #2e7d32;
+}
+
+._toast-item.counting-down::after {
+	width: 0%;
+	transition: width linear var(--duration);
+}
+
+._toast-item i {
+	font-size: 28px;
+	color: #2e7d32;
+	font-weight: 700;
+}
+
+._toast-item span {
+	display: block;
+	margin: 6px 0 0 0;
+	font-size: 14px;
+	font-weight: normal;
+}
+
+._toast-item.error   { background: #ffcdd2; border-color: #c62828; }
+._toast-item.error i { color: #c62828; }
+._toast-item.error::after { background: #c62828; }   /* countdown bar red to match */
+
+/*
+	----------------------------------------------------------------
+	Standard popup & overlay (copied exactly from lote4kids)
+	----------------------------------------------------------------
+*/
+
+.embed__overlay {
+	display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 999;
+}
+
+.embed__overlay .embed__wrap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -45%);
+
+    background: white;
+    border-radius: 5px;
+
+    max-height: 90vh;
+
+    max-width: 600px;
+    width: calc(100% - 40px);
+}
+
+.embed__overlay .embed__wrap .embed__wrap__inner {
+	position: relative;
+	padding: 20px 5px 5px 5px;
+    height: 70vh;
+    max-height: 70vh;
+    height: fit-content;
+    box-sizing: border-box;
+}
+
+.embed__overlay .embed__title {
+	position: absolute;
+    color: #ffffff;
+    font-size: 30px;
+    top: -70px;
+    left: 0px;
+    height: 60px;
+    display: flex;
+    align-items: end;
+    width: 100%;
+    line-height: 1.2em;
+}
+
+.embed__overlay .embed__title i,
+.embed__overlay .embed__title em {
+	margin: 0 10px !important;
+}
+
+.embed__overlay .embed__title img {
+	margin: 0 10px 5px 10px !important;
+}
+
+.embed__overlay .embed__title span {
+	font-size: 16px;
+	margin: 0 0 0 10px;
+}
+
+.embed__overlay .embed__content {
+    padding: 20px;
+    box-sizing: border-box;
+	overflow-y: auto;
+	overflow-x: hidden;
+	max-height: 60vh;
+}
+
+.embed__overlay .embed__close {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #efefef;
+    border-radius: 50%;
+    box-sizing: border-box;
+    height: 40px;
+    width: 40px;
+    color: #000000;
+    border: 2px solid #222222;
+
+    display: flex;              /* enable flex */
+    align-items: center;        /* vertical center */
+    justify-content: center;    /* horizontal center */
+}
+
+.embed__overlay .embed__close i {
+	font-weight: 600;
+    display: inline-block;
+    transition: transform 0.5s ease;
+}
+
+.embed__overlay .embed__close:hover {
+	color: #ff9900;
+	background: #ffffff;
+	transform: rotate(360deg);
+}
+
+.embed__overlay .embed__decoration,
+.embed__overlay .embed__decoration-2 {
+	position: absolute;
+}
+
+.embed__overlay .embed__decoration img,
+.embed__overlay .embed__decoration-2 img {
+	width: 100%;
+	display: block;
+}
+
+.embed__overlay .embed__decoration {
+    bottom: -35px;
+    left: -50px;
+    width: 90px;
+}
+
+.embed__overlay .embed__decoration-2 {
+    top: -45px;
+    right: 50px;
+    width: 76px;
+}
+
+/*
+	----------------------------------------------------------------
+	Breadcrumbs — slim strip under the masthead (patterned from
+	lote4kids .breadcrumb, dark text for EBO's light background)
+	----------------------------------------------------------------
+*/
+
+/* clear of the header's torn edge, which overhangs the top of the page */
+.ebo-breadcrumb-bar {
+	width: 100%;
+	padding: 22px 0 0;
+}
+
+.breadcrumb {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.breadcrumb li {
+	display: flex;
+	align-items: center;
+	margin: 0;
+	color: var(--ebo-text);
+}
+
+.breadcrumb li a {
+	color: var(--ebo-text);
+	font-size: 14px;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+}
+
+/* keep the "Home" crumb's <strong> at the same 600 (not the browser-default 700) */
+.breadcrumb li a strong {
+	font-weight: 600;
+}
+
+.breadcrumb li a:hover {
+	color: var(--ebo-orange);
+}
+
+.breadcrumb li a i {
+	margin: 0 5px 0 0;
+}
+
+.breadcrumb li span {
+	margin: 0 8px;
+	font-size: 10px;
+	display: flex;
+}
+
+/* Hide the Google Translate banner/dropdown widget (same as lote4kids) */
+body {
+	top: 0 !important;
+}
+
+.goog-te-banner-frame.skiptranslate {
+	display: none !important;
+}
+
+.goog-tooltip,
+.goog-tooltip:hover {
+	display: none !important;
+}
+
+.goog-text-highlight {
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
+
+.skiptranslate,
+#google_translate_element {
+	display: none !important;
+}
+
+/* WPForms: any field given the "hidden-field" CSS class in the form builder is
+   hidden (pattern from lote4kids — used for utility/tracking fields like the
+   "Signup Form" field) */
+.wpforms-field.hidden-field {
+	display: none !important;
+}
+
+/* WPForms: site-wide confirmation / spinner / error styling (pattern from lote4kids) */
+.wpforms-confirmation-container-full {
+	line-height: 1.5em !important;
+	border-radius: 5px !important;
+}
+
+.wpforms-confirmation-container-full a {
+	text-decoration: underline !important;
+	text-underline-offset: 2px;
+	transition: all .25s ease !important;
+}
+
+.wpforms-confirmation-container-full a:hover {
+	color: var(--ebo-orange);
+}
+
+.wpforms-submit-container .wpforms-submit-spinner {
+	position: absolute !important;
+	top: 50% !important;
+	left: 20px !important;
+	transform: translate(-50%, -50%) !important;
+}
+
+.wpforms-error-container {
+	margin-bottom: 20px !important;
+}
+
+/*
+	================================================================
+	MEDIA QUERIES
+	================================================================
+*/
+
+/*
+	----------------------------------------------------------------
+	1000px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1000px) {
+
+	.ebo-navbar__library-logo {
+		display: none;   /* avoid crowding the brand + hamburger on small screens */
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	800px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 800px) {
+
+	body.admin-bar .ebo-nav-wrap {
+		top: 46px;
+		height: calc(100vh - 46px);
+	}
+
+	/* popup decorations sit on negative offsets - drop them on narrow screens */
+	.embed__overlay .embed__decoration,
+	.embed__overlay .embed__decoration-2 {
+	    display: none;
+	}
+
+	/* tighter page gutter (pattern from lote4kids) — the fixed elements
+	   (toolbox toolbar, toast, cookie footer) track the same 20px offset */
+	._maxwrap {
+		padding: 0 20px;
+	}
+
+	.fixed-elements-menu-items {
+		bottom: 20px;
+		right: 20px;
+	}
+
+	._toast {
+		bottom: 20px;
+		left: 20px;
+	}
+
+	.cookie-floating-footer {
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	600px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 600px) {
+
+	/* the toolbox row can't afford the full 88px language toggle here; still
+	   readable at 10px ("Language" ~47px against 62px of usable width) */
+	#flag-toggle {
+		width: 70px;
+		padding: 0 4px;
+	}
+
+	.flag-toggle-label {
+		font-size: 10px;
+	}
+
+	.cookie-floating-footer {
+		padding: 12px 20px;
+	}
+
+	.cookie-floating-footer #accept-cookie {
+		margin-top: 8px;
+	}
+
+	/* top-right header buttons: icon-only (pattern from lote4kids) */
+	.find-lib-btn.desktop {
+		display: none;
+	}
+
+	.find-lib-btn.mobile {
+		display: inline-flex;
+	}
+
+	.login-btn__wrap,
+	.logout-btn__wrap {
+		gap: 10px;
+	}
+
+	.logout-btn__label,
+	.header-login-btn__label {
+		display: none;
+	}
+
+	/* login popup: fixed + centered on small screens */
+	#header-login-btn .login-popup {
+		position: fixed;
+		top: 80px;
+		left: 50%;
+		right: auto;
+		transform: translate(-50%, 0);
+		width: 70%;
+		min-width: 200px;
+	}
+
+	/* the :hover lift transform turns #header-login-btn into the containing block
+	   for the fixed popup, knocking it off-center on tap — cancel it on mobile */
+	.login-btn__wrap > #header-login-btn:hover {
+		transform: none;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	480px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 480px) {
+
+	/* shrink the brand logo on the smallest screens (pattern from lote4kids
+	   .site-logo img, which drops from its base height to ~71% at this snap) */
+	.ebo-brand img {
+		height: 30px;
+	}
+
+	.ebo-nav a {
+		padding: 10px 30px;
+	}
+
+}

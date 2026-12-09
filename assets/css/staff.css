@@ -1,0 +1,663 @@
+/*
+	================================================================
+	Staff access (round 11) -- the WP-user login / forgot-password page,
+	in the library barcode login's look (library.css, .lib-login): one
+	card in two halves, a cream welcome and the form, on the sky-to-meadow
+	background (body.ebo-meadow, style.css). The fields come from the
+	[ebo_staff_login] / [ebo_staff_forgot_password] shortcodes.
+	Colours as the barcode login's, chosen for WCAG 2 AA.
+	================================================================
+*/
+
+.staff-login {
+	--sl-ink: #2c2a27;
+	--sl-muted: #5c5c54;          /* 6.6:1 on white */
+	--sl-stroke: #8b5a00;         /* button border: 5.9:1 on white */
+	--sl-field: #5c5c54;          /* field edge: 6.6:1 on white */
+	--sl-error: #b3261e;          /* 6.5:1 on white */
+	--sl-success: #1e6b34;        /* 6.6:1 on white */
+	--sl-link: #7a3800;           /* 8.6:1 on white */
+	--sl-shadow: 0 10px 34px rgba(26, 26, 24, 0.16);
+
+	padding: 28px 0 120px;
+}
+
+.page-staff-access {
+	margin: 0;
+}
+
+.staff-login__card {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	max-width: 900px;
+	margin: 0 auto;
+	border-radius: 24px;
+	background: #fff;
+	box-shadow: var(--sl-shadow);
+	overflow: hidden;
+}
+
+/* ---- the welcome half ------------------------------------------------- */
+
+.staff-login__welcome {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	padding: 64px 36px;
+	background: linear-gradient(180deg, #fff8e3 0%, #fdeec2 100%);
+	text-align: center;
+}
+
+.staff-login__avatar {
+	display: block;
+	width: 120px;
+	height: auto;
+}
+
+.staff-login__title {
+	margin: 0;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--sl-ink);
+}
+
+.staff-login__title span {
+	display: block;
+	color: #a33a08;   /* 6.3:1 on the cream */
+}
+
+.staff-login__intro {
+	max-width: 300px;
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--sl-ink);
+}
+
+/* ---- the form half ------------------------------------------------------ */
+
+.staff-login__form {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 14px;
+	padding: 72px 40px 60px;
+	color: var(--sl-ink);
+	line-height: 1.5;   /* the theme's line-height: 1 made wrapped lines touch */
+}
+
+.staff-login__heading {
+	margin: 0;
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.staff-login__hint {
+	margin: -4px 0 2px;
+	font-size: 14px;
+	color: var(--sl-muted);
+}
+
+/* the shortcodes' forms: a label holding "Name<br><input>" per field */
+.staff-login form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 0;
+}
+
+.staff-login form p {
+	margin: 0;
+}
+
+.staff-login form label {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.staff-login form label br {
+	display: none;
+}
+
+.staff-login form input[type="text"],
+.staff-login form input[type="password"],
+.staff-login form input[type="email"] {
+	box-sizing: border-box;
+	width: 100%;
+	height: 52px;
+	padding: 0 16px;
+	border: 2px solid var(--sl-field);
+	border-radius: 12px;
+	background: #fff;
+	font-family: inherit;
+	font-size: 17px;
+	font-weight: 600;
+	color: var(--sl-ink);
+}
+
+.staff-login form input:focus-visible {
+	outline: 3px solid #0b57d0;
+	outline-offset: 2px;
+}
+
+.staff-login .login-submit {
+	margin-top: 6px;
+}
+
+.staff-login form .button-primary {
+	display: block;
+	width: 100%;
+	min-height: 52px;
+	padding: 0 20px;
+	border: 2px solid var(--sl-stroke);
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(26, 26, 24, 0.12);
+	font-family: inherit;
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.2;
+	cursor: pointer;
+}
+
+.staff-login form .button-primary:focus-visible,
+.staff-login a:focus-visible {
+	outline: 3px solid #0b57d0;
+	outline-offset: 3px;
+}
+
+/* "Lost your password?" / "Back to staff sign in" */
+.staff-login__links {
+	margin: 0;
+	text-align: center;
+	font-size: 14px;
+}
+
+.staff-login__links a {
+	color: var(--sl-link);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/* the shortcodes' messages: a failed login, a bad email, the reset sent */
+.staff-login .error-msg,
+.staff-login .success-msg {
+	margin: 0;
+	padding: 10px 14px;
+	border-radius: 10px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.45;
+}
+
+.staff-login .error-msg {
+	background: #fff6f5;
+	color: var(--sl-error);
+}
+
+.staff-login .error-msg::before {
+	content: '\26A0\FE0E  ';   /* warning sign, text style */
+}
+
+.staff-login .success-msg {
+	background: #eef7f0;
+	color: var(--sl-success);
+}
+
+.staff-login .error-msg a,
+.staff-login .success-msg a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/* ---- narrow: the card stacks, welcome on top, kept short ------------- */
+
+@media (max-width: 760px) {
+
+	.staff-login {
+		padding: 16px 0 80px;
+	}
+
+	.staff-login__card {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: 480px;
+		border-radius: 20px;
+	}
+
+	.staff-login__welcome {
+		gap: 10px;
+		padding: 36px 20px 30px;
+	}
+
+	.staff-login__avatar {
+		width: 84px;
+	}
+
+	.staff-login__title {
+		font-size: 20px;
+	}
+
+	.staff-login__form {
+		padding: 28px;
+	}
+
+	.staff-login__heading {
+		font-size: 22px;
+	}
+
+}
+
+@media (max-width: 550px) {
+
+	.staff-login__card {
+		max-width: none;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	Staff dashboard — full-height reporting iframe (the content shown
+	after a staff member logs in)
+	----------------------------------------------------------------
+*/
+
+.library-wrap.dashboard {
+	margin-top: 30px;
+}
+
+/* mainbar (report / self-service) + 300px sidebar (pattern from lote4kids) */
+.dash-wrap {
+	display: grid;
+	grid-template-columns: 1fr 300px;
+	gap: 60px;
+	margin: 0 0 50px 0;
+}
+
+.dash-wrap .self-service__wrap,
+.dash-wrap .report__wrap {
+	margin: 0 0 30px 0;
+}
+
+.dash-wrap .report__wrap {
+	position: relative;
+	width: 100%;
+	min-height: 600px;
+	border-radius: 10px;
+	overflow: hidden;
+	background: #ffffff;
+}
+
+.dash-wrap .report__wrap iframe {
+	width: 100%;
+	height: 100%;
+	min-height: 1000px;
+	border: 0;
+	display: block;
+	transition: opacity .3s ease;
+}
+
+/* The report frame is auto-sized to its content height by eboResizeReportIframe()
+   (single-library.php), so its own scrollbar should never be needed; this is a
+   backstop in case that measurement is ever a few px short. */
+.dash-wrap .report__wrap iframe#new-dashboard-report-iframe {
+	overflow: hidden;
+}
+
+.dash-wrap .report__loading {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 15px;
+	color: #666;
+}
+
+/* reuses the @keyframes spin defined in style.css */
+.dash-wrap .report__spinner {
+	width: 40px;
+	height: 40px;
+	border: 3px solid rgba(0, 0, 0, 0.12);
+	border-top-color: var(--ebo-orange);
+	border-radius: 50%;
+	animation: spin 0.8s linear infinite;
+}
+
+.dash-wrap .dash-empty {
+	text-align: center;
+	padding: 60px 20px;
+	color: #666;
+}
+
+/*
+	----------------------------------------------------------------
+	Self-service view — hidden until toggled from the sidebar
+	(pattern from lote4kids)
+	----------------------------------------------------------------
+*/
+
+.dash-wrap .self-service__wrap {
+	display: none;
+	padding: 10px 30px;
+	background: rgba(255, 255, 255, 0.3);
+	border-radius: 5px;
+	position: relative;
+}
+
+.sidebar.dashboard.is-self-service-active ._btn {
+	opacity: 0.4;
+	pointer-events: none;
+	filter: grayscale(1);
+}
+
+.sidebar.dashboard.is-self-service-active .btn-self-service {
+	opacity: 1;
+	pointer-events: auto;
+	filter: none;
+}
+
+.dash-wrap .self-service__wrap .switch-btn {
+	position: absolute;
+	top: -20px;
+	right: -20px;
+	font-size: 30px;
+	font-weight: 700;
+	cursor: pointer;
+	background: #efefef;
+	border-radius: 50%;
+	box-sizing: border-box;
+	height: 40px;
+	width: 40px;
+	color: #000000;
+	border: 2px solid #222222;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.dash-wrap .self-service__wrap .switch-btn i {
+	font-weight: 600;
+	display: inline-block;
+	transition: transform 0.5s ease;
+}
+
+.dash-wrap .self-service__wrap .switch-btn:hover {
+	color: var(--ebo-orange);
+	background: #ffffff;
+	transform: rotate(360deg);
+}
+
+/*
+	----------------------------------------------------------------
+	Dashboard sidebar (pattern from lote4kids sidebar-dashboard.css)
+	----------------------------------------------------------------
+*/
+
+.sidebar.dashboard {
+	line-height: 1.6em;
+	font-size: 16px;
+	margin-bottom: 20px;
+}
+
+.sidebar.dashboard h3 {
+	margin: 0 0 10px 0;
+}
+
+.sidebar.dashboard .links li {
+	margin: 0 0 8px 0;
+}
+
+.sidebar.dashboard .links li ._btn {
+	width: 100%;
+	box-sizing: border-box;
+	text-align: center;
+	justify-content: center;
+}
+
+/* Export PDF Report link -- disabled while the report iframe is still loading
+   (enabled by eboEnableExportPdfButton() in single-library.php once it fires onload) */
+#export-pdf-report-btn.is-disabled
+{
+	opacity: .5;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+/* staff logged-in details */
+
+.logged-in-details {
+	background: #efefef;
+	border-radius: 5px;
+	overflow: hidden;
+	margin: 0 0 30px 0;
+}
+
+.logged-in-details .label {
+	background: #ffffff;
+	padding: 8px 12px 6px 12px;
+	font-weight: 500;
+	border: 1px solid #efefef;
+	border-bottom: none;
+	border-radius: 5px 5px 0 0;
+}
+
+.logged-in-details .details {
+	padding: 10px 12px;
+}
+
+.logged-in-details .details .item,
+.logged-in-details .details .item a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.logged-in-details .details .item a:hover {
+	color: var(--ebo-orange);
+}
+
+/* MARC records popup table */
+
+.embed__overlay.marc .embed__wrap {
+	max-width: 1000px !important;
+}
+
+.marc-records-table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.marc-records-table tr th,
+.marc-records-table tr td {
+	text-align: left;
+	border: 1px solid #ccc;
+	padding: 10px 25px;
+	font-weight: 500;
+}
+
+.marc-records-table tr th {
+	font-size: 18px;
+	line-height: 1.4em;
+	background: #efefef;
+}
+
+.marc-records-table tr td a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.marc-records-table tr td a:hover {
+	color: var(--ebo-orange);
+}
+
+/* sidebar feedback form */
+
+.side-content h4 {
+	font-weight: 500;
+	margin: 30px 0 0 0;
+}
+
+.side-content h4 em {
+	font-weight: 400;
+}
+
+.side-content .wpforms-field-label {
+	display: block !important;
+	font-size: 14px !important;
+	margin: 0 0 5px !important;
+	font-weight: 500 !important;
+	color: #222 !important;
+}
+
+.side-content .wpforms-field {
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+.side-content textarea,
+.side-content input,
+.side-content select {
+	margin: 0 0 15px 0 !important;
+	padding: 12px !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+	border-radius: 5px !important;
+	border: 1px solid #cccccc !important;
+}
+
+.side-content input[type='checkbox'] {
+	width: auto !important;
+	float: left;
+}
+
+.side-content .wpforms-submit-container {
+	padding: 0 !important;
+	margin: 10px 0 0 0 !important;
+}
+
+.side-content .wpforms-submit-container button[type='submit'] {
+	display: block !important;
+	width: 100% !important;
+	background: var(--ebo-yellow) !important;
+	border: none !important;
+	padding: 14px 20px !important;
+	font-size: 16px !important;
+	box-shadow: 0em .15em .65em 0em rgba(0, 0, 0, .25) !important;
+	border-radius: 10px !important;
+	text-align: center !important;
+	font-weight: 500 !important;
+	line-height: 1em !important;
+	cursor: pointer !important;
+	color: #1e1e1e !important;
+	box-sizing: border-box !important;
+	transition: all .25s ease !important;
+}
+
+.side-content .wpforms-submit-container button[type='submit']:hover {
+	transform: translateY(-2px) !important;
+	box-shadow: 0em .35em 1em rgba(0, 0, 0, .3) !important;
+	background: var(--ebo-yellow-hover) !important;
+}
+
+.side-content .wpforms-error {
+	margin: 0 0 10px 0 !important;
+}
+
+.side-content .wpforms-field-description {
+	margin-bottom: 10px !important;
+}
+
+/*
+	================================================================
+	MEDIA QUERIES
+	================================================================
+*/
+
+/*
+	----------------------------------------------------------------
+	1200px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1200px) {
+
+	.dash-wrap {
+		grid-template-columns: 1fr 260px;
+		gap: 40px;
+	}
+
+	.marc-records-table tr th,
+	.marc-records-table tr td {
+		padding: 10px 15px;
+	}
+
+	.marc-records-table tr td {
+		font-size: 16px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	1000px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1000px) {
+
+	/* sidebar drops below the report */
+	.dash-wrap {
+		grid-template-columns: 1fr;
+	}
+
+	.embed__overlay.marc .embed__content {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.embed__overlay.marc .marc-records-table {
+		min-width: 700px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	600px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 600px) {
+
+	.staff-wrap {
+		padding: 30px 20px;
+		border-radius: 20px;
+	}
+
+	/* stack the heading: logo centered above the text (pattern from lote4kids) */
+	.staff-wrap .heading {
+		display: block;
+		margin: 0 0 8px 0;
+	}
+
+	.staff-wrap .heading img {
+		width: 100px;
+		margin: 0 auto 20px auto;
+	}
+
+	.dash-wrap .report__wrap iframe {
+		min-height: 600px;
+	}
+
+}

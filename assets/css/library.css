@@ -1,0 +1,1574 @@
+/*
+	----------------------------------------------------------------
+	Library login box (recreated from lote4kids)
+	----------------------------------------------------------------
+*/
+
+.library-wrap {
+	margin: 40px 0;
+}
+
+.lib-wrap {
+	width: 500px;
+	min-height: 620px;
+	margin: 0 auto 50px auto;
+	border: 2px solid #444444;
+	border-radius: 30px;
+	padding: 80px 50px;
+	box-sizing: border-box;
+	background-color: #ffffff;
+	background-repeat: no-repeat;
+	background-position: 80% 80%;
+	position: relative;
+	display: flex;
+	align-items: start;
+	justify-content: center;
+}
+
+.lib__logo {
+	margin: 0 0 20px 0;
+}
+
+.lib__logo img {
+	display: block;
+	max-width: 350px;
+	margin: 0 auto;
+}
+
+.lib__header {
+	font-style: italic;
+	font-size: 20px;
+	margin: 0 0 20px 0;
+	text-align: center;
+	font-weight: 500;
+}
+
+.lib__text {
+	font-size: 14px;
+	margin: 0 0 10px 0;
+	color: #222222;
+	text-align: center;
+	line-height: 1.5em;
+}
+
+.lib__text a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.lib__text a:hover {
+	color: #ff9900;
+}
+
+.lib__reminder {
+	margin: 0 0 10px 0;
+	line-height: 1.6em;
+	font-size: 14px;
+}
+
+.lib__barcode {
+	margin: 0 0 10px 0;
+}
+
+.lib__barcode input {
+	display: block;
+	padding: 8px 12px;
+	width: 100%;
+	box-sizing: border-box;
+	border-radius: 5px;
+	outline: none;
+	border: 1px solid #cccccc;
+	font-size: 14px;
+	text-transform: uppercase;
+}
+
+.lib__barcode input::placeholder {
+	text-transform: none;
+}
+
+.lib__barcode .lib__error {
+	color: red;
+	text-align: center;
+	margin-top: 5px;
+	font-size: 14px;
+	display: none;
+}
+
+.lib__barcode .lib__error a {
+	color: red;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.lib__barcode .lib__error a:hover {
+	color: #ff9900;
+}
+
+.lib__remember {
+	font-size: 14px;
+	margin: 0 0 30px 0;
+	text-align: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+}
+
+.lib__submit {
+	text-align: center;
+	width: fit-content;
+	margin: 10px auto 20px auto;
+	display: flex;
+	gap: 15px;
+}
+
+.lib__loggedin-message {
+	width: 100%;
+	text-align: center;
+	margin: 0 0 20px 0;
+}
+
+.lib__loggedin-message span {
+	text-transform: uppercase;
+	font-weight: 600;
+}
+
+/*
+	----------------------------------------------------------------
+	Trial page — /libraries/{slug}/trial (ported from lote4kids)
+	----------------------------------------------------------------
+*/
+
+/* trial page only — the .trial class is added to .library-wrap in single-library.php */
+.library-wrap.trial {
+	margin-top: 30px;
+}
+
+.trial-wrap .intro-section {
+	display: grid;
+	grid-template-columns: 3fr 1fr;
+	gap: 40px;
+	width: 100%;
+	margin: 0 0 40px 0;
+}
+
+.trial-wrap .intro-section .main-text {
+	line-height: 1.6em;
+}
+
+.trial-wrap .intro-section .main-image img {
+	display: block;
+	margin: 0 auto;
+	max-width: 300px;
+	box-sizing: border-box;
+}
+
+.trial-wrap .form-video-section {
+	display: grid;
+	grid-template-columns: 1fr 1.5fr;
+	gap: 40px;
+	margin: 0 0 40px 0;
+}
+
+.trial-wrap .form-video-section .form-wrap .form-label,
+.trial-wrap .form-video-section .video-wrap .video-label {
+	font-weight: 500;
+	margin: 0 0 20px 0;
+}
+
+.trial-wrap .form-video-section .form-wrap .form {
+	border-radius: 5px;
+}
+
+/* clickable "Terms" text inside a WPForms consent-checkbox label (see library.js) */
+.terms-btn {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	cursor: pointer;
+	transition: all .25s ease;
+}
+
+.terms-btn:hover {
+	color: var(--ebo-orange);
+}
+
+/* Terms & Conditions popup body (uses the site .embed__overlay) */
+.embed__content.terms {
+	line-height: 1.6em;
+	text-align: left;
+}
+
+/* Terms popup is content-heavy — 50% wider box than the default 600px embed
+   (only shows on the trial / competition pages) */
+.embed__overlay.terms .embed__wrap {
+	max-width: 900px;
+}
+
+.embed__content.terms p {
+	margin: 0 0 10px 0;
+}
+
+.embed__content.terms a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.embed__content.terms a:hover {
+	color: var(--ebo-orange);
+}
+
+.embed__content.terms ol {
+	list-style-type: decimal;
+	padding-left: 20px;
+	margin: 0 0 10px 0;
+}
+
+.embed__content.terms ol ol {
+	list-style-type: lower-alpha;
+	padding-left: 20px;
+	margin: 0 0 10px 0;
+}
+
+.embed__content.terms ul {
+	list-style-type: circle;
+	padding-left: 20px;
+	margin: 0 0 10px 0;
+}
+
+.trial-wrap .form-video-section .video-wrap .video {
+	position: relative;
+	padding-top: 56.25%;
+	height: 0;
+	overflow: hidden;
+	margin: 0 0 20px 0;
+}
+
+.trial-wrap .form-video-section .video-wrap .video iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.trial-wrap .form-video-section .video-wrap .video-buttons-label {
+	font-weight: 500;
+}
+
+.trial-wrap .form-video-section .video-wrap .video-buttons {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 20px;
+}
+
+/* main-text is a WYSIWYG field — style its paragraphs / lists */
+.trial-wrap .intro-section .main-text p {
+	margin: 0 0 10px 0;
+}
+
+.trial-wrap .intro-section .main-text ul,
+.trial-wrap .intro-section .main-text ol {
+	padding-left: 20px;
+	margin: 0 0 10px 0;
+}
+
+.trial-wrap .intro-section .main-text ul { list-style-type: disc; }
+.trial-wrap .intro-section .main-text ol { list-style-type: decimal; }
+
+/*
+	----------------------------------------------------------------
+	Trial form (WPForms) — overrides ported from lote4kids. The "trial-form"
+	class is added to the .form wrapper in single-library.php.
+	----------------------------------------------------------------
+*/
+
+.trial-form .wpforms-field-label {
+	display: block !important;
+	font-size: 14px !important;
+	margin: 0 0 5px 0 !important;
+	font-weight: 500 !important;
+	color: #222222 !important;
+}
+
+.trial-form .wpforms-field {
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+.trial-form textarea,
+.trial-form input,
+.trial-form select {
+	margin: 0 0 15px 0 !important;
+	padding: 12px !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+	border-radius: 5px !important;
+	border: 1px solid #cccccc !important;
+}
+
+.trial-form input {
+	padding: 12px 15px;
+}
+
+.trial-form input[type='checkbox'] {
+	border: none !important;
+}
+
+.trial-form .wpforms-field.wpforms-field-checkbox ul li {
+	margin: 10px 0 0 0 !important;
+}
+
+.trial-form .wpforms-field.wpforms-field-checkbox ul li > :first-child {
+	width: 20px !important;
+	flex-shrink: 0 !important;
+}
+
+.trial-form .wpforms-field.wpforms-field-checkbox ul li input {
+	margin: 2px 0 0 0 !important;
+}
+
+.trial-form .form-privacy span {
+	font-size: 12px;
+	display: block;
+	margin: 1px 0 0 5px;
+	float: left;
+}
+
+.trial-form .wpforms-error {
+	margin: 0 0 10px 0 !important;
+}
+
+.trial-form .wpforms-field-description {
+	margin-bottom: 10px !important;
+}
+
+/* submit button — matches EBO's ._btn (yellow), works whether the button
+   carries a custom class or the default .wpforms-submit */
+.trial-form ._btn,
+.trial-form button[type='submit'],
+.trial-form .wpforms-submit {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 5px !important;
+	background: var(--ebo-yellow) !important;
+	color: #1E1E1E !important;
+	padding: 14px 20px !important;
+	font-size: 16px !important;
+	box-shadow: 0em .15em .65em 0em rgba(0, 0, 0, .25) !important;
+	border-radius: 10px !important;
+	font-weight: 500 !important;
+	line-height: 1em !important;
+	cursor: pointer !important;
+	box-sizing: border-box !important;
+	white-space: nowrap !important;
+	border: none !important;
+	margin: 10px 0 0 0 !important;
+	transition: all .25s ease !important;
+}
+
+.trial-form ._btn:hover,
+.trial-form button[type='submit']:hover,
+.trial-form .wpforms-submit:hover {
+	transform: translateY(-2px) !important;
+	box-shadow: 0em .35em 1em rgba(0, 0, 0, .3) !important;
+	background: var(--ebo-yellow-hover) !important;
+	text-decoration: none !important;
+}
+
+/*
+	----------------------------------------------------------------
+	Competition page (pattern from lote4kids /ala-2026/competition):
+	left image | main content (copy + form) | right image
+	----------------------------------------------------------------
+*/
+
+.competition-wrap {
+	display: grid;
+	grid-template-columns: 300px 1fr 300px;
+	gap: 40px;
+	margin: 40px 0;
+}
+
+.competition-wrap .main-content .text {
+	line-height: 1.6em;
+}
+
+.competition-wrap .main-content .text.competition-text img.check {
+	display: block;
+	margin: 0 auto 20px auto;
+}
+
+.competition-wrap .main-content .banners {
+	display: none; /* shown only on the mobile collapse (<=900px) */
+}
+
+.competition-wrap .main-content .form {
+	border-radius: 5px;
+}
+
+.competition-wrap .left-image img,
+.competition-wrap .right-image img {
+	display: block;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.competition-wrap .wpforms-confirmation-container-full ._btn {
+	width: fit-content !important;
+	text-decoration: none !important;
+	margin: 0 auto !important;
+}
+
+/*
+	----------------------------------------------------------------
+	Competition form (WPForms) — same treatment as the trial form.
+	The WPForms form carries the "competition-form" class (set in the
+	form settings) and the wrapper adds it too (single-library.php).
+	----------------------------------------------------------------
+*/
+
+.competition-form .wpforms-field-label {
+	display: block !important;
+	font-size: 14px !important;
+	margin: 0 0 5px 0 !important;
+	font-weight: 500 !important;
+	color: #222222 !important;
+}
+
+.competition-form .wpforms-field {
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+.competition-form textarea,
+.competition-form input,
+.competition-form select {
+	margin: 0 0 15px 0 !important;
+	padding: 12px !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+	border-radius: 5px !important;
+	border: 1px solid #cccccc !important;
+}
+
+.competition-form input {
+	padding: 12px 15px;
+}
+
+.competition-form input[type='checkbox'] {
+	border: none !important;
+}
+
+.competition-form .wpforms-field.wpforms-field-checkbox ul li {
+	margin: 10px 0 0 0 !important;
+}
+
+.competition-form .wpforms-field.wpforms-field-checkbox ul li > :first-child {
+	width: 20px !important;
+	flex-shrink: 0 !important;
+}
+
+.competition-form .wpforms-field.wpforms-field-checkbox ul li input {
+	margin: 2px 0 0 0 !important;
+}
+
+.competition-form .form-privacy span {
+	font-size: 12px;
+	display: block;
+	margin: 1px 0 0 5px;
+	float: left;
+}
+
+.competition-form .wpforms-error {
+	margin: 0 0 10px 0 !important;
+}
+
+.competition-form .wpforms-field-description {
+	margin-bottom: 10px !important;
+}
+
+/* multi-select checkbox fields render as a boxed list — same grey box for
+   both the 2-column and 3-column layouts so they read as one set */
+.competition-form .wpforms-list-2-columns ul,
+.competition-form .wpforms-list-3-columns ul {
+	background: #efefef;
+	padding: 20px !important;
+	margin: 10px 0 !important;
+	border-radius: 5px;
+	gap: 0px !important;
+}
+
+/* ALA form (6220) — merge Q3 (field 11) and its "Other" text input (field 12)
+   into ONE seamless grey box so the Other field reads as part of the question.
+   The box moves from field 11's inner <ul> onto the two adjacent field
+   containers: 11 rounds the top, 12 rounds the bottom, no gap between them. */
+.competition-form #wpforms-6220-field_11-container,
+.competition-form #wpforms-6220-field_12-container {
+	background: #efefef;
+	padding: 0 20px !important;
+	margin: 0 !important;
+	box-sizing: border-box;
+}
+
+.competition-form #wpforms-6220-field_11-container {
+	margin-top: 10px !important;
+	padding-top: 20px !important;
+	border-radius: 5px 5px 0 0;
+}
+
+.competition-form #wpforms-6220-field_12-container {
+	margin-bottom: 10px !important;
+	padding-bottom: 20px !important;
+	padding-top: 5px !important;
+	border-radius: 0 0 5px 5px;
+}
+
+/* the checkbox list inside field 11 no longer needs its own box (the box is now
+   on the container), and the Other input drops its default bottom margin so the
+   padding of the shared box controls the spacing */
+.competition-form #wpforms-6220-field_11-container ul {
+	background: none;
+	padding: 0 !important;
+	margin: 0 !important;
+	border-radius: 0;
+	gap: 0px !important;
+}
+
+.competition-form #wpforms-6220-field_12-container input {
+	margin: 0 !important;
+}
+
+/* the "Other" free-text input (field 12, .competition-other) is a narrow 30%
+   box left-aligned with the checkboxes above it (both sit at the box's 20px
+   left padding, so no extra offset is needed) */
+.competition-form .competition-other input {
+	width: 30% !important;
+	max-width: 30% !important;
+	display: block;
+}
+
+.competition-form ._btn,
+.competition-form button[type='submit'],
+.competition-form .wpforms-submit {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 5px !important;
+	background: var(--ebo-yellow) !important;
+	color: #1E1E1E !important;
+	padding: 14px 20px !important;
+	font-size: 16px !important;
+	box-shadow: 0em .15em .65em 0em rgba(0, 0, 0, .25) !important;
+	border-radius: 10px !important;
+	font-weight: 500 !important;
+	line-height: 1em !important;
+	cursor: pointer !important;
+	box-sizing: border-box !important;
+	white-space: nowrap !important;
+	border: none !important;
+	margin: 20px 0 0 0 !important;
+	transition: all .25s ease !important;
+}
+
+.competition-form ._btn:hover,
+.competition-form button[type='submit']:hover,
+.competition-form .wpforms-submit:hover {
+	transform: translateY(-2px) !important;
+	box-shadow: 0em .35em 1em rgba(0, 0, 0, .3) !important;
+	background: var(--ebo-yellow-hover) !important;
+	text-decoration: none !important;
+}
+
+/* Submit spinner: the button is an inline-flex (shrink-to-fit) pill, but WPForms'
+   base CSS makes the submit container width:100% (padding:10px 0 0 0), so the
+   shared left:50%/left:20px spinner rule centres on the whole row, not the button.
+   Shrink the container to the button's width and drop WPForms' padding so the
+   spinner centres exactly over the button. The button's original 20px top margin
+   moves onto the container so top:50% lands on the button's true vertical centre. */
+.competition-form .wpforms-submit-container {
+	position: relative !important;
+	width: fit-content !important;
+	padding: 0 !important;
+	margin-top: 20px !important;
+}
+
+.competition-form .wpforms-submit-container .wpforms-submit {
+	margin-top: 0 !important;
+}
+
+.competition-form .wpforms-submit-container .wpforms-submit-spinner {
+	left: 50% !important;
+}
+
+/*
+	----------------------------------------------------------------
+	Training / Webinar page (pattern from lote4kids /{slug}/webinar):
+	full-width intro text, then a form | image two-column section. On
+	submit, library.js removes the image and centers the confirmation.
+	----------------------------------------------------------------
+*/
+
+.training-wrap {
+	margin: 40px 0;
+}
+
+.training-wrap .intro-section {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 40px;
+	width: 100%;
+	margin: 0 0 20px 0;
+}
+
+.training-wrap .intro-section .main-text {
+	line-height: 1.6em;
+}
+
+.training-wrap .intro-section .training-text img.check {
+	display: block;
+	margin: 0 auto 20px auto;
+}
+
+.training-wrap .form-video-section {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 40px;
+	margin: 0 0 40px 0;
+}
+
+/* after a successful submit the image column is removed and the confirmation
+   is centered in a narrower column (library.js adds .confirmation) */
+.training-wrap .form-video-section.confirmation {
+	display: block;
+	width: 50%;
+	margin: 0 auto 40px auto;
+}
+
+.training-wrap .form-video-section .form-wrap .form-label,
+.training-wrap .form-video-section .video-wrap .image-label {
+	font-weight: 500;
+	margin: 0 0 20px 0;
+}
+
+.training-wrap .form-video-section .video-wrap .image img {
+	display: block;
+	margin: 0 auto;
+	max-width: 100%;
+}
+
+.training-wrap .wpforms-confirmation-container-full {
+	padding: 30px !important;
+}
+
+.training-wrap .wpforms-confirmation-container-full ._btn {
+	display: block !important;
+	width: fit-content !important;
+	margin: 0 auto !important;
+	text-decoration: none !important;
+}
+
+.training-wrap .wpforms-confirmation-container-full ._btn i {
+	font-weight: 400 !important;
+}
+
+/*
+	----------------------------------------------------------------
+	Staff Training / Review page (pattern from lote4kids
+	/{slug}/staff-training): intro text, a row of review videos, then
+	a row of action buttons.
+	----------------------------------------------------------------
+*/
+
+.review-wrap {
+	margin: 40px 0;
+}
+
+.review-wrap .intro-section {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 40px;
+	width: 100%;
+	margin: 0 0 20px 0;
+}
+
+.review-wrap .intro-section .main-text {
+	line-height: 1.6em;
+}
+
+.review-wrap .video-wrap {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 40px;
+	margin: 0 auto 20px auto;
+}
+
+/* a single video sits centered at a comfortable width instead of full row */
+.review-wrap .video-wrap:has(> :only-child) {
+	grid-template-columns: 1fr;
+	width: 70%;
+}
+
+.review-wrap .video-wrap .video {
+	position: relative;
+	padding-top: 56.25%;
+	height: 0;
+	overflow: hidden;
+	margin: 0 0 20px 0;
+}
+
+.review-wrap .video-wrap .video iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.review-wrap .video-buttons {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 40px;
+}
+
+/*
+	----------------------------------------------------------------
+	Teacher profile (pattern from lote4kids): avatar | details | form
+	grid rendered by the Teacher Login library's dashboard branch
+	----------------------------------------------------------------
+*/
+
+.teacher-wrap {
+	width: 100%;
+	margin: 0 auto;
+}
+
+.teacher-wrap .teacher-details {
+	display: grid;
+	grid-template-columns: 250px 1fr 350px;
+	gap: 20px;
+	margin: 40px 0;
+}
+
+.teacher-wrap .teacher-details > :nth-child(2),
+.teacher-wrap .teacher-details > :nth-child(3) {
+	border-left: 1px solid #ccc;
+	padding-left: 20px;
+}
+
+.teacher-wrap .teacher-details .name {
+	font-size: 36px;
+	margin: 0 0 10px 0;
+	font-weight: 500;
+	line-height: 1em;
+	border-bottom: 1px solid #ccc;
+	padding: 0 0 5px 0;
+}
+
+.teacher-wrap .teacher-details .name a,
+.teacher-wrap .teacher-details .name #teacher-name-divider {
+	font-size: 16px;
+	font-weight: 300;
+	color: #44443d;
+	margin: 0;
+}
+
+#teacher-info-divider {
+	margin: 0;
+}
+
+.teacher-wrap .teacher-details .name #teacher-name-input {
+	font-size: 36px;
+	margin: 0 0 5px 0;
+	padding: 0 10px;
+	font-weight: 500;
+	line-height: 1em;
+	border-radius: 5px;
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.teacher-wrap .teacher-details .name .teacher-name-actions {
+	text-align: right;
+}
+
+.teacher-wrap .teacher-details a:not(._btn) {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.teacher-wrap .teacher-details a:not(._btn):hover {
+	color: var(--ebo-orange);
+}
+
+.teacher-wrap .teacher-details .information {
+	margin: 15px 0 0 0;
+	background: rgba(255, 255, 255, 0.3);
+	padding: 20px;
+	border-radius: 5px;
+	position: relative;
+	transition: all .25s ease;
+}
+
+.teacher-wrap .teacher-details .information h3 {
+	margin: 0 0 10px 0;
+}
+
+.teacher-wrap .teacher-details .information .btn-edit__wrap {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+}
+
+.teacher-wrap .teacher-details .information p {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	max-width: 60%;
+}
+
+.teacher-wrap .teacher-details .quick-details .info-label,
+.teacher-wrap .teacher-details .information .info-label {
+	font-weight: 500;
+	flex-shrink: 0;
+}
+
+.teacher-wrap .teacher-details .quick-details .info-label {
+	display: inline-block;
+	width: 170px;
+}
+
+.teacher-wrap .teacher-details .quick-details p {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin: 0 0 4px 0;
+}
+
+.teacher-wrap .teacher-details .information input {
+	border: 1px solid #cccccc;
+	border-radius: 5px;
+	padding: 4px 8px;
+	font-size: 14px;
+	flex: 1;
+	margin: 0 0 5px 0;
+}
+
+.teacher-wrap .teacher-details .information select {
+	border: 1px solid #cccccc;
+	border-radius: 5px;
+	padding: 4px 8px;
+	font-size: 14px;
+	flex: 1;
+}
+
+.teacher-wrap .teacher-details .actions {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 10px;
+	margin: 30px 0 0 0;
+}
+
+.teacher-wrap .teacher-avatar {
+	border: 10px solid #efefef;
+	background: #ffffff;
+	border-radius: 50%;
+	aspect-ratio: 1 / 1;  /* forces square */
+	overflow: hidden;
+	cursor: pointer;
+	position: relative;
+	text-decoration: none !important;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.teacher-wrap .teacher-avatar img {
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: cover;  /* crops to fill without stretching */
+}
+
+.teacher-wrap .teacher-avatar .edit {
+	display: flex;
+	flex-direction: column;
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	text-align: center;
+	font-size: 40px;
+	justify-content: center;
+	align-items: center;
+	background: rgba(0, 0, 0, 0.6);
+	text-decoration: none !important;
+	color: #fff !important;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity .25s ease;
+}
+
+.teacher-wrap .teacher-avatar:hover .edit {
+	opacity: 1;
+	pointer-events: auto;
+	color: #fff !important;
+	text-decoration: none !important;
+}
+
+.teacher-wrap .teacher-avatar .edit span {
+	font-size: 12px;
+	margin: 10px 0 0 0;
+	text-align: center;
+	display: block;
+}
+
+.teacher-wrap .teacher-info__wrap {
+	line-height: 1.6em;
+}
+
+.teacher-wrap .teacher-info__wrap span {
+	margin: 0 3px 0 0;
+}
+
+.teacher-wrap .wpforms-field-readonly {
+	display: none !important;
+}
+
+#teacher-info-errors {
+	color: red;
+	background: #ffcdd2;
+	margin: 10px 0 0 0;
+	padding: 5px 10px;
+	display: none;
+	border-radius: 5px;
+	align-items: center;
+}
+
+.teacher-disclaimer {
+	font-size: 14px;
+	line-height: 1.6em;
+}
+
+/*
+	----------------------------------------------------------------
+	Teacher profile feedback form (pattern from lote4kids
+	sidebar-dashboard.css .feedback-form). Scoped to .teacher-wrap so
+	the staff sidebar's own feedback-form styling (.side-content in
+	staff.css) is untouched.
+	----------------------------------------------------------------
+*/
+
+.teacher-wrap .teacher-form .feedback-form {
+	margin: 0 !important;
+}
+
+.teacher-wrap .feedback-form .wpforms-field-label {
+	display: block !important;
+	font-size: 25px !important;
+	font-style: normal !important;
+	font-weight: 600 !important;
+	margin: 0 0 10px 0 !important;
+	line-height: 1.2em !important;
+	color: rgb(68, 68, 61) !important;
+}
+
+.teacher-wrap .feedback-form .wpforms-field {
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+.teacher-wrap .feedback-form textarea,
+.teacher-wrap .feedback-form input,
+.teacher-wrap .feedback-form select {
+	margin: 0 0 15px 0 !important;
+	padding: 12px !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+	border-radius: 5px !important;
+	border: 1px solid #cccccc !important;
+}
+
+.teacher-wrap .feedback-form input {
+	padding: 12px 15px;
+}
+
+.teacher-wrap .feedback-form .wpforms-field-description {
+	margin: 0 0 10px 0;
+	line-height: 1.6em;
+}
+
+/* WPForms resets button styles inside the form, so re-apply the site ._btn look */
+.teacher-wrap .feedback-form ._btn {
+	background: var(--ebo-yellow) !important;
+	padding: 14px 20px !important;
+	font-size: 16px !important;
+	box-shadow: 0em .15em .65em 0em rgba(0,0,0,.25) !important;
+	border-radius: 10px !important;
+	text-align: center !important;
+	font-weight: 500 !important;
+	line-height: 1em !important;
+	cursor: pointer !important;
+	color: #1e1e1e !important;
+	box-sizing: border-box !important;
+	white-space: nowrap !important;
+	height: 100% !important;
+
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 5px !important;
+
+	transition: all .25s ease !important;
+	margin: 20px 0 0 0;
+	outline: none;
+}
+
+.teacher-wrap .feedback-form ._btn:hover {
+	transform: translateY(-2px) !important;
+	box-shadow: 0em .35em 1em rgba(0,0,0,.3) !important;
+	background: var(--ebo-yellow-hover) !important;
+	text-decoration: none !important;
+}
+
+/*
+	================================================================
+	MEDIA QUERIES
+	================================================================
+*/
+
+/*
+	----------------------------------------------------------------
+	1200px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1200px) {
+
+	.teacher-wrap .teacher-details {
+		gap: 20px;
+		grid-template-columns: 200px 1fr 350px;
+	}
+
+	.competition-wrap {
+		grid-template-columns: 220px 1fr 220px;
+		gap: 20px;
+		margin: 0 0 20px 0;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	1000px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1000px) {
+
+	.teacher-wrap .teacher-details {
+		grid-template-columns: 250px 1fr;
+	}
+
+	.teacher-wrap .teacher-details > *:nth-child(3) {
+		grid-column: 2;
+	}
+
+	.training-wrap .form-video-section {
+		gap: 20px;
+	}
+
+	.review-wrap .video-wrap {
+		gap: 20px;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	900px snap — competition collapses to a single column: drop the
+	side images and show the two banners above the form instead
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 900px) {
+
+	.competition-wrap {
+		display: block;
+	}
+
+	.competition-wrap > *:nth-child(1),
+	.competition-wrap > *:nth-child(3) {
+		display: none;
+	}
+
+	.competition-wrap .main-content .banners {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 20px;
+		margin: 20px 0 0 0;
+	}
+
+	.competition-wrap .main-content .banners img {
+		display: block;
+		width: 100%;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	800px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 800px) {
+
+.lib-wrap {
+		max-width: 500px;
+		width: 100%;
+		padding: 40px 20px;
+	}
+
+	.lib-wrap .lib-wrap__inner {
+		max-width: 300px;
+	}
+
+	.teacher-wrap .teacher-details {
+		display: block;
+		margin: 20px 0;
+	}
+
+	.teacher-wrap .teacher-details > :nth-child(2),
+	.teacher-wrap .teacher-details > :nth-child(3) {
+		border-left: none;
+		padding-left: 0;
+		margin-top: 20px;
+	}
+
+	.teacher-wrap .teacher-details .teacher-form {
+		margin: 20px 0 0 0;
+	}
+
+	.teacher-wrap .teacher-avatar {
+		max-width: 250px;
+		margin: 0 auto;
+	}
+
+	.teacher-wrap .teacher-details .information p {
+		max-width: 100%;
+	}
+
+	/* training: stack the form + image, and put the image above the form */
+	.training-wrap .form-video-section {
+		grid-template-columns: 1fr;
+		margin: 0;
+	}
+
+	.training-wrap .form-video-section > *:nth-child(2) {
+		order: -1;
+	}
+
+	.training-wrap .form-video-section .video-wrap .image img {
+		max-width: 400px;
+		margin: 0 auto 20px auto;
+	}
+
+	/* review: stack the videos, tighten spacing */
+	.review-wrap {
+		margin: 0 0 20px 0;
+	}
+
+	.review-wrap .intro-section {
+		margin: 0;
+	}
+
+	.review-wrap .video-wrap {
+		grid-template-columns: 1fr;
+	}
+
+	.review-wrap .video-wrap .video {
+		margin: 0;
+	}
+
+	.review-wrap .video-buttons {
+		gap: 20px;
+	}
+
+}
+
+/*
+	================================================================
+	BARCODE LOGIN (round 11) -- single-library.php's default view
+	One card in two halves: the library's welcome (logo, Bunji / Buddy)
+	and the sign-in form, on the home pages' sky-to-meadow gradient.
+	Colours chosen for WCAG 2 AA; ratios noted where not obvious.
+	================================================================
+*/
+
+.lib-login {
+	--ll-ink: #2c2a27;
+	--ll-muted: #5c5c54;          /* 6.6:1 on white */
+	--ll-stroke: #8b5a00;         /* button border: 5.9:1 on white */
+	--ll-field: #5c5c54;          /* field edge: 6.6:1 on white */
+	--ll-error: #b3261e;          /* 6.5:1 on white */
+	--ll-shadow: 0 10px 34px rgba(26, 26, 24, 0.16);
+
+	position: relative;
+	padding: 28px 0 192px;
+}
+
+/* the page behind the card: the home page's sky-to-meadow gradient, on the
+   body like the home and member home pages, so it runs on behind the footer
+   too (style.css's body::before inherits it, so the accessibility filters
+   still reach it). Only with the barcode login on the page: the trial,
+   competition and teacher views keep their own background. */
+body.single-library:has(.lib-login) {
+	background-color: #b8e0f0;
+	background-image: linear-gradient(180deg, #9fd6f5 0%, #c5e878 55%, #8bc34a 100%);
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+}
+
+/* the breadcrumbs clear the header's torn edge, which overhangs the page */
+body.single-library .ebo-breadcrumb-bar {
+	position: relative;
+	z-index: 1;
+	padding-top: 22px;
+}
+
+body.single-library .library-wrap:has(.lib-login) {
+	margin: 0;
+}
+
+.lib-login__card {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	max-width: 900px;
+	margin: 0 auto;
+	border-radius: 24px;
+	background: #fff;
+	box-shadow: var(--ll-shadow);
+	overflow: hidden;
+}
+
+/* ---- the welcome half ------------------------------------------------- */
+
+.lib-login__welcome {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	padding: 72px 30px;
+	background: linear-gradient(180deg, #fff8e3 0%, #fdeec2 100%);
+	text-align: center;
+}
+
+.lib-login__logo {
+	display: block;
+	max-width: 280px;
+	max-height: 150px;
+	width: auto;
+	height: auto;
+}
+
+.lib-login__title {
+	margin: 0;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--ll-ink);
+}
+
+.lib-login__title span {
+	display: block;
+	color: #a33a08;   /* 6.3:1 on the cream */
+}
+
+.lib-login__buddy {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	max-width: 300px;
+	text-align: left;
+}
+
+.lib-login__photo {
+	flex: 0 0 auto;
+	width: 78px;
+	padding: 5px 5px 14px;
+	background: #fff;
+	border-radius: 4px;
+	box-shadow: 0 3px 10px rgba(26, 26, 24, 0.16);
+	transform: rotate(-5deg);
+}
+
+.lib-login__photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 2px;
+	background: #4a4a48;
+}
+
+.lib-login__bubble {
+	position: relative;
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 16px;
+	background: #fff;
+	filter: drop-shadow(0 3px 8px rgba(26, 26, 24, 0.14));
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--ll-ink);
+}
+
+.lib-login__bubble::before {
+	content: '';
+	position: absolute;
+	left: -10px;
+	top: 50%;
+	margin-top: -7px;
+	border: 7px solid transparent;
+	border-right: 10px solid #fff;
+	border-left: 0;
+}
+
+.lib-login__bubble b {
+	color: #b23c0b;   /* 6.1:1 on white */
+	font-weight: 700;
+}
+
+/* ---- the form half ------------------------------------------------------ */
+
+.lib-login__form {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 14px;
+	padding: 80px 40px 68px;
+	color: var(--ll-ink);
+	line-height: 1.5;   /* the theme's line-height: 1 made wrapped lines (hint, terms) touch */
+}
+
+.lib-login__heading {
+	margin: 0;
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.lib-login__fields {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+}
+
+.lib-login__label {
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.lib-login__hint {
+	margin: -4px 0 2px;
+	font-size: 13px;
+	color: var(--ll-muted);
+}
+
+.lib-login .lib-login__input {
+	box-sizing: border-box;
+	width: 100%;
+	height: 52px;
+	padding: 0 16px;
+	border: 2px solid var(--ll-field);
+	border-radius: 12px;
+	background: #fff;
+	font-family: inherit;
+	font-size: 18px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;   /* what they type shows as on the card */
+	color: var(--ll-ink);
+}
+
+.lib-login .lib-login__input:focus-visible {
+	outline: 3px solid #0b57d0;
+	outline-offset: 2px;
+}
+
+.lib-login .lib-login__input[aria-invalid="true"] {
+	border-color: var(--ll-error);
+	background: #fff6f5;
+}
+
+/* library.js fills and shows it (role=alert, so it's read out) */
+.lib-login .lib-login__error {
+	display: none;
+	margin: 0;
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--ll-error);
+}
+
+.lib-login .lib-login__error::before {
+	content: '\26A0\FE0E  ';   /* warning sign, text style */
+}
+
+.lib-login .lib-login__error a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+/* the whole line is the checkbox's label: clicking the words ticks it too */
+.lib-login__remember {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	width: fit-content;
+	font-size: 15px;
+	cursor: pointer;
+}
+
+.lib-login__remember input {
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	accent-color: #8b5a00;
+	cursor: pointer;
+}
+
+.lib-login .lib-login__submit,
+.lib-login .lib-login__go {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 52px;
+	border: 2px solid var(--ll-stroke);
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(26, 26, 24, 0.12);
+	font-family: inherit;
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.lib-login .lib-login__submit:disabled {
+	cursor: progress;
+	opacity: 0.85;
+}
+
+.lib-login .lib-login__submit:focus-visible,
+.lib-login .lib-login__go:focus-visible,
+.lib-login a:focus-visible,
+.lib-login__remember input:focus-visible {
+	outline: 3px solid #0b57d0;
+	outline-offset: 3px;
+}
+
+.lib-login__terms,
+.lib-login__staff {
+	margin: 0;
+	font-size: 13px;
+	color: var(--ll-muted);
+}
+
+.lib-login__terms a,
+.lib-login__staff a {
+	color: #7a3800;
+	font-weight: 700;
+	text-decoration: underline;
+}
+
+/* signed in already: who as, and the way in */
+.lib-login__signed {
+	margin: -8px 0 6px;
+	font-size: 15px;
+	color: var(--ll-muted);
+}
+
+.lib-login__signed span {
+	font-weight: 700;
+	color: var(--ll-ink);
+	letter-spacing: 0.04em;
+}
+
+.lib-login__logout {
+	align-self: center;
+	padding: 8px 12px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #7a3800;
+	text-decoration: underline;
+}
+
+/* ---- narrow: the card stacks, welcome on top, kept short ------------- */
+
+@media (max-width: 760px) {
+
+	.lib-login {
+		padding: 16px 0 120px;
+	}
+
+	/* one column: a narrow card, centred, rather than a full-width one;
+	   phones (550px and below) fill the width again */
+	.lib-login__card {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: 480px;
+		border-radius: 20px;
+	}
+
+	.lib-login__welcome {
+		gap: 12px;
+		padding: 48px 20px 40px;
+	}
+
+	.lib-login__logo {
+		max-height: 110px;
+	}
+
+	.lib-login__title {
+		font-size: 20px;
+	}
+
+	.lib-login__photo {
+		width: 62px;
+	}
+
+	.lib-login__bubble {
+		font-size: 13px;
+	}
+
+	/* the same space on every side */
+	.lib-login__form {
+		padding: 28px;
+	}
+
+	.lib-login__heading {
+		font-size: 22px;
+	}
+
+}
+
+@media (max-width: 550px) {
+
+	.lib-login__card {
+		max-width: none;
+	}
+
+}

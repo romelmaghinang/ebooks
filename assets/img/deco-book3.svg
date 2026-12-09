@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- EBO popup decoration 2 (upper right) - a small stack of books, EBO orange / yellow / red -->
+  <g transform="rotate(-6 50 73)">
+    <rect x="12" y="65" width="75" height="17" rx="3.5" fill="#f1850b"/>
+    <rect x="12" y="65" width="10" height="17" rx="3.5" fill="#d9740a"/>
+    <rect x="29" y="70" width="49" height="2.6" rx="1.3" fill="#ffdcab"/>
+  </g>
+  <g transform="rotate(5 50 55)">
+    <rect x="17" y="46" width="70" height="17" rx="3.5" fill="#ffcc33"/>
+    <rect x="17" y="46" width="10" height="17" rx="3.5" fill="#e0a800"/>
+    <rect x="33" y="51" width="45" height="2.6" rx="1.3" fill="#fff2c6"/>
+  </g>
+  <g transform="rotate(-3 50 36)">
+    <rect x="14" y="27" width="66" height="17" rx="3.5" fill="#c62828"/>
+    <rect x="14" y="27" width="10" height="17" rx="3.5" fill="#9e1f1f"/>
+    <rect x="29" y="32" width="42" height="2.6" rx="1.3" fill="#ffd4d4"/>
+  </g>
+</svg>

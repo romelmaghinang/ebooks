@@ -1,0 +1,580 @@
+/**
+ * Learning Journey — trail map (NEW_LJ) browse/overview view. Ported from
+ * the "Scrollable Forest Trail Map" Claude Design canvas prototype. Purely
+ * visual — all interaction is the SAME code learning-journey.js already
+ * runs against .lj-card, unchanged (see page-learning-journey-new.php).
+ */
+
+/* The page background follows the zone in the middle of the map, as on the
+   home and member home: journey-background.js samples that zone's art and
+   sets --jz-bg-1/2/3 on <body> (lightened so the dark text stays AA).
+   Registered as colours here too (journey-slider.css isn't loaded on this
+   page) so the gradient fades from one zone to the next. Until the first
+   zone has been read, the home page's sky-to-meadow. The body::before layer
+   in style.css inherits it, so the accessibility filters still reach it. */
+@property --jz-bg-1 { syntax: '<color>'; inherits: true; initial-value: #9fd6f5; }
+@property --jz-bg-2 { syntax: '<color>'; inherits: true; initial-value: #c5e878; }
+@property --jz-bg-3 { syntax: '<color>'; inherits: true; initial-value: #8bc34a; }
+
+body.ljm-zone-bg {
+    background-color: #b8e0f0;
+    background-image: linear-gradient(180deg, var(--jz-bg-1) 0%, var(--jz-bg-2) 55%, var(--jz-bg-3) 100%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transition: --jz-bg-1 0.9s ease, --jz-bg-2 0.9s ease, --jz-bg-3 0.9s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.ljm-zone-bg { transition: none; }
+}
+
+/* ...but inside a stage (the activities; learning-journey.js adds
+   body.lj-in-stage) it goes back to the original green, matching a Guided
+   Reading single book: the collection's #acc79b under the site's paper
+   texture (style.css body). The map is hidden there, so the zone colours mean
+   nothing. body::before inherits this too. */
+body.ljm-zone-bg.lj-in-stage {
+    background-color: #acc79b;
+    background-image: url('https://www.erabooksonline.com/wp-content/uploads/2024/12/background-texture-3.png.webp');
+    background-repeat: repeat;
+    background-attachment: scroll;
+}
+
+.ljm-root {
+    position: relative;
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 12px;
+    box-sizing: border-box;
+     --ljm-scale: 1.45;
+}
+
+/* Laid out like the member home (member-home.css .mh-split): the collections
+   rail on the left, the map (and the journey detail view that replaces it)
+   on the right. Same column widths and 1000px stacking point, so the two
+   pages line up when moving between them. */
+.ljm-split {
+    display: grid;
+    grid-template-columns: clamp(250px, 23%, 340px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;   /* the rail and the map side are the same height */
+    padding: 22px 0 3rem;   /* a gap under the breadcrumbs; the bottom space #lj-grid-view had */
+}
+
+/* The map side fills the row's height (as on the member home, where the
+   map follows the rail): #lj-grid-view > .ljm-root > .ljm-frame all flex,
+   and the frame takes whatever the level buttons leave. jQuery's
+   .show()/.hide() on #lj-grid-view only clears/sets an inline display, so
+   the flex here survives it. Above 1000px only; stacked, the frame keeps
+   its own height. */
+@media (min-width: 1001px) {
+    .ljm-split__main,
+    .ljm-split #lj-grid-view,
+    .ljm-split .ljm-root {
+        display: flex;
+        flex-direction: column;
+    }
+    .ljm-split #lj-grid-view,
+    .ljm-split .ljm-root {
+        flex: 1 1 auto;
+    }
+    .ljm-split .ljm-frame {
+        flex: 1 1 auto;
+        height: auto;
+        min-height: 420px;
+    }
+}
+
+.ljm-split #lj-grid-view {
+    padding-bottom: 0;
+}
+
+/* the root's own 12px padding would push the map in from the rail's edges;
+   without it the frame's 6px border (content-box, on top of width:100%)
+   would stick out past the column, so count it inside the width */
+.ljm-split .ljm-root {
+    padding: 0;
+}
+
+.ljm-split .ljm-frame {
+    box-sizing: border-box;
+}
+
+@media (max-width: 1000px) {
+    .ljm-split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* The grid template's #lj-grid-view padding still applies here, fine as-is. */
+
+.ljm-frame {
+    position: relative;
+    width: 100%;
+    height: min(60vh, 580px);
+    min-height: 500px;
+    overflow: hidden;
+    border-radius: 28px;
+    border: 6px solid #fff;
+    background: linear-gradient(180deg, #bfe3e0 0%, #d9edd0 55%, #e9f2df 100%);
+    box-shadow: 0 8px 24px rgba(20, 40, 20, 0.15);
+}
+
+.ljm-hud {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 14px;
+    padding: 10px 18px;
+    box-shadow: 0 4px 14px rgba(40, 70, 40, 0.18);
+    font-family: "Poppins", sans-serif;
+}
+
+.ljm-hud__title {
+    font-weight: 700;
+    color: #2d4a30;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.ljm-hud__sub {
+    font-size: 12px;
+    color: #5c7a5e;
+    white-space: nowrap;
+}
+
+.ljm-back-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 20;
+    background: #ffd166;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-weight: 700;
+    color: #5a3d00;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(90, 60, 0, 0.25);
+    font-family: "Poppins", sans-serif;
+}
+
+.ljm-viewport {
+    position: absolute;
+    inset: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+    align-items: center;
+    scroll-behavior: smooth;
+}
+
+/* Inside a stage (learning-journey.js body.lj-in-stage) there's no rail and
+   no collections at all: the stage runs full width under the breadcrumbs. */
+body.lj-in-stage .ljm-split {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+body.lj-in-stage .ljm-split > .cr-rail {
+    display: none;
+}
+
+/* drag the map with the mouse (learning-journey-map.js enableDragPan) */
+.ljm-viewport {
+    cursor: grab;
+}
+
+.ljm-viewport.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;   /* follow the mouse, not ease after it */
+    user-select: none;
+}
+
+.ljm-viewport.is-dragging .lj-card {
+    cursor: grabbing;
+}
+
+.ljm-track {
+    position: relative;
+    flex-shrink: 0;
+    transform: scale(var(--ljm-scale));
+    transform-origin: left center;
+}
+
+.ljm-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.ljm-player {
+    position: absolute;
+    width: 64px;
+    height: 92px;
+    margin-left: -32px;
+    margin-top: -96px;
+    z-index: 60;
+    pointer-events: none;
+    transform-origin: 50% 100%; /* flip around the feet, not the box centre */
+}
+
+/* Flips the whole marker (not just the img, whose transform is already
+   spoken for by the bob/hop keyframes below) while walking left. */
+.ljm-player.is-facing-left {
+    transform: scaleX(-1);
+}
+
+.ljm-player img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 4px rgba(30, 45, 25, 0.35));
+    animation: ljmBob 1.6s ease-in-out infinite;
+}
+
+/* Bouncier step animation while walking node-to-node — see
+   walkPlayerTo() in learning-journey-map.js. */
+.ljm-player.is-walking img {
+    animation: ljmHop 460ms ease-in-out infinite;
+}
+
+.ljm-player__shadow {
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(30, 50, 25, 0.25);
+    filter: blur(2px);
+}
+
+@keyframes ljmBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+@keyframes ljmHop {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    30%      { transform: translateY(-6px) scaleY(1.03); }
+    60%      { transform: translateY(-2px) scaleY(0.99); }
+}
+
+@keyframes ljmPulseRing {
+    0%   { transform: scale(1);    opacity: .55; }
+    70%  { transform: scale(1.55); opacity: 0; }
+    100% { transform: scale(1.55); opacity: 0; }
+}
+
+/* NODES — reuse of .lj-card / .lj-level-group. display:contents gives the
+   group no box, so its .lj-card children position against .ljm-track —
+   what learning-journey.js's DOM queries still expect. */
+
+.ljm-root .lj-level-group {
+    display: contents;
+}
+
+.ljm-root .lj-card {
+    position: absolute;
+    width: auto;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ljm-root .lj-card__cover {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #a9b3a3;
+    border: 4px solid #8a938a;
+    box-shadow: 0 5px 10px rgba(30, 50, 20, 0.3);
+    margin: 0;
+}
+
+/* Overrides the grid's rectangular .lj-card__cover > img to fill this
+   circular bubble; the grid's is-locked grayscale rule still applies. */
+.ljm-root .lj-card__cover > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+.ljm-root .lj-card.ljm-boss .lj-card__cover,
+.ljm-root .lj-card.ljm-final .lj-card__cover {
+    width: 52px;
+    height: 52px;
+}
+
+.ljm-root .lj-card.is-completed .lj-card__cover {
+    background: #5a9c5e;
+    border-color: #3d7a45;
+}
+
+.ljm-root .lj-card.is-open .lj-card__cover,
+.ljm-root .lj-card.ljm-current .lj-card__cover {
+    background: #ffd166;
+    border-color: #e0a800;
+    animation: ljmBob 1.6s ease-in-out infinite;
+}
+
+.ljm-root .lj-card.ljm-boss:not(.is-completed):not(.ljm-current):not(.is-locked) .lj-card__cover {
+    background: #c9a0e0;
+    border-color: #9a80ac;
+}
+
+.ljm-root .lj-card.ljm-current .lj-card__cover::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    background: #ffd166;
+    animation: ljmPulseRing 1.8s ease-out infinite;
+    z-index: -1;
+}
+
+.ljm-root .lj-card.is-locked .lj-card__cover {
+    /* base grey — .lj-card__lock draws the lock icon centred over it */
+    background: #a9b3a3;
+    border-color: #8a938a;
+}
+
+.ljm-root .lj-card__lock img {
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+}
+
+.ljm-root .lj-card__complete-badge {
+    width: 20px;
+    height: 20px;
+    font-size: 0.65rem;
+}
+
+/* The grid's dot-row would clutter a 44px bubble — the lock/check/star
+   icon already carries that information here. */
+.ljm-root .lj-card__progress-dots {
+    display: none;
+}
+
+/* Stage-progress stars below the title, filled per stage finished. A real
+   .lj-card child is fine here .ljm-player's box sits above the node, never below where this is. */
+.ljm-node__stars {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    margin-top: 3px;
+}
+
+.ljm-node__stars svg {
+    width: 18px;
+    height: 18px;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+.ljm-node__number {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    font-family: "Poppins", sans-serif;
+    pointer-events: none;
+}
+
+.ljm-node__star {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.ljm-node__star svg {
+    width: 52%;
+    height: 52%;
+}
+
+.ljm-node__label {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #3b4a35;
+    -webkit-text-stroke: 3px #fff;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 2px 3px rgba(30, 45, 25, 0.45));
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Standalone (not nested in .lj-card): a child's z-index can never beat
+   .lj-card's ancestor. */
+.ljm-node__level-tag {
+    position: absolute;
+    transform: translate(-50%, -50%) translateY(-32px);
+    z-index: 65;
+    padding: 3px 10px;
+    border-radius: 8px;
+    background: #5a3d00;
+    color: #ffd166;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: "Poppins", sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(30, 20, 0, 0.3);
+}
+
+.ljm-node__level-tag::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #5a3d00;
+}
+
+/* LEVEL JUMP STRIP — reuse of .lj-levels-row/__item (the grid's own
+   signpost row + click handler) */
+
+.ljm-root .lj-levels-row {
+    display: flex !important;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 0 0;
+    border-bottom: 0;
+    overflow-x: auto;
+}
+
+/* "safe" degrades to start-alignment once the buttons overflow — plain
+   `center` would leave the start-side buttons unreachable by scroll. */
+.ljm-root .lj-levels-row {
+    justify-content: safe center;
+}
+
+.ljm-root .lj-levels-row__item {
+    flex: 1 1 0;
+    min-width: 64px;
+    height: 34px;
+    padding: 0 4px;
+    border: 2px solid #cdd4c8;
+    border-radius: 9px;
+    background: #f0f2ee;
+    color: #9aa394;
+    font-weight: 700;
+    font-size: 13px;
+    font-family: "Poppins", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    filter: none;
+    opacity: 1;
+    transition: transform .12s ease;
+}
+
+.ljm-root .lj-levels-row__item:hover,
+.ljm-root .lj-levels-row__item:focus-visible {
+    transform: translateY(-2px);
+    filter: none;
+}
+
+.ljm-root .lj-levels-row__item.is-done {
+    background: #5a9c5e;
+    border-color: #3d7a45;
+    color: #fff;
+}
+
+.ljm-root .lj-levels-row__item.is-active {
+    background: #ffd166;
+    border-color: #e0a800;
+    color: #5a3d00;
+    outline: none;
+}
+
+.ljm-root .lj-levels-row__img {
+    display: none; /* text/colour states here, not the signpost art */
+}
+
+/* Full "Level N-M" text by default; the bare position-number span (mobile
+   grid, see the 640px breakpoint below) stays hidden until then. */
+.ljm-root .lj-levels-row__item-short {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .ljm-root {
+        --ljm-scale: 1.15;
+        padding: 6px;
+    }
+    .ljm-frame {
+        height: 58vh;
+        min-height: 360px;
+        border-radius: 18px;
+        border-width: 4px;
+    }
+    .ljm-node__label {
+        font-size: 13px;
+        margin-top: 6px;
+    }
+    .ljm-hud, .ljm-back-btn {
+        padding: 8px 12px;
+    }
+
+    /* Level strip: a fixed 5-column grid instead of a single scrollable
+       row — all 10 levels visible at once (wraps to 2 rows)
+    */
+    .ljm-root .lj-levels-row {
+        display: grid !important;
+        grid-template-columns: repeat(5, 1fr);
+        overflow-x: visible;
+    }
+    .ljm-root .lj-levels-row__item {
+        min-width: 0; /* let the grid track's own width govern instead of forcing overflow */
+    }
+    .ljm-root .lj-levels-row__item-full  { display: none; }
+    .ljm-root .lj-levels-row__item-short { display: inline; }
+}
+
+/* Narrow phones: the HUD title box and "Back to current" button are both
+   pinned to the frame's top corners with a fixed offset */
+@media (max-width: 480px) {
+    .ljm-hud__title  { font-size: 12px; }
+    .ljm-hud__sub    { font-size: 10px; }
+    .ljm-back-btn    { font-size: 11px; padding: 7px 10px; }
+}
+
+@media (max-width: 400px) {
+    .ljm-hud__sub          { display: none; }
+    .ljm-back-btn__label   { display: none; }
+    .ljm-hud, .ljm-back-btn { padding: 8px 10px; }
+}
+
+/* Short/landscape viewports: .ljm-frame's max-height:60vh can shrink the
+   frame below the track's fixed MAP_HEIGHT, and .ljm-viewport centres that
+   taller track inside it — cropping the art's top/bottom instead of scaling it */
+@media (max-height: 480px) {
+    .ljm-viewport { align-items: flex-start; }
+}

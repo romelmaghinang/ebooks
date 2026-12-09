@@ -1,0 +1,422 @@
+/*
+	Single Playlist — reuses book.css for the .book-wrap grid, the Vimeo player
+	(.video-wrapper) and .book-info. This adds the playlist-only pieces: the
+	prev/next nav, the sidebar item list, the "playing" indicator, the auto-advance
+	countdown and the end-of-playlist overlay. Patterned on lote4kids playlist.css.
+*/
+
+/* prev / next */
+.playlist-nav-btns {
+	margin: 0 0 15px 0;
+	display: flex;
+	justify-content: space-between;
+	gap: 15px;
+}
+
+.playlist-nav-btns > * { flex: 1; }
+.playlist-nav-btns button i { font-size: 20px; }
+.playlist-nav-btns button:disabled { opacity: .4; pointer-events: none; }
+
+/* sidebar list */
+.book-sidebar .sidebar-title {
+	font-size: 20px;
+	font-weight: 600;
+	margin: 0 0 15px 0;
+}
+
+.playlist-list {
+	max-height: 70vh;
+	overflow-y: auto;
+	margin: 0 0 0 -15px;
+	/* Clip the slide-out: a removing row is translated past the right edge
+	   (.is-removing below), which would otherwise flash a horizontal scrollbar
+	   in for the length of the animation. */
+	overflow-x: hidden;
+}
+
+.playlist-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 15px;
+	margin: 0 0 15px 0;
+	padding: 0 15px;
+	cursor: pointer;
+	box-sizing: border-box;
+	transition: all .25s ease;
+}
+
+.playlist-row.active-video {
+	background: #f0f8ff;
+	cursor: default;
+	padding: 15px;
+	border-radius: 5px;
+}
+
+/* A row leaves the saved lists in two phases — slide right and fade, then
+   collapse the space it held so the rows below glide up instead of snapping.
+   Driven by slidePlaylistRowOut() in playlist.js. */
+.playlist-row.is-removing {
+	transform: translateX(110%);
+	opacity: 0;
+	pointer-events: none;
+	transition: transform .35s ease, opacity .35s ease;
+}
+
+.playlist-row.is-collapsing {
+	height: 0 !important;
+	margin-bottom: 0 !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	overflow: hidden;
+	transition: transform .35s ease,
+	            opacity .35s ease,
+	            height .3s ease,
+	            margin .3s ease,
+	            padding .3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.playlist-row.is-removing,
+	.playlist-row.is-collapsing {
+		transition: none;
+	}
+}
+
+.playlist-row .img-wrap {
+	position: relative;
+	height: fit-content;
+}
+
+.playlist-row .img-wrap img {
+	width: 100%;
+	display: block;
+	border-radius: 5px;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.08), 0 0 4px rgba(0,0,0,0.06);
+}
+
+.playlist-row .img-wrap i {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	border: 2px solid #ffffff;
+	color: #ffffff;
+	border-radius: 10px;
+	padding: 3px;
+	background: rgba(0, 0, 0, 0.5);
+	font-size: 18px;
+	transition: all .25s ease;
+}
+
+.playlist-row:not(.active-video):hover .img-wrap i {
+	background: #ff9900;
+	border-color: #ffffff;
+}
+
+.playlist-row .title-wrap {
+	color: #222;
+	transition: color .25s ease;
+}
+
+.playlist-row:not(.active-video):hover .title-wrap { color: #f90; }
+
+.playlist-row .video-title {
+	font-weight: 500;
+	font-size: 14px;
+	line-height: 1.4em;
+}
+
+.playlist-row .video-playing { display: none; margin: 0 0 5px 0; }
+.playlist-row.active-video .img-wrap i { display: none; }
+.playlist-row.active-video .video-playing { display: block; }
+
+/* animated "Playing..." underline */
+.playing {
+	width: fit-content;
+	font-size: 14px;
+	padding-bottom: 6px;
+	background: linear-gradient(currentColor 0 0) 0 100% / 0% 1px no-repeat;
+	animation: l2 2s linear infinite;
+}
+.playing:before { content: "Playing..."; }
+@keyframes l2 { to { background-size: 100% 1px; } }
+
+/* end-of-playlist popup (uses the site .embed__overlay) */
+.embed__overlay.end-playlist .embed__wrap { max-width: 400px !important; }
+.embed__overlay.end-playlist .embed__content { line-height: 1.6em; text-align: center; }
+.embed__overlay.end-playlist .embed__content .text { margin: 10px 0 15px 0; display: block; }
+.embed__overlay.end-playlist .embed__content ._btn { margin: 8px 0; display: inline-flex; text-decoration: none !important; }
+
+/* auto-advance countdown over the player */
+.countdown-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.85);
+	color: #222;
+	font-size: 24px;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+.countdown-overlay .countdown-content {
+	padding: 20px;
+	box-sizing: border-box;
+	border-radius: 10px;
+	background: #fff;
+	width: 260px;
+}
+
+.countdown-overlay .countdown-logo {
+	display: block;
+	width: 90px;
+	height: auto;
+	margin: 0 auto 14px;
+}
+
+
+
+
+
+/* .meta items match single-book: single-book has plain text after the icon, but
+   here the value is wrapped in an inner <span> so JS can update it. book.css's
+   ".book-info .meta span" pill then double-applies to that inner span. display:
+   contents dissolves the inner box so its text flows as a direct flex child of
+   the outer .post-title / .date pill — identical to single-book. */
+.book-info .meta span span {
+	display: contents;
+}
+
+/*
+	================================================================
+	MEDIA QUERIES
+	================================================================
+*/
+
+/*
+	----------------------------------------------------------------
+	1400px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1400px) {
+
+.playlist-nav-btns #playlist-prev-btn span,
+	.playlist-nav-btns #playlist-next-btn span { display: none; }
+
+}
+
+/*
+	----------------------------------------------------------------
+	1000px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 1000px) {
+
+	/* book.css hides .actions-wrapper at <=1000px (a single-book layout choice),
+	   which would also drop the playlist's prev/next nav. Bring it back for the
+	   playlist, full-width below the video. */
+	.playlist .actions-wrapper {
+		display: block;
+		float: none;
+		max-width: 100%;
+		margin: 0;
+	}
+
+	/* on mobile the playlist keeps only the nav — drop the playback tip and the
+	   "Copy Video Link" button (pattern from lote4kids) */
+	.playlist .actions-wrapper .action-item.playback-reminder,
+	.playlist .actions-wrapper .action-item__buttons {
+		display: none !important;
+	}
+
+	/* nav now has room for its labels; keep the two buttons an even, capped size */
+	.playlist .playlist-nav-btns #playlist-prev-btn span,
+	.playlist .playlist-nav-btns #playlist-next-btn span {
+		display: inline-block;
+	}
+
+	.playlist .playlist-nav-btns #playlist-prev-btn,
+	.playlist .playlist-nav-btns #playlist-next-btn {
+		max-width: 200px;
+		width: 100%;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	800px snap
+	----------------------------------------------------------------
+*/
+
+@media (max-width: 800px) {
+
+	/* hide the playlist-items sidebar on mobile (pattern from lote4kids) — the
+	   book-wrap has already stacked (book.css), so navigation is via the prev/next
+	   buttons that now sit below the video */
+	.playlist .book-sidebar {
+		display: none;
+	}
+
+}
+
+/* per-row collection name on the Want to Read / Favorites list pages
+   (the lists mix collections, so each row names its own) */
+.playlist-row .video-collection {
+	margin-top: 2px;
+	font-size: 12px;
+	line-height: 1.3em;
+	color: #888;
+}
+
+/* plain empty-state line on a playlist CPT with no videos (same look as the
+   collection page's .books-empty, which isn't loaded here). The saved-list
+   pages use the richer .list-empty block below. */
+.playlist .books-empty {
+	text-align: center;
+	color: #666;
+	margin-top: 40px;
+}
+
+/*
+	----------------------------------------------------------------
+	Empty saved list (no favorites / nothing saved yet / list finished)
+	----------------------------------------------------------------
+	There's no sidebar to sit beside, so the grid collapses to one
+	centered column. Also applied by JS when the last item leaves.
+*/
+
+.book-wrap.is-empty {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.list-empty {
+	text-align: center;
+	max-width: 560px;
+	margin: 20px auto 40px auto;
+	padding: 40px 30px;
+	background: rgba(255, 255, 255, 0.55);
+	border-radius: 15px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.list-empty__art {
+	width: 150px;
+	height: auto;
+	display: block;
+	margin: 0 auto 20px auto;
+}
+
+.list-empty__title {
+	font-size: 26px;
+	line-height: 1.2em;
+	margin: 0 0 12px 0;
+}
+
+.list-empty__text {
+	font-size: 16px;
+	line-height: 1.6em;
+	color: #444;
+	margin: 0 auto 28px auto;
+	max-width: 42ch;
+}
+
+/* the inline heart / star reads as part of the sentence, not as an icon button */
+.list-empty__text i {
+	color: #e5566a;
+	vertical-align: -1px;
+}
+
+.list-empty__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+}
+
+/* secondary action: same shape as ._btn, quieter fill */
+.list-empty__actions ._btn.alt {
+	background: #ffffff;
+	box-shadow: 0em .15em .65em 0em rgba(0, 0, 0, .15);
+}
+
+.list-empty__actions ._btn.alt:hover {
+	background: #f3f3f3;
+}
+
+@media (max-width: 600px) {
+
+	.list-empty {
+		padding: 30px 20px;
+		margin: 10px auto 30px auto;
+	}
+
+	.list-empty__art {
+		width: 110px;
+	}
+
+	.list-empty__title {
+		font-size: 22px;
+	}
+
+	.list-empty__actions ._btn {
+		width: 100%;
+	}
+
+}
+
+/*
+	----------------------------------------------------------------
+	Favorite button on the list pages
+	----------------------------------------------------------------
+	Mirrors the single-book button states (book.css), which isn't loaded
+	on these pages.
+*/
+
+.actions-wrapper ._btn.mark-favorite,
+.actions-wrapper ._btn.remove-favorite {
+	margin: 0 0 10px 0;
+}
+
+.actions-wrapper ._btn.mark-favorite.is-loading,
+.actions-wrapper ._btn.remove-favorite.is-loading {
+	background: #cccccc;
+	box-shadow: none;
+	pointer-events: none;
+	cursor: default;
+}
+
+/* Want to Read: marked is a settled green, hovering reveals the "Unmark" action */
+.actions-wrapper ._btn.mark-favorite.is-favorite {
+	background: #66BB6A;
+	color: #ffffff;
+	cursor: pointer;
+}
+
+.actions-wrapper ._btn.mark-favorite.is-favorite:hover {
+	background: #9e9e9e;
+}
+
+/* keep the "Removing..." state gray (overrides the marked green) */
+.actions-wrapper ._btn.mark-favorite.is-favorite.is-loading {
+	background: #9e9e9e;
+}
+
+/* Favorites page: same slot, inverted — every video in that list is already
+   saved, so the resting state IS the removal action. Once removed it flips to
+   the standard "Mark as Favorite" so an accidental tap can be undone. */
+.actions-wrapper ._btn.remove-favorite.is-favorite {
+	background: #9e9e9e;
+	color: #ffffff;
+}
+
+.actions-wrapper ._btn.remove-favorite.is-favorite:hover {
+	background: #b23b3b;
+}

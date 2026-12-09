@@ -1,0 +1,89 @@
+/*
+	----------------------------------------------------------------
+	Learning Journey lock modal -- "You should complete the previous
+	Journey..." with Unlock Anyway / Close. Moved out of
+	learning-journey.css so the member home's map (journey-slider.js)
+	shows exactly the same popup: both pages load this file, with the
+	same markup (#lj-lock-modal).
+	----------------------------------------------------------------
+*/
+
+.lj-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px; /* keep the box + its corner-overhang close button off the viewport edges */
+    box-sizing: border-box;
+}
+
+.lj-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+}
+
+.lj-modal__box {
+    position: relative;
+    z-index: 1;
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    text-align: center;
+    color: var(--ebo-text);   /* its own, not whatever the page around it sets */
+}
+
+/* match the .embed__overlay .embed__close button used by the other popups */
+.lj-modal__close-x {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #efefef;
+    border-radius: 50%;
+    box-sizing: border-box;
+    height: 40px;
+    width: 40px;
+    color: #000000;
+    border: 2px solid #222222;
+
+    display: flex;              /* enable flex */
+    align-items: center;        /* vertical center */
+    justify-content: center;    /* horizontal center */
+    padding: 0;
+    line-height: 1;
+}
+
+.lj-modal__close-x i {
+    font-weight: 600;
+    display: inline-block;
+    transition: transform 0.5s ease;
+}
+
+.lj-modal__close-x:hover {
+    color: #ff9900;
+    background: #ffffff;
+    transform: rotate(360deg);
+}
+
+.lj-modal__msg {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.95rem;
+    color: var(--ebo-text);
+    margin: 0 0 1.25rem;
+    line-height: 1.5;
+}
+
+.lj-modal__actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}

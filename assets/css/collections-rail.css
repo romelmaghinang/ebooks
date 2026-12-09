@@ -1,0 +1,227 @@
+/*
+	----------------------------------------------------------------
+	Collections rail (round 11) — the left nav shared by the member home
+	and every collection page (template-parts/collections-rail.php):
+	Buddy's greeting, then the profile's collections as square tiles, two
+	to a row. A tile's name shows in a dark strip along its bottom on
+	hover / keyboard focus. Colours chosen for WCAG 2 AA; ratios noted
+	where they aren't obvious.
+	----------------------------------------------------------------
+*/
+
+.cr-rail {
+	--cr-shadow: 0 4px 16px rgba(26, 26, 24, 0.12);
+	--cr-shadow-sm: 0 2px 8px rgba(26, 26, 24, 0.10);
+	--cr-stroke: #3f4a3c;          /* tile edges: 9.3:1 on white */
+
+	background: rgba(255, 255, 255, 0.94);
+	border-radius: 20px;
+	box-shadow: var(--cr-shadow);
+	padding: 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	color: #1f1f1f;
+}
+
+.cr-rail[hidden] {
+	display: none;
+}
+
+/* Buddy says hello: a tilted photo and a speech bubble */
+.cr-buddy {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.cr-buddy__photo {
+	flex: 0 0 auto;
+	width: 64px;
+	padding: 4px 4px 10px;
+	background: #fff;
+	border-radius: 4px;
+	box-shadow: var(--cr-shadow-sm);
+	transform: rotate(-5deg);
+}
+
+.cr-buddy__photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 2px;
+	background: #4a4a48;
+}
+
+.cr-buddy__bubble {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	padding: 8px 10px;
+	background: #fff;
+	border-radius: 16px;
+	filter: drop-shadow(0 3px 8px rgba(26, 26, 24, 0.16));
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.cr-buddy__bubble::before {
+	content: '';
+	position: absolute;
+	left: -10px;
+	top: 50%;
+	margin-top: -6px;
+	border: 6px solid transparent;
+	border-right: 10px solid #fff;
+	border-left: 0;
+}
+
+/* #b23c0b on white: 6.1:1 */
+.cr-buddy__bubble b {
+	color: #b23c0b;
+	font-weight: 700;
+}
+
+.cr-rail__label {
+	margin: 0 2px 10px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #4a3420;
+}
+
+.cr-tiles {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+
+.cr-tiles li {
+	min-width: 0;
+}
+
+.cr-tile {
+	position: relative;
+	display: block;
+	aspect-ratio: 1 / 1;
+	border: 3px solid var(--cr-stroke);
+	border-radius: 16px;
+	box-shadow: var(--cr-shadow-sm);
+	overflow: hidden;
+	text-decoration: none;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cr-tile:hover,
+.cr-tile:focus-visible {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 16px rgba(26, 26, 24, 0.18);
+}
+
+.cr-tile:focus-visible {
+	outline: 3px solid #0b57d0;
+	outline-offset: 3px;
+}
+
+/* the collection being viewed: a ring and a tick (#567045 on white 5.5:1) */
+.cr-tile[aria-current="page"] {
+	outline: 3px solid #567045;
+	outline-offset: 2px;
+}
+
+.cr-tile__here {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	z-index: 2;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: #1f2420;
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.cr-tile__here svg {
+	width: 13px;
+	height: 13px;
+}
+
+.cr-tile__art {
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	background: #abc29c;
+}
+
+.cr-tile__art img {
+	display: block;
+	height: 92%;
+	width: auto;
+	max-width: 96%;
+	object-fit: contain;
+	pointer-events: none;
+}
+
+/* the name: a dark see-through strip along the bottom, on hover / focus.
+   White on rgba(31,36,32,.9) is above 12:1 whatever the art behind it. */
+.cr-tile__name {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 7px 6px 8px;
+	background: rgba(31, 36, 32, 0.9);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.25;
+	text-align: center;
+	opacity: 0;
+	transform: translateY(100%);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cr-tile:hover .cr-tile__name,
+.cr-tile:focus-visible .cr-tile__name {
+	opacity: 1;
+	transform: none;
+}
+
+/* touch screens have no hover: keep the names showing */
+@media (hover: none) {
+	.cr-tile__name {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.cr-rail .collections-empty {
+	margin: 0;
+	font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cr-tile, .cr-tile__name { transition: none; }
+}
+
+/* the page puts the rail above its content below 1000px: tiles go across */
+@media (max-width: 1000px) {
+	.cr-tiles {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 800px) {
+	.cr-tiles {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
